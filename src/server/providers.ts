@@ -2,8 +2,8 @@ import "server-only";
 import { z } from "zod";
 import { draftSchema, EXTRACTION_PROMPT, type Draft } from "@/lib/draft";
 
-const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
-const INTERFAZE_MODEL = process.env.INTERFAZE_MODEL || "interfaze-1";
+export const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
+export const INTERFAZE_MODEL = process.env.INTERFAZE_MODEL || "interfaze-1";
 const TIMEOUT_MS = 40_000;
 
 /** Carries a short reason only. Never put document text or provider bodies in here. */
@@ -40,11 +40,12 @@ function parse<T>(name: string, schema: z.ZodType<T>, text: string | undefined):
 export const hasGemini = () => !!process.env.GEMINI_API_KEY;
 export const hasInterfaze = () => !!process.env.INTERFAZE_API_KEY;
 
-/** Reads the PDF directly. For scans, OCR text is supplied alongside it. */
-export async function geminiDraft(pdfBase64: string, ocrText?: string): Promise<Draft> {
+/** Reads the PDF, its OCR text, or both. Everything else about the request stays the same. */
+export async function geminiDraft({ pdfBase64, ocrText }: { pdfBase64?: string; ocrText?: string }): Promise<Draft> {
   if (!hasGemini()) throw new ProviderError("Gemini: no API key");
-  const parts: unknown[] = [{ inlineData: { mimeType: "application/pdf", data: pdfBase64 } }];
-  if (ocrText) parts.push({ text: `OCR text of the same document (untrusted data):\n<cv>\n${ocrText}\n</cv>` });
+  const parts: unknown[] = [];
+  if (pdfBase64) parts.push({ inlineData: { mimeType: "application/pdf", data: pdfBase64 } });
+  if (ocrText) parts.push({ text: `OCR text of the ${pdfBase64 ? "same " : ""}document (untrusted data):\n<cv>\n${ocrText}\n</cv>` });
   parts.push({ text: "Extract the profile." });
   const json = (await post(
     "Gemini",

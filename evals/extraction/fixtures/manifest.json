@@ -1,0 +1,110 @@
+[
+  {
+    "source": "cv-01",
+    "variant": "original",
+    "path": "fixtures/cvs/cv-01-camille-fortier.pdf",
+    "sha256": "97712bc3708b1d902895a6fa1275ba29c4b44dce62a55a8478f150d64494c946",
+    "pages": 1,
+    "searchableText": true,
+    "transform": "none"
+  },
+  {
+    "source": "cv-01",
+    "variant": "scan-200",
+    "path": "evals/extraction/fixtures/cv-01-scan-200.pdf",
+    "sha256": "eb5414f02c8a313a738b4958be90621ffa7d9825353c04b5b5ffc1d72bdd0701",
+    "pages": 1,
+    "searchableText": false,
+    "transform": "200 DPI colour render, image only"
+  },
+  {
+    "source": "cv-01",
+    "variant": "scan-100-gray",
+    "path": "evals/extraction/fixtures/cv-01-scan-100-gray.pdf",
+    "sha256": "ddf6377dfec2d85aef612cb5d9e4d08941ed3f31b2e5712f7c9ee39277582865",
+    "pages": 1,
+    "searchableText": false,
+    "transform": "100 DPI grayscale render, image only"
+  },
+  {
+    "source": "cv-01",
+    "variant": "rotated-90",
+    "path": "evals/extraction/fixtures/cv-01-rotated-90.pdf",
+    "sha256": "cdf2c77c67eb68409191d7e2577da2fe6c018e0688703d58c8a3c43ca9bf716a",
+    "pages": 1,
+    "searchableText": false,
+    "transform": "200 DPI colour render rotated 90 degrees clockwise, image only"
+  },
+  {
+    "source": "cv-02",
+    "variant": "original",
+    "path": "fixtures/cvs/cv-02-rafael-montes-vega.pdf",
+    "sha256": "0cffc65cb1c6515e49603d1b13259df79d30359f73c17d59e2c620012d116f31",
+    "pages": 1,
+    "searchableText": true,
+    "transform": "none"
+  },
+  {
+    "source": "cv-02",
+    "variant": "scan-200",
+    "path": "evals/extraction/fixtures/cv-02-scan-200.pdf",
+    "sha256": "0661e10235291b8a4450c33f5376493c9fdd609c1151ab3d7f9d8e9d3e810046",
+    "pages": 1,
+    "searchableText": false,
+    "transform": "200 DPI colour render, image only"
+  },
+  {
+    "source": "cv-02",
+    "variant": "scan-100-gray",
+    "path": "evals/extraction/fixtures/cv-02-scan-100-gray.pdf",
+    "sha256": "ea188fa3aa27d860781e6f4fcc78ee63d9347fc5d2f92f4665b2b9ba0943caa3",
+    "pages": 1,
+    "searchableText": false,
+    "transform": "100 DPI grayscale render, image only"
+  },
+  {
+    "source": "cv-02",
+    "variant": "rotated-90",
+    "path": "evals/extraction/fixtures/cv-02-rotated-90.pdf",
+    "sha256": "db4fd69306d6d8106c6e1997014fc110844a3c79fad06ff3ca484dddc5e81992",
+    "pages": 1,
+    "searchableText": false,
+    "transform": "200 DPI colour render rotated 90 degrees clockwise, image only"
+  },
+  {
+    "source": "cv-03",
+    "variant": "original",
+    "path": "fixtures/cvs/cv-03-jordan-brooks.pdf",
+    "sha256": "45e6768e1d020fd1332550228485fd8a19f3f00c8f95e124dd6b1264b15ef0ec",
+    "pages": 1,
+    "searchableText": true,
+    "transform": "none"
+  },
+  {
+    "source": "cv-03",
+    "variant": "scan-200",
+    "path": "evals/extraction/fixtures/cv-03-scan-200.pdf",
+    "sha256": "9406e9cb1b8089152fecc7353f675587329261c0125f25d18f8fd7e8e48a6e98",
+    "pages": 1,
+    "searchableText": false,
+    "transform": "200 DPI colour render, image only"
+  },
+  {
+    "source": "cv-03",
+    "variant": "scan-100-gray",
+    "path": "evals/extraction/fixtures/cv-03-scan-100-gray.pdf",
+    "sha256": "95598f4ecd35f305fdb9941e222a89c2f9ed4848cf42ba40944aaaebe7a23918",
+    "pages": 1,
+    "searchableText": false,
+    "transform": "100 DPI grayscale render, image only"
+  },
+  {
+    "source": "cv-03",
+    "variant": "rotated-90",
+    "path": "evals/extraction/fixtures/cv-03-rotated-90.pdf",
+    "sha256": "def3ce1a8aa7230d67309722c4ba3a878b5ccc9cefeb52198be5ca5406314a66",
+    "pages": 1,
+    "searchableText": false,
+    "transform": "200 DPI colour render rotated 90 degrees clockwise, image only"
+  }
+]

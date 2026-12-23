@@ -1,0 +1,93 @@
+{
+  "id": "cv-03",
+  "version": 1,
+  "claims": [
+    {
+      "match": [
+        "specialty:Emergency Medicine"
+      ],
+      "evidence": [
+        "Emergency Medicine",
+        "Emergency Department"
+      ]
+    },
+    {
+      "match": [
+        "experience:training|Emergency Medicine|2024-07|current",
+        "experience:training|Emergency Medicine|2024-07|2027-06"
+      ],
+      "evidence": [
+        "Emergency Medicine Residency",
+        "July 2024 - June 2027"
+      ]
+    },
+    {
+      "match": [
+        "skills:trauma"
+      ],
+      "evidence": [
+        "trauma"
+      ]
+    },
+    {
+      "match": [
+        "skills:airway management"
+      ],
+      "evidence": [
+        "airway"
+      ]
+    },
+    {
+      "match": [
+        "skills:fast exam"
+      ],
+      "evidence": [
+        "FAST"
+      ]
+    },
+    {
+      "match": [
+        "skills:procedural sedation"
+      ],
+      "evidence": [
+        "procedural sedation"
+      ]
+    },
+    {
+      "match": [
+        "skills:teaching"
+      ],
+      "evidence": [
+        "teaching"
+      ]
+    }
+  ],
+  "optional": [
+    "experience:training\\|Emergency Medicine\\|2024\\|current",
+    "skills:(ultrasound|quality improvement)"
+  ],
+  "unknown": [
+    "boards",
+    "licences",
+    "visaNeeds",
+    "languages",
+    "fellowships",
+    "subspecialties",
+    "employmentTypes",
+    "preferredStates"
+  ],
+  "onlyIfFlagged": [
+    {
+      "claim": "skills:ultrasound",
+      "critical": false,
+      "reason": "US is an uncertain abbreviation"
+    }
+  ],
+  "mustFlag": [],
+  "attendingRoles": 0,
+  "trainingRolesAtLeast": 1,
+  "notRepresentable": [
+    "PGY-3",
+    "Northeast as a tentative region (only as a review note)"
+  ]
+}

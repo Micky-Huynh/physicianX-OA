@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "eval:extraction": "vitest run evals && node evals/extraction/cli.mjs report",
+    "eval:extraction:live": "node evals/extraction/cli.mjs live"
   },
   "dependencies": {
     "next": "16.5.3",

@@ -57,6 +57,20 @@ describe("provider routing", () => {
     expect((await extractProfile(cv, "2026-12")).route).toBe("interfaze");
   });
 
+  it("sends Gemini only the transcription in Interfaze mode", async () => {
+    vi.stubEnv("EXTRACTION_MODE", "interfaze");
+    const bodies: string[] = [];
+    vi.stubGlobal("fetch", async (url: string, init: RequestInit) => {
+      if (url.includes("interfaze")) return interfaze({ pages: [{ page: 1, text: "Noninvasive Cardiologist" }] });
+      bodies.push(String(init.body));
+      return gemini(draft());
+    });
+    expect((await extractProfile(cv, "2026-12")).route).toBe("interfaze_then_gemini");
+    expect(bodies).toHaveLength(1);
+    expect(bodies[0]).toContain("[Page 1]");
+    expect(bodies[0]).not.toContain("inlineData");
+  });
+
   it("reports a retryable error, never a blank profile, when both fail", async () => {
     const calls = fakeProviders(down, down);
     await expect(extractProfile(cv, "2026-12")).rejects.toMatchObject({ code: "unavailable", retryable: true });

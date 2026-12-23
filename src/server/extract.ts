@@ -35,11 +35,11 @@ export class ExtractError extends Error {
 export interface Extraction {
   profile: Profile;
   /** Which route produced the profile, shown to the user when it isn't the usual one. */
-  route: "gemini" | "gemini_with_ocr" | "interfaze";
+  route: "gemini" | "gemini_with_ocr" | "interfaze_then_gemini" | "interfaze";
   notice?: string;
 }
 
-async function readPdf(bytes: Uint8Array): Promise<string[]> {
+export async function readPdf(bytes: Uint8Array): Promise<string[]> {
   if (bytes.length > MAX_BYTES) throw new ExtractError("too_large");
   if (!new TextDecoder("latin1").decode(bytes.slice(0, 1024)).includes("%PDF-")) throw new ExtractError("not_pdf");
   let pages: string[];
@@ -65,6 +65,13 @@ const attempt = async <T>(run: () => Promise<T>): Promise<T | null> => {
   }
 };
 
+export const looksScanned = (pages: string[]) => pages.join("").trim().length < MIN_TEXT;
+
+export const withPageMarkers = (pages: string[]) => pages.map((t, i) => `[Page ${i + 1}]\n${t}`).join("\n\n");
+
+/** Off by default. When on, Interfaze reads every CV and Gemini sees only its transcription. */
+const interfazeFirst = () => process.env.EXTRACTION_MODE === "interfaze" && hasInterfaze();
+
 const isWeak = (d: Draft) => d.isPhysicianCv && !d.specialty.items.length && !d.experience.items.length;
 
 export async function extractProfile(bytes: Uint8Array, asOf: string): Promise<Extraction> {
@@ -72,12 +79,15 @@ export async function extractProfile(bytes: Uint8Array, asOf: string): Promise<E
   if (!hasGemini() && !hasInterfaze()) throw new ExtractError("not_configured");
 
   const base64 = Buffer.from(bytes).toString("base64");
-  const isScan = layer.join("").trim().length < MIN_TEXT;
-  const ocr = isScan && hasInterfaze() ? await attempt(() => interfazeOcr(base64)) : null;
+  const isScan = looksScanned(layer);
+  const ocrOnly = interfazeFirst();
+  const ocr = (isScan || ocrOnly) && hasInterfaze() ? await attempt(() => interfazeOcr(base64)) : null;
   const pages = isScan ? ocr : layer;
 
-  let route: Extraction["route"] = ocr ? "gemini_with_ocr" : "gemini";
-  let draft = await attempt(() => geminiDraft(base64, ocr?.join("\n\n")));
+  let route: Extraction["route"] = !ocr ? "gemini" : ocrOnly ? "interfaze_then_gemini" : "gemini_with_ocr";
+  let draft = await attempt(() => 
+    geminiDraft(ocr && ocrOnly ? { ocrText: withPageMarkers(ocr) } : { pdfBase64: base64, ocrText: ocr?.join("\n\n") }),
+  );
   if ((!draft || isWeak(draft)) && hasInterfaze()) {
     const backup = await attempt(() => interfazeDraft(base64));
     if (backup) {

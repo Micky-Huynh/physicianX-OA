@@ -1,0 +1,95 @@
+{
+  "transthoracic echocardiography": [
+    "tte",
+    "transthoracic echo(cardiogra(phy|m))?( interpretation)?",
+    "interpretation of transthoracic echocardiography"
+  ],
+  "transesophageal echocardiography": [
+    "tee",
+    "transesophageal echo(cardiogra(phy|m))?( interpretation)?"
+  ],
+  "stress echocardiography": [
+    "stress echo(cardiogra(phy|m))?( interpretation)?"
+  ],
+  "stress testing": [
+    "(exercise |cardiac )?stress test(ing|s)?"
+  ],
+  "echocardiography": [
+    "echo(cardiography)?"
+  ],
+  "cardioversion": [
+    "((direct current|dc|electrical) )?cardioversion"
+  ],
+  "temporary transvenous pacing": [
+    "temporary (transvenous )?(pacing|pacemaker)( insertion| placement)?",
+    "transvenous pac(ing|emaker)( insertion| placement)?"
+  ],
+  "central venous catheterization": [
+    "cvcs?",
+    "central (venous )?(line|catheter)s?( placement| insertion)?",
+    "central venous catheteri[sz]ation",
+    "central venous access"
+  ],
+  "arterial blood gas": [
+    "abgs?",
+    "arterial blood gas(es)?( interpretation| analysis| sampling)?"
+  ],
+  "ventilator management": [
+    "(mechanical )?vent(ilator|ilation)? (mgmt|management)"
+  ],
+  "paracentesis": [
+    "para(centesis)?"
+  ],
+  "thoracentesis": [
+    "thora(centesis)?"
+  ],
+  "lumbar puncture": [
+    "lp",
+    "lumbar punctures?"
+  ],
+  "ecg interpretation": [
+    "(ekg|ecg|electrocardiogra(m|phy))( interp(retation)?)?"
+  ],
+  "arterial lines": [
+    "(art|arterial|a) lines?( placement| insertion)?",
+    "arterial (catheteri[sz]ation|line cannulation)"
+  ],
+  "history and physical": [
+    "h ?& ?p",
+    "history (and|&) physical( exam(ination)?)?"
+  ],
+  "trauma": [
+    "trauma( care| management)?"
+  ],
+  "airway management": [
+    "airway( management)?"
+  ],
+  "fast exam": [
+    "fast( exam(ination)?| ultrasound)?",
+    "focused assessment with sonography (for|in) trauma"
+  ],
+  "procedural sedation": [
+    "procedural sedation"
+  ],
+  "teaching": [
+    "(medical |clinical |resident |student )?(teaching|education)( of .*)?"
+  ],
+  "ultrasound": [
+    "us",
+    "ultrasound",
+    "(bedside|point of care) ultrasound"
+  ],
+  "quality improvement": [
+    "qi( project)?",
+    "quality improvement( project)?"
+  ],
+  "heart failure": [
+    "heart failure( .*)?"
+  ],
+  "noninvasive cardiology": [
+    "(outpatient |inpatient )*(and )?noninvasive cardiology"
+  ],
+  "consults": [
+    "(cardiology )?consult(s|ation|ations)"
+  ]
+}

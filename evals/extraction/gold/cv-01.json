@@ -1,0 +1,210 @@
+{
+  "id": "cv-01",
+  "version": 1,
+  "claims": [
+    {
+      "match": [
+        "specialty:Cardiology"
+      ],
+      "evidence": [
+        "cardiolog"
+      ]
+    },
+    {
+      "match": [
+        "subspecialties:Noninvasive Cardiology"
+      ],
+      "evidence": [
+        "noninvasive cardiolog"
+      ]
+    },
+    {
+      "match": [
+        "fellowships:Cardiovascular Disease"
+      ],
+      "evidence": [
+        "Fellowship, Cardiology"
+      ]
+    },
+    {
+      "match": [
+        "boards:Cardiovascular Disease|certified"
+      ],
+      "evidence": [
+        "American Board of Internal Medicine, Cardiovascular Disease"
+      ]
+    },
+    {
+      "match": [
+        "licences:NY|active"
+      ],
+      "evidence": [
+        "New York State physician license, active"
+      ]
+    },
+    {
+      "match": [
+        "experience:attending|Cardiology|2021-07|current"
+      ],
+      "evidence": [
+        "Staff Cardiologist",
+        "July 2021 - Present"
+      ]
+    },
+    {
+      "match": [
+        "experience:training|Cardiology|2020-07|2021-06"
+      ],
+      "evidence": [
+        "Advanced Fellowship, Echocardiography",
+        "July 2020 - June 2021"
+      ]
+    },
+    {
+      "match": [
+        "experience:training|Cardiology|2017-07|2020-06"
+      ],
+      "evidence": [
+        "Fellowship, Cardiology",
+        "July 2017 - June 2020"
+      ]
+    },
+    {
+      "match": [
+        "experience:training|Internal Medicine|2014-07|2017-06"
+      ],
+      "evidence": [
+        "Residency, Internal Medicine",
+        "July 2014 - June 2017"
+      ]
+    },
+    {
+      "match": [
+        "skills:transthoracic echocardiography"
+      ],
+      "evidence": [
+        "Transthoracic"
+      ]
+    },
+    {
+      "match": [
+        "skills:transesophageal echocardiography"
+      ],
+      "evidence": [
+        "Transesophageal"
+      ]
+    },
+    {
+      "match": [
+        "skills:stress echocardiography"
+      ],
+      "evidence": [
+        "Stress echocardiography"
+      ]
+    },
+    {
+      "match": [
+        "skills:stress testing"
+      ],
+      "evidence": [
+        "exercise stress testing"
+      ]
+    },
+    {
+      "match": [
+        "skills:cardioversion"
+      ],
+      "evidence": [
+        "cardioversion"
+      ]
+    },
+    {
+      "match": [
+        "skills:temporary transvenous pacing"
+      ],
+      "evidence": [
+        "Temporary transvenous pacemaker"
+      ]
+    },
+    {
+      "match": [
+        "languages:english"
+      ],
+      "evidence": [
+        "English"
+      ]
+    },
+    {
+      "match": [
+        "languages:french"
+      ],
+      "evidence": [
+        "French"
+      ]
+    },
+    {
+      "match": [
+        "visaNeeds:tn"
+      ],
+      "evidence": [
+        "TN status"
+      ]
+    },
+    {
+      "match": [
+        "preferredStates:NY"
+      ],
+      "evidence": [
+        "New York"
+      ]
+    },
+    {
+      "match": [
+        "preferredStates:MA"
+      ],
+      "evidence": [
+        "Massachusetts"
+      ]
+    },
+    {
+      "match": [
+        "employmentTypes:full_time"
+      ],
+      "evidence": [
+        "full-time"
+      ]
+    },
+    {
+      "match": [
+        "employmentTypes:locum_tenens"
+      ],
+      "evidence": [
+        "locum"
+      ]
+    }
+  ],
+  "optional": [
+    "fellowships:Other",
+    "boards:Other\\|(certified|eligible)",
+    "skills:(teaching|heart failure|noninvasive cardiology|consults|echocardiography|quality improvement)"
+  ],
+  "unknown": [],
+  "onlyIfFlagged": [
+    {
+      "claim": "visaNeeds:tn",
+      "critical": true,
+      "reason": "TN eligibility is stated, but whether employer support is needed is not"
+    }
+  ],
+  "mustFlag": [],
+  "attendingRoles": 1,
+  "trainingRolesAtLeast": 3,
+  "notRepresentable": [
+    "Ontario licence",
+    "Ontario as a preferred location",
+    "FRCPC Internal Medicine and Cardiology",
+    "ASCeXAM as its own credential",
+    "Language proficiency",
+    "TN eligibility as distinct from a TN support need"
+  ]
+}
