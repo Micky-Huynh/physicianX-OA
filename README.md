@@ -14,7 +14,7 @@ npm run dev
 
 Open http://127.0.0.1:3000 and add one or more PDFs from `fixtures/cvs/`. Tick the ones to send, then pick which profile to use. Use synthetic CVs only.
 
-`INTERFAZE_API_KEY` is optional. It adds OCR for scanned CVs and a backup reader if Gemini is down.
+`INTERFAZE_API_KEY` is optional. It adds OCR for scanned CVs and a backup reader if Gemini is down. Set `EXTRACTION_MODE=interfaze` to have it read every CV first, with Gemini seeing only its transcription.
 
 ## How it works
 
@@ -60,6 +60,18 @@ npm run typecheck
 npm run lint
 BASE_URL=http://127.0.0.1:3000 node scripts/live-check.mjs   # real AI calls; needs the dev server running
 ```
+
+### Extraction eval
+
+Compares Gemini reading the PDF with Gemini reading Interfaze's transcription, against hand-written answers for the three sample CVs.
+
+```bash
+npm run eval:extraction                                    # offline: scorer tests, then the report from recorded runs
+npm run eval:extraction:live -- --tier core                # shows the planned calls
+npm run eval:extraction:live -- --tier core --confirm      # makes them
+```
+
+Direct Gemini stays the default: F1 was about the same (0.97 and 0.96 on originals, 0.97 for both on scans) and it was three times faster. Neither version passed every gate. See the [decision](evals/extraction/reports/DECISION.md) for the errors and limits.
 
 The seven benchmark physicians in `tests/benchmark.test.ts` were known during development. They catch regressions but don't prove ranking quality.
 

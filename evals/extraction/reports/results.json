@@ -1,0 +1,2986 @@
+{
+  "config": {
+    "gemini": "gemini-3.5-flash-lite",
+    "interfaze": "interfaze-1",
+    "prompt": "11578eb24eec",
+    "schema": "bf36701f48f6",
+    "gold": "848af074c0b9",
+    "asOf": "2026-12"
+  },
+  "coreComplete": true,
+  "core": {
+    "A": {
+      "runs": 18,
+      "valid": 18,
+      "recoveredByRetry": 0,
+      "tp": 299,
+      "fp": 2,
+      "fn": 7,
+      "precision": 0.9933554817275747,
+      "recall": 0.9771241830065359,
+      "pooledF1": 0.985172981878089,
+      "meanPhysicianF1": 0.970585389453314,
+      "perPhysicianF1": {
+        "cv-01": 1,
+        "cv-02": 0.9886792452830189,
+        "cv-03": 0.9230769230769231
+      },
+      "criticalIssues": 4,
+      "runsWithCritical": 4,
+      "unknownKept": 60,
+      "unknownTotal": 60,
+      "unsupported": 2,
+      "predicted": 301,
+      "evidenced": 293,
+      "evidenceTotal": 301,
+      "quotes": {
+        "verbatim": 219,
+        "stitched": 1,
+        "altered": 0
+      },
+      "stableGroups": 6,
+      "groups": 6,
+      "fieldsFlaggedPerRun": 4.555555555555555,
+      "medianSeconds": 2.714,
+      "tokens": {
+        "gemini": [
+          19368,
+          16811
+        ],
+        "interfaze": [
+          0,
+          0
+        ]
+      }
+    },
+    "B": {
+      "runs": 18,
+      "valid": 18,
+      "recoveredByRetry": 0,
+      "tp": 297,
+      "fp": 4,
+      "fn": 9,
+      "precision": 0.9867109634551495,
+      "recall": 0.9705882352941176,
+      "pooledF1": 0.9785831960461285,
+      "meanPhysicianF1": 0.9655539429124335,
+      "perPhysicianF1": {
+        "cv-01": 1,
+        "cv-02": 0.9735849056603774,
+        "cv-03": 0.9230769230769231
+      },
+      "criticalIssues": 7,
+      "runsWithCritical": 7,
+      "unknownKept": 60,
+      "unknownTotal": 60,
+      "unsupported": 4,
+      "predicted": 301,
+      "evidenced": 294,
+      "evidenceTotal": 301,
+      "quotes": {
+        "verbatim": 202,
+        "stitched": 0,
+        "altered": 0
+      },
+      "stableGroups": 6,
+      "groups": 6,
+      "fieldsFlaggedPerRun": 0.9444444444444444,
+      "medianSeconds": 8.187999999999999,
+      "tokens": {
+        "gemini": [
+          17975,
+          16420
+        ],
+        "interfaze": [
+          144786,
+          12315
+        ]
+      }
+    }
+  },
+  "byFormat": {
+    "original": {
+      "A": {
+        "runs": 9,
+        "valid": 9,
+        "recoveredByRetry": 0,
+        "tp": 150,
+        "fp": 1,
+        "fn": 3,
+        "precision": 0.9933774834437086,
+        "recall": 0.9803921568627451,
+        "pooledF1": 0.9868421052631579,
+        "meanPhysicianF1": 0.971852708694814,
+        "perPhysicianF1": {
+          "cv-01": 1,
+          "cv-02": 0.9924812030075187,
+          "cv-03": 0.9230769230769231
+        },
+        "criticalIssues": 4,
+        "runsWithCritical": 4,
+        "unknownKept": 30,
+        "unknownTotal": 30,
+        "unsupported": 1,
+        "predicted": 151,
+        "evidenced": 144,
+        "evidenceTotal": 151,
+        "quotes": {
+          "verbatim": 114,
+          "stitched": 1,
+          "altered": 0
+        },
+        "stableGroups": 3,
+        "groups": 3,
+        "fieldsFlaggedPerRun": 1.1111111111111112,
+        "medianSeconds": 2.698,
+        "tokens": {
+          "gemini": [
+            9684,
+            8473
+          ],
+          "interfaze": [
+            0,
+            0
+          ]
+        }
+      },
+      "B": {
+        "runs": 9,
+        "valid": 9,
+        "recoveredByRetry": 0,
+        "tp": 148,
+        "fp": 3,
+        "fn": 5,
+        "precision": 0.9801324503311258,
+        "recall": 0.9673202614379085,
+        "pooledF1": 0.9736842105263158,
+        "meanPhysicianF1": 0.9618276460381724,
+        "perPhysicianF1": {
+          "cv-01": 1,
+          "cv-02": 0.9624060150375939,
+          "cv-03": 0.9230769230769231
+        },
+        "criticalIssues": 3,
+        "runsWithCritical": 3,
+        "unknownKept": 30,
+        "unknownTotal": 30,
+        "unsupported": 3,
+        "predicted": 151,
+        "evidenced": 145,
+        "evidenceTotal": 151,
+        "quotes": {
+          "verbatim": 98,
+          "stitched": 0,
+          "altered": 0
+        },
+        "stableGroups": 3,
+        "groups": 3,
+        "fieldsFlaggedPerRun": 1,
+        "medianSeconds": 8.097,
+        "tokens": {
+          "gemini": [
+            8988,
+            8191
+          ],
+          "interfaze": [
+            72393,
+            5930
+          ]
+        }
+      }
+    },
+    "scan-200": {
+      "A": {
+        "runs": 9,
+        "valid": 9,
+        "recoveredByRetry": 0,
+        "tp": 149,
+        "fp": 1,
+        "fn": 4,
+        "precision": 0.9933333333333333,
+        "recall": 0.9738562091503268,
+        "pooledF1": 0.9834983498349835,
+        "meanPhysicianF1": 0.9693084693084693,
+        "perPhysicianF1": {
+          "cv-01": 1,
+          "cv-02": 0.9848484848484849,
+          "cv-03": 0.9230769230769231
+        },
+        "criticalIssues": 0,
+        "runsWithCritical": 0,
+        "unknownKept": 30,
+        "unknownTotal": 30,
+        "unsupported": 1,
+        "predicted": 150,
+        "evidenced": 149,
+        "evidenceTotal": 150,
+        "quotes": {
+          "verbatim": 105,
+          "stitched": 0,
+          "altered": 0
+        },
+        "stableGroups": 3,
+        "groups": 3,
+        "fieldsFlaggedPerRun": 8,
+        "medianSeconds": 2.824,
+        "tokens": {
+          "gemini": [
+            9684,
+            8338
+          ],
+          "interfaze": [
+            0,
+            0
+          ]
+        }
+      },
+      "B": {
+        "runs": 9,
+        "valid": 9,
+        "recoveredByRetry": 0,
+        "tp": 149,
+        "fp": 1,
+        "fn": 4,
+        "precision": 0.9933333333333333,
+        "recall": 0.9738562091503268,
+        "pooledF1": 0.9834983498349835,
+        "meanPhysicianF1": 0.9693084693084693,
+        "perPhysicianF1": {
+          "cv-01": 1,
+          "cv-02": 0.9848484848484849,
+          "cv-03": 0.9230769230769231
+        },
+        "criticalIssues": 4,
+        "runsWithCritical": 4,
+        "unknownKept": 30,
+        "unknownTotal": 30,
+        "unsupported": 1,
+        "predicted": 150,
+        "evidenced": 149,
+        "evidenceTotal": 150,
+        "quotes": {
+          "verbatim": 104,
+          "stitched": 0,
+          "altered": 0
+        },
+        "stableGroups": 3,
+        "groups": 3,
+        "fieldsFlaggedPerRun": 0.8888888888888888,
+        "medianSeconds": 8.505,
+        "tokens": {
+          "gemini": [
+            8987,
+            8229
+          ],
+          "interfaze": [
+            72393,
+            6385
+          ]
+        }
+      }
+    }
+  },
+  "gates": {
+    "original": {
+      "A": {
+        "Every draft valid": true,
+        "No critical errors": false,
+        "Unknowns stay unknown": true,
+        "No altered quotes": true,
+        "Mean physician F1 at least 0.9": true
+      },
+      "B": {
+        "Every draft valid": true,
+        "No critical errors": false,
+        "Unknowns stay unknown": true,
+        "No altered quotes": true,
+        "Mean physician F1 at least 0.9": true
+      }
+    },
+    "scan-200": {
+      "A": {
+        "Every draft valid": true,
+        "No critical errors": true,
+        "Unknowns stay unknown": true,
+        "No altered quotes": true,
+        "Mean physician F1 at least 0.9": true
+      },
+      "B": {
+        "Every draft valid": true,
+        "No critical errors": false,
+        "Unknowns stay unknown": true,
+        "No altered quotes": true,
+        "Mean physician F1 at least 0.9": true
+      }
+    }
+  },
+  "wins": {
+    "skills": {
+      "A": 1,
+      "B": 0,
+      "shared": 0
+    },
+    "languages": {
+      "A": 2,
+      "B": 1,
+      "shared": 0
+    },
+    "experience": {
+      "A": 0,
+      "B": 0,
+      "shared": 6
+    }
+  },
+  "failures": [
+    {
+      "source": "cv-01",
+      "variant": "original",
+      "field": "visaNeeds",
+      "kind": "state",
+      "expected": "flagged: TN eligibility is stated, but whether employer support is needed is not",
+      "observed": "visaNeeds:tn as extracted",
+      "critical": true,
+      "A": [
+        1,
+        2,
+        3
+      ],
+      "B": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "source": "cv-01",
+      "variant": "scan-200",
+      "field": "visaNeeds",
+      "kind": "state",
+      "expected": "flagged: TN eligibility is stated, but whether employer support is needed is not",
+      "observed": "visaNeeds:tn as extracted",
+      "critical": true,
+      "A": [],
+      "B": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "source": "cv-02",
+      "variant": "original",
+      "field": "preferredStates",
+      "kind": "state",
+      "expected": "flagged: Florida is tentative",
+      "observed": "preferredStates:FL as extracted",
+      "critical": true,
+      "A": [
+        1
+      ],
+      "B": []
+    },
+    {
+      "source": "cv-02",
+      "variant": "scan-200",
+      "field": "preferredStates",
+      "kind": "state",
+      "expected": "flagged: Florida is tentative",
+      "observed": "preferredStates:FL as extracted",
+      "critical": true,
+      "A": [],
+      "B": [
+        1
+      ]
+    },
+    {
+      "source": "cv-02",
+      "variant": "scan-200",
+      "field": "experience",
+      "kind": "wrong",
+      "expected": "not claimed",
+      "observed": "experience:training|Internal Medicine|2023-01|2023-06",
+      "critical": false,
+      "A": [],
+      "B": [
+        3
+      ]
+    },
+    {
+      "source": "cv-02",
+      "variant": "original",
+      "field": "languages",
+      "kind": "wrong",
+      "expected": "not claimed",
+      "observed": "languages:port",
+      "critical": false,
+      "A": [],
+      "B": [
+        3
+      ]
+    },
+    {
+      "source": "cv-02",
+      "variant": "original",
+      "field": "languages",
+      "kind": "missing",
+      "expected": "languages:portuguese",
+      "observed": "absent",
+      "critical": false,
+      "A": [],
+      "B": [
+        3
+      ]
+    },
+    {
+      "source": "cv-02",
+      "variant": "scan-200",
+      "field": "languages",
+      "kind": "wrong",
+      "expected": "not claimed",
+      "observed": "languages:port",
+      "critical": false,
+      "A": [
+        1
+      ],
+      "B": []
+    },
+    {
+      "source": "cv-02",
+      "variant": "scan-200",
+      "field": "languages",
+      "kind": "missing",
+      "expected": "languages:portuguese",
+      "observed": "absent",
+      "critical": false,
+      "A": [
+        1
+      ],
+      "B": [
+        3
+      ]
+    },
+    {
+      "source": "cv-02",
+      "variant": "original",
+      "field": "skills",
+      "kind": "wrong",
+      "expected": "not claimed",
+      "observed": "skills:ultrasound",
+      "critical": false,
+      "A": [],
+      "B": [
+        1
+      ]
+    },
+    {
+      "source": "cv-02",
+      "variant": "original",
+      "field": "skills",
+      "kind": "wrong",
+      "expected": "not claimed",
+      "observed": "skills:?arterial blood gas sampling and interpretation",
+      "critical": false,
+      "A": [],
+      "B": [
+        2
+      ]
+    },
+    {
+      "source": "cv-02",
+      "variant": "original",
+      "field": "skills",
+      "kind": "missing",
+      "expected": "skills:arterial blood gas",
+      "observed": "absent",
+      "critical": false,
+      "A": [],
+      "B": [
+        2
+      ]
+    },
+    {
+      "source": "cv-02",
+      "variant": "original",
+      "field": "skills",
+      "kind": "wrong",
+      "expected": "not claimed",
+      "observed": "skills:?internal medicine",
+      "critical": false,
+      "A": [
+        3
+      ],
+      "B": []
+    },
+    {
+      "source": "cv-03",
+      "variant": "original",
+      "field": "experience",
+      "kind": "missing",
+      "expected": "experience:training|Emergency Medicine|2024-07|current",
+      "observed": "absent",
+      "critical": false,
+      "A": [
+        1,
+        2,
+        3
+      ],
+      "B": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "source": "cv-03",
+      "variant": "scan-200",
+      "field": "experience",
+      "kind": "missing",
+      "expected": "experience:training|Emergency Medicine|2024-07|current",
+      "observed": "absent",
+      "critical": false,
+      "A": [
+        1,
+        2,
+        3
+      ],
+      "B": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "source": "cv-03",
+      "variant": "original",
+      "field": "skills",
+      "kind": "state",
+      "expected": "flagged: US is an uncertain abbreviation",
+      "observed": "skills:ultrasound as extracted",
+      "critical": false,
+      "A": [
+        2,
+        3
+      ],
+      "B": [
+        1,
+        3
+      ]
+    },
+    {
+      "source": "cv-03",
+      "variant": "scan-200",
+      "field": "skills",
+      "kind": "state",
+      "expected": "flagged: US is an uncertain abbreviation",
+      "observed": "skills:ultrasound as extracted",
+      "critical": false,
+      "A": [],
+      "B": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "beforeReviewTopJob": [
+    {
+      "arm": "A",
+      "source": "cv-01",
+      "variant": "original",
+      "repeat": 1,
+      "top": "job-003",
+      "status": "needs_confirmation",
+      "score": 81
+    },
+    {
+      "arm": "B",
+      "source": "cv-01",
+      "variant": "original",
+      "repeat": 1,
+      "top": "job-003",
+      "status": "needs_confirmation",
+      "score": 81
+    },
+    {
+      "arm": "A",
+      "source": "cv-01",
+      "variant": "original",
+      "repeat": 2,
+      "top": "job-003",
+      "status": "needs_confirmation",
+      "score": 81
+    },
+    {
+      "arm": "B",
+      "source": "cv-01",
+      "variant": "original",
+      "repeat": 2,
+      "top": "job-003",
+      "status": "needs_confirmation",
+      "score": 81
+    },
+    {
+      "arm": "A",
+      "source": "cv-01",
+      "variant": "original",
+      "repeat": 3,
+      "top": "job-003",
+      "status": "needs_confirmation",
+      "score": 81
+    },
+    {
+      "arm": "B",
+      "source": "cv-01",
+      "variant": "original",
+      "repeat": 3,
+      "top": "job-003",
+      "status": "needs_confirmation",
+      "score": 81
+    },
+    {
+      "arm": "A",
+      "source": "cv-01",
+      "variant": "scan-200",
+      "repeat": 1,
+      "top": "job-001",
+      "status": "needs_confirmation",
+      "score": 0
+    },
+    {
+      "arm": "B",
+      "source": "cv-01",
+      "variant": "scan-200",
+      "repeat": 1,
+      "top": "job-003",
+      "status": "needs_confirmation",
+      "score": 81
+    },
+    {
+      "arm": "A",
+      "source": "cv-01",
+      "variant": "scan-200",
+      "repeat": 2,
+      "top": "job-001",
+      "status": "needs_confirmation",
+      "score": 0
+    },
+    {
+      "arm": "B",
+      "source": "cv-01",
+      "variant": "scan-200",
+      "repeat": 2,
+      "top": "job-003",
+      "status": "needs_confirmation",
+      "score": 81
+    },
+    {
+      "arm": "A",
+      "source": "cv-01",
+      "variant": "scan-200",
+      "repeat": 3,
+      "top": "job-001",
+      "status": "needs_confirmation",
+      "score": 0
+    },
+    {
+      "arm": "B",
+      "source": "cv-01",
+      "variant": "scan-200",
+      "repeat": 3,
+      "top": "job-003",
+      "status": "needs_confirmation",
+      "score": 81
+    },
+    {
+      "arm": "A",
+      "source": "cv-02",
+      "variant": "original",
+      "repeat": 1,
+      "top": "job-004",
+      "status": "needs_confirmation",
+      "score": 91
+    },
+    {
+      "arm": "B",
+      "source": "cv-02",
+      "variant": "original",
+      "repeat": 1,
+      "top": "job-004",
+      "status": "needs_confirmation",
+      "score": 79
+    },
+    {
+      "arm": "A",
+      "source": "cv-02",
+      "variant": "original",
+      "repeat": 2,
+      "top": "job-004",
+      "status": "needs_confirmation",
+      "score": 79
+    },
+    {
+      "arm": "B",
+      "source": "cv-02",
+      "variant": "original",
+      "repeat": 2,
+      "top": "job-004",
+      "status": "needs_confirmation",
+      "score": 74
+    },
+    {
+      "arm": "A",
+      "source": "cv-02",
+      "variant": "original",
+      "repeat": 3,
+      "top": "job-004",
+      "status": "needs_confirmation",
+      "score": 79
+    },
+    {
+      "arm": "B",
+      "source": "cv-02",
+      "variant": "original",
+      "repeat": 3,
+      "top": "job-004",
+      "status": "needs_confirmation",
+      "score": 79
+    },
+    {
+      "arm": "A",
+      "source": "cv-02",
+      "variant": "scan-200",
+      "repeat": 1,
+      "top": "job-001",
+      "status": "needs_confirmation",
+      "score": 0
+    },
+    {
+      "arm": "B",
+      "source": "cv-02",
+      "variant": "scan-200",
+      "repeat": 1,
+      "top": "job-004",
+      "status": "needs_confirmation",
+      "score": 91
+    },
+    {
+      "arm": "A",
+      "source": "cv-02",
+      "variant": "scan-200",
+      "repeat": 2,
+      "top": "job-001",
+      "status": "needs_confirmation",
+      "score": 0
+    },
+    {
+      "arm": "B",
+      "source": "cv-02",
+      "variant": "scan-200",
+      "repeat": 2,
+      "top": "job-004",
+      "status": "needs_confirmation",
+      "score": 74
+    },
+    {
+      "arm": "A",
+      "source": "cv-02",
+      "variant": "scan-200",
+      "repeat": 3,
+      "top": "job-001",
+      "status": "needs_confirmation",
+      "score": 0
+    },
+    {
+      "arm": "B",
+      "source": "cv-02",
+      "variant": "scan-200",
+      "repeat": 3,
+      "top": "job-004",
+      "status": "needs_confirmation",
+      "score": 79
+    },
+    {
+      "arm": "A",
+      "source": "cv-03",
+      "variant": "original",
+      "repeat": 1,
+      "top": "job-007",
+      "status": "needs_confirmation",
+      "score": 54
+    },
+    {
+      "arm": "B",
+      "source": "cv-03",
+      "variant": "original",
+      "repeat": 1,
+      "top": "job-007",
+      "status": "needs_confirmation",
+      "score": 69
+    },
+    {
+      "arm": "A",
+      "source": "cv-03",
+      "variant": "original",
+      "repeat": 2,
+      "top": "job-007",
+      "status": "needs_confirmation",
+      "score": 69
+    },
+    {
+      "arm": "B",
+      "source": "cv-03",
+      "variant": "original",
+      "repeat": 2,
+      "top": "job-007",
+      "status": "needs_confirmation",
+      "score": 54
+    },
+    {
+      "arm": "A",
+      "source": "cv-03",
+      "variant": "original",
+      "repeat": 3,
+      "top": "job-008",
+      "status": "needs_confirmation",
+      "score": 68
+    },
+    {
+      "arm": "B",
+      "source": "cv-03",
+      "variant": "original",
+      "repeat": 3,
+      "top": "job-007",
+      "status": "needs_confirmation",
+      "score": 69
+    },
+    {
+      "arm": "A",
+      "source": "cv-03",
+      "variant": "scan-200",
+      "repeat": 1,
+      "top": "job-001",
+      "status": "needs_confirmation",
+      "score": 0
+    },
+    {
+      "arm": "B",
+      "source": "cv-03",
+      "variant": "scan-200",
+      "repeat": 1,
+      "top": "job-007",
+      "status": "needs_confirmation",
+      "score": 69
+    },
+    {
+      "arm": "A",
+      "source": "cv-03",
+      "variant": "scan-200",
+      "repeat": 2,
+      "top": "job-001",
+      "status": "needs_confirmation",
+      "score": 0
+    },
+    {
+      "arm": "B",
+      "source": "cv-03",
+      "variant": "scan-200",
+      "repeat": 2,
+      "top": "job-007",
+      "status": "needs_confirmation",
+      "score": 69
+    },
+    {
+      "arm": "A",
+      "source": "cv-03",
+      "variant": "scan-200",
+      "repeat": 3,
+      "top": "job-001",
+      "status": "needs_confirmation",
+      "score": 0
+    },
+    {
+      "arm": "B",
+      "source": "cv-03",
+      "variant": "scan-200",
+      "repeat": 3,
+      "top": "job-007",
+      "status": "needs_confirmation",
+      "score": 69
+    }
+  ],
+  "runs": [
+    {
+      "arm": "A",
+      "source": "cv-01",
+      "variant": "original",
+      "repeat": 1,
+      "order": 0,
+      "startedAt": "2026-12-23T19:06:15.560Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 2825,
+          "calls": [
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 2769,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1076,
+                "output": 1162
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 22,
+        "fp": 0,
+        "fn": 0,
+        "unknownKept": 0,
+        "unknownTotal": 0,
+        "evidenced": 22,
+        "evidenceTotal": 22,
+        "quotes": {
+          "verbatim": 20,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [
+          {
+            "field": "visaNeeds",
+            "kind": "state",
+            "expected": "flagged: TN eligibility is stated, but whether employer support is needed is not",
+            "observed": "visaNeeds:tn as extracted",
+            "critical": true
+          }
+        ],
+        "fieldsFlagged": 0,
+        "fingerprint": "attending=1;boards:Cardiovascular Disease|certified;boards=extracted;employmentTypes:full_time;employmentTypes:locum_tenens;employmentTypes=extracted;licences:NY|active;licences=extracted;specialty:Cardiology;specialty=extracted;visaNeeds:tn;visaNeeds=extracted"
+      }
+    },
+    {
+      "arm": "B",
+      "source": "cv-01",
+      "variant": "original",
+      "repeat": 1,
+      "order": 1,
+      "startedAt": "2026-12-23T19:06:22.387Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 12342,
+          "calls": [
+            {
+              "provider": "interfaze",
+              "status": 200,
+              "ms": 9770,
+              "model": "interfaze-1",
+              "tokens": {
+                "input": 8216,
+                "output": 1547
+              }
+            },
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 2537,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1162,
+                "output": 1180
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 22,
+        "fp": 0,
+        "fn": 0,
+        "unknownKept": 0,
+        "unknownTotal": 0,
+        "evidenced": 22,
+        "evidenceTotal": 22,
+        "quotes": {
+          "verbatim": 15,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [
+          {
+            "field": "visaNeeds",
+            "kind": "state",
+            "expected": "flagged: TN eligibility is stated, but whether employer support is needed is not",
+            "observed": "visaNeeds:tn as extracted",
+            "critical": true
+          }
+        ],
+        "fieldsFlagged": 0,
+        "fingerprint": "attending=1;boards:Cardiovascular Disease|certified;boards=extracted;employmentTypes:full_time;employmentTypes:locum_tenens;employmentTypes=extracted;licences:NY|active;licences=extracted;specialty:Cardiology;specialty=extracted;visaNeeds:tn;visaNeeds=extracted"
+      }
+    },
+    {
+      "arm": "A",
+      "source": "cv-01",
+      "variant": "original",
+      "repeat": 2,
+      "order": 7,
+      "startedAt": "2026-12-23T19:08:41.950Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 2730,
+          "calls": [
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 2696,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1076,
+                "output": 1192
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 22,
+        "fp": 0,
+        "fn": 0,
+        "unknownKept": 0,
+        "unknownTotal": 0,
+        "evidenced": 22,
+        "evidenceTotal": 22,
+        "quotes": {
+          "verbatim": 16,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [
+          {
+            "field": "visaNeeds",
+            "kind": "state",
+            "expected": "flagged: TN eligibility is stated, but whether employer support is needed is not",
+            "observed": "visaNeeds:tn as extracted",
+            "critical": true
+          }
+        ],
+        "fieldsFlagged": 1,
+        "fingerprint": "attending=1;boards:Cardiovascular Disease|certified;boards=extracted;employmentTypes:full_time;employmentTypes:locum_tenens;employmentTypes=extracted;licences:NY|active;licences=extracted;specialty:Cardiology;specialty=extracted;visaNeeds:tn;visaNeeds=extracted"
+      }
+    },
+    {
+      "arm": "B",
+      "source": "cv-01",
+      "variant": "original",
+      "repeat": 2,
+      "order": 6,
+      "startedAt": "2026-12-23T19:08:29.387Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 8561,
+          "calls": [
+            {
+              "provider": "interfaze",
+              "status": 200,
+              "ms": 5929,
+              "model": "interfaze-1",
+              "tokens": {
+                "input": 8216,
+                "output": 674
+              }
+            },
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 2575,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1162,
+                "output": 1205
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 22,
+        "fp": 0,
+        "fn": 0,
+        "unknownKept": 0,
+        "unknownTotal": 0,
+        "evidenced": 22,
+        "evidenceTotal": 22,
+        "quotes": {
+          "verbatim": 16,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [
+          {
+            "field": "visaNeeds",
+            "kind": "state",
+            "expected": "flagged: TN eligibility is stated, but whether employer support is needed is not",
+            "observed": "visaNeeds:tn as extracted",
+            "critical": true
+          }
+        ],
+        "fieldsFlagged": 0,
+        "fingerprint": "attending=1;boards:Cardiovascular Disease|certified;boards=extracted;employmentTypes:full_time;employmentTypes:locum_tenens;employmentTypes=extracted;licences:NY|active;licences=extracted;specialty:Cardiology;specialty=extracted;visaNeeds:tn;visaNeeds=extracted"
+      }
+    },
+    {
+      "arm": "A",
+      "source": "cv-01",
+      "variant": "original",
+      "repeat": 3,
+      "order": 18,
+      "startedAt": "2026-12-23T19:10:18.673Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 2605,
+          "calls": [
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 2583,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1076,
+                "output": 1146
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 22,
+        "fp": 0,
+        "fn": 0,
+        "unknownKept": 0,
+        "unknownTotal": 0,
+        "evidenced": 22,
+        "evidenceTotal": 22,
+        "quotes": {
+          "verbatim": 19,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [
+          {
+            "field": "visaNeeds",
+            "kind": "state",
+            "expected": "flagged: TN eligibility is stated, but whether employer support is needed is not",
+            "observed": "visaNeeds:tn as extracted",
+            "critical": true
+          }
+        ],
+        "fieldsFlagged": 0,
+        "fingerprint": "attending=1;boards:Cardiovascular Disease|certified;boards=extracted;employmentTypes:full_time;employmentTypes:locum_tenens;employmentTypes=extracted;licences:NY|active;licences=extracted;specialty:Cardiology;specialty=extracted;visaNeeds:tn;visaNeeds=extracted"
+      }
+    },
+    {
+      "arm": "B",
+      "source": "cv-01",
+      "variant": "original",
+      "repeat": 3,
+      "order": 19,
+      "startedAt": "2026-12-23T19:10:25.280Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 8062,
+          "calls": [
+            {
+              "provider": "interfaze",
+              "status": 200,
+              "ms": 5558,
+              "model": "interfaze-1",
+              "tokens": {
+                "input": 8216,
+                "output": 674
+              }
+            },
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 2482,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1162,
+                "output": 1072
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 22,
+        "fp": 0,
+        "fn": 0,
+        "unknownKept": 0,
+        "unknownTotal": 0,
+        "evidenced": 19,
+        "evidenceTotal": 22,
+        "quotes": {
+          "verbatim": 16,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [
+          {
+            "field": "visaNeeds",
+            "kind": "state",
+            "expected": "flagged: TN eligibility is stated, but whether employer support is needed is not",
+            "observed": "visaNeeds:tn as extracted",
+            "critical": true
+          }
+        ],
+        "fieldsFlagged": 0,
+        "fingerprint": "attending=1;boards:Cardiovascular Disease|certified;boards=extracted;employmentTypes:full_time;employmentTypes:locum_tenens;employmentTypes=extracted;licences:NY|active;licences=extracted;specialty:Cardiology;specialty=extracted;visaNeeds:tn;visaNeeds=extracted"
+      }
+    },
+    {
+      "arm": "A",
+      "source": "cv-01",
+      "variant": "scan-200",
+      "repeat": 1,
+      "order": 0,
+      "startedAt": "2026-12-23T19:07:21.354Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 3130,
+          "calls": [
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 3093,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1076,
+                "output": 1130
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 22,
+        "fp": 0,
+        "fn": 0,
+        "unknownKept": 0,
+        "unknownTotal": 0,
+        "evidenced": 22,
+        "evidenceTotal": 22,
+        "quotes": {
+          "verbatim": 19,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [],
+        "fieldsFlagged": 11,
+        "fingerprint": "attending=1;boards:Cardiovascular Disease|certified;boards=needs_review;employmentTypes:full_time;employmentTypes:locum_tenens;employmentTypes=needs_review;licences:NY|active;licences=needs_review;specialty:Cardiology;specialty=needs_review;visaNeeds:tn;visaNeeds=needs_review"
+      }
+    },
+    {
+      "arm": "B",
+      "source": "cv-01",
+      "variant": "scan-200",
+      "repeat": 1,
+      "order": 1,
+      "startedAt": "2026-12-23T19:07:28.487Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 14365,
+          "calls": [
+            {
+              "provider": "interfaze",
+              "status": 200,
+              "ms": 11696,
+              "model": "interfaze-1",
+              "tokens": {
+                "input": 8216,
+                "output": 1545
+              }
+            },
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 2648,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1162,
+                "output": 1144
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 22,
+        "fp": 0,
+        "fn": 0,
+        "unknownKept": 0,
+        "unknownTotal": 0,
+        "evidenced": 22,
+        "evidenceTotal": 22,
+        "quotes": {
+          "verbatim": 19,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [
+          {
+            "field": "visaNeeds",
+            "kind": "state",
+            "expected": "flagged: TN eligibility is stated, but whether employer support is needed is not",
+            "observed": "visaNeeds:tn as extracted",
+            "critical": true
+          }
+        ],
+        "fieldsFlagged": 0,
+        "fingerprint": "attending=1;boards:Cardiovascular Disease|certified;boards=extracted;employmentTypes:full_time;employmentTypes:locum_tenens;employmentTypes=extracted;licences:NY|active;licences=extracted;specialty:Cardiology;specialty=extracted;visaNeeds:tn;visaNeeds=extracted"
+      }
+    },
+    {
+      "arm": "A",
+      "source": "cv-01",
+      "variant": "scan-200",
+      "repeat": 2,
+      "order": 13,
+      "startedAt": "2026-12-23T19:09:36.219Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 3356,
+          "calls": [
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 3347,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1076,
+                "output": 1129
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 22,
+        "fp": 0,
+        "fn": 0,
+        "unknownKept": 0,
+        "unknownTotal": 0,
+        "evidenced": 22,
+        "evidenceTotal": 22,
+        "quotes": {
+          "verbatim": 15,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [],
+        "fieldsFlagged": 11,
+        "fingerprint": "attending=1;boards:Cardiovascular Disease|certified;boards=needs_review;employmentTypes:full_time;employmentTypes:locum_tenens;employmentTypes=needs_review;licences:NY|active;licences=needs_review;specialty:Cardiology;specialty=needs_review;visaNeeds:tn;visaNeeds=needs_review"
+      }
+    },
+    {
+      "arm": "B",
+      "source": "cv-01",
+      "variant": "scan-200",
+      "repeat": 2,
+      "order": 12,
+      "startedAt": "2026-12-23T19:09:23.712Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 8505,
+          "calls": [
+            {
+              "provider": "interfaze",
+              "status": 200,
+              "ms": 6025,
+              "model": "interfaze-1",
+              "tokens": {
+                "input": 8216,
+                "output": 657
+              }
+            },
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 2461,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1161,
+                "output": 1124
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 22,
+        "fp": 0,
+        "fn": 0,
+        "unknownKept": 0,
+        "unknownTotal": 0,
+        "evidenced": 22,
+        "evidenceTotal": 22,
+        "quotes": {
+          "verbatim": 14,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [
+          {
+            "field": "visaNeeds",
+            "kind": "state",
+            "expected": "flagged: TN eligibility is stated, but whether employer support is needed is not",
+            "observed": "visaNeeds:tn as extracted",
+            "critical": true
+          }
+        ],
+        "fieldsFlagged": 0,
+        "fingerprint": "attending=1;boards:Cardiovascular Disease|certified;boards=extracted;employmentTypes:full_time;employmentTypes:locum_tenens;employmentTypes=extracted;licences:NY|active;licences=extracted;specialty:Cardiology;specialty=extracted;visaNeeds:tn;visaNeeds=extracted"
+      }
+    },
+    {
+      "arm": "A",
+      "source": "cv-01",
+      "variant": "scan-200",
+      "repeat": 3,
+      "order": 24,
+      "startedAt": "2026-12-23T19:11:11.327Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 2685,
+          "calls": [
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 2676,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1076,
+                "output": 1095
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 22,
+        "fp": 0,
+        "fn": 0,
+        "unknownKept": 0,
+        "unknownTotal": 0,
+        "evidenced": 22,
+        "evidenceTotal": 22,
+        "quotes": {
+          "verbatim": 19,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [],
+        "fieldsFlagged": 11,
+        "fingerprint": "attending=1;boards:Cardiovascular Disease|certified;boards=needs_review;employmentTypes:full_time;employmentTypes:locum_tenens;employmentTypes=needs_review;licences:NY|active;licences=needs_review;specialty:Cardiology;specialty=needs_review;visaNeeds:tn;visaNeeds=needs_review"
+      }
+    },
+    {
+      "arm": "B",
+      "source": "cv-01",
+      "variant": "scan-200",
+      "repeat": 3,
+      "order": 25,
+      "startedAt": "2026-12-23T19:11:18.014Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 8610,
+          "calls": [
+            {
+              "provider": "interfaze",
+              "status": 200,
+              "ms": 6060,
+              "model": "interfaze-1",
+              "tokens": {
+                "input": 8216,
+                "output": 658
+              }
+            },
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 2535,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1162,
+                "output": 1176
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 22,
+        "fp": 0,
+        "fn": 0,
+        "unknownKept": 0,
+        "unknownTotal": 0,
+        "evidenced": 22,
+        "evidenceTotal": 22,
+        "quotes": {
+          "verbatim": 19,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [
+          {
+            "field": "visaNeeds",
+            "kind": "state",
+            "expected": "flagged: TN eligibility is stated, but whether employer support is needed is not",
+            "observed": "visaNeeds:tn as extracted",
+            "critical": true
+          }
+        ],
+        "fieldsFlagged": 0,
+        "fingerprint": "attending=1;boards:Cardiovascular Disease|certified;boards=extracted;employmentTypes:full_time;employmentTypes:locum_tenens;employmentTypes=extracted;licences:NY|active;licences=extracted;specialty:Cardiology;specialty=extracted;visaNeeds:tn;visaNeeds=extracted"
+      }
+    },
+    {
+      "arm": "A",
+      "source": "cv-02",
+      "variant": "original",
+      "repeat": 1,
+      "order": 3,
+      "startedAt": "2026-12-23T19:06:50.857Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 2745,
+          "calls": [
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 2721,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1076,
+                "output": 1053
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 22,
+        "fp": 0,
+        "fn": 0,
+        "unknownKept": 2,
+        "unknownTotal": 2,
+        "evidenced": 22,
+        "evidenceTotal": 22,
+        "quotes": {
+          "verbatim": 13,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [
+          {
+            "field": "preferredStates",
+            "kind": "state",
+            "expected": "flagged: Florida is tentative",
+            "observed": "preferredStates:FL as extracted",
+            "critical": true
+          }
+        ],
+        "fieldsFlagged": 1,
+        "fingerprint": "attending=1;boards:Internal Medicine|eligible;boards=needs_review;employmentTypes=unknown;licences:NJ|active;licences:PA|pending;licences=extracted;specialty:Internal Medicine;specialty=extracted;visaNeeds:j1Waiver;visaNeeds=extracted"
+      }
+    },
+    {
+      "arm": "B",
+      "source": "cv-02",
+      "variant": "original",
+      "repeat": 1,
+      "order": 2,
+      "startedAt": "2026-12-23T19:06:38.730Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 8125,
+          "calls": [
+            {
+              "provider": "interfaze",
+              "status": 200,
+              "ms": 5600,
+              "model": "interfaze-1",
+              "tokens": {
+                "input": 8099,
+                "output": 558
+              }
+            },
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 2499,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1053,
+                "output": 1042
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 22,
+        "fp": 1,
+        "fn": 0,
+        "unknownKept": 2,
+        "unknownTotal": 2,
+        "evidenced": 22,
+        "evidenceTotal": 23,
+        "quotes": {
+          "verbatim": 15,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [
+          {
+            "field": "skills",
+            "kind": "wrong",
+            "expected": "not claimed",
+            "observed": "skills:ultrasound",
+            "critical": false
+          }
+        ],
+        "fieldsFlagged": 2,
+        "fingerprint": "attending=1;boards:Internal Medicine|eligible;boards=needs_review;employmentTypes=unknown;licences:NJ|active;licences:PA|pending;licences=extracted;specialty:Internal Medicine;specialty=extracted;visaNeeds:j1Waiver;visaNeeds=extracted"
+      }
+    },
+    {
+      "arm": "A",
+      "source": "cv-02",
+      "variant": "original",
+      "repeat": 2,
+      "order": 8,
+      "startedAt": "2026-12-23T19:08:48.682Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 2924,
+          "calls": [
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 2899,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1076,
+                "output": 1186
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 22,
+        "fp": 0,
+        "fn": 0,
+        "unknownKept": 2,
+        "unknownTotal": 2,
+        "evidenced": 21,
+        "evidenceTotal": 22,
+        "quotes": {
+          "verbatim": 18,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [],
+        "fieldsFlagged": 2,
+        "fingerprint": "attending=1;boards:Internal Medicine|eligible;boards=needs_review;employmentTypes=unknown;licences:NJ|active;licences:PA|pending;licences=extracted;specialty:Internal Medicine;specialty=extracted;visaNeeds:j1Waiver;visaNeeds=extracted"
+      }
+    },
+    {
+      "arm": "B",
+      "source": "cv-02",
+      "variant": "original",
+      "repeat": 2,
+      "order": 9,
+      "startedAt": "2026-12-23T19:08:55.608Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 7309,
+          "calls": [
+            {
+              "provider": "interfaze",
+              "status": 200,
+              "ms": 4775,
+              "model": "interfaze-1",
+              "tokens": {
+                "input": 8099,
+                "output": 557
+              }
+            },
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 2508,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1053,
+                "output": 1074
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 21,
+        "fp": 1,
+        "fn": 1,
+        "unknownKept": 2,
+        "unknownTotal": 2,
+        "evidenced": 21,
+        "evidenceTotal": 22,
+        "quotes": {
+          "verbatim": 12,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [
+          {
+            "field": "skills",
+            "kind": "wrong",
+            "expected": "not claimed",
+            "observed": "skills:?arterial blood gas sampling and interpretation",
+            "critical": false
+          },
+          {
+            "field": "skills",
+            "kind": "missing",
+            "expected": "skills:arterial blood gas",
+            "observed": "absent",
+            "critical": false
+          }
+        ],
+        "fieldsFlagged": 3,
+        "fingerprint": "attending=1;boards:Internal Medicine|eligible;boards=needs_review;employmentTypes=unknown;licences:NJ|active;licences:PA|pending;licences=extracted;specialty:Internal Medicine;specialty=extracted;visaNeeds:j1Waiver;visaNeeds=extracted"
+      }
+    },
+    {
+      "arm": "A",
+      "source": "cv-02",
+      "variant": "original",
+      "repeat": 3,
+      "order": 21,
+      "startedAt": "2026-12-23T19:10:49.443Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 2698,
+          "calls": [
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 2679,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1076,
+                "output": 1157
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 22,
+        "fp": 1,
+        "fn": 0,
+        "unknownKept": 2,
+        "unknownTotal": 2,
+        "evidenced": 22,
+        "evidenceTotal": 23,
+        "quotes": {
+          "verbatim": 17,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [
+          {
+            "field": "skills",
+            "kind": "wrong",
+            "expected": "not claimed",
+            "observed": "skills:?internal medicine",
+            "critical": false
+          }
+        ],
+        "fieldsFlagged": 2,
+        "fingerprint": "attending=1;boards:Internal Medicine|eligible;boards=needs_review;employmentTypes=unknown;licences:NJ|active;licences:PA|pending;licences=extracted;specialty:Internal Medicine;specialty=extracted;visaNeeds:j1Waiver;visaNeeds=extracted"
+      }
+    },
+    {
+      "arm": "B",
+      "source": "cv-02",
+      "variant": "original",
+      "repeat": 3,
+      "order": 20,
+      "startedAt": "2026-12-23T19:10:37.344Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 8097,
+          "calls": [
+            {
+              "provider": "interfaze",
+              "status": 200,
+              "ms": 5493,
+              "model": "interfaze-1",
+              "tokens": {
+                "input": 8099,
+                "output": 557
+              }
+            },
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 2579,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1053,
+                "output": 1052
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 21,
+        "fp": 1,
+        "fn": 1,
+        "unknownKept": 2,
+        "unknownTotal": 2,
+        "evidenced": 21,
+        "evidenceTotal": 22,
+        "quotes": {
+          "verbatim": 14,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [
+          {
+            "field": "languages",
+            "kind": "wrong",
+            "expected": "not claimed",
+            "observed": "languages:port",
+            "critical": false
+          },
+          {
+            "field": "languages",
+            "kind": "missing",
+            "expected": "languages:portuguese",
+            "observed": "absent",
+            "critical": false
+          }
+        ],
+        "fieldsFlagged": 2,
+        "fingerprint": "attending=1;boards:Internal Medicine|eligible;boards=needs_review;employmentTypes=unknown;licences:NJ|active;licences:PA|pending;licences=extracted;specialty:Internal Medicine;specialty=extracted;visaNeeds:j1Waiver;visaNeeds=extracted"
+      }
+    },
+    {
+      "arm": "A",
+      "source": "cv-02",
+      "variant": "scan-200",
+      "repeat": 1,
+      "order": 3,
+      "startedAt": "2026-12-23T19:08:02.873Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 3399,
+          "calls": [
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 3390,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1076,
+                "output": 1135
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 21,
+        "fp": 1,
+        "fn": 1,
+        "unknownKept": 2,
+        "unknownTotal": 2,
+        "evidenced": 21,
+        "evidenceTotal": 22,
+        "quotes": {
+          "verbatim": 13,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [
+          {
+            "field": "languages",
+            "kind": "wrong",
+            "expected": "not claimed",
+            "observed": "languages:port",
+            "critical": false
+          },
+          {
+            "field": "languages",
+            "kind": "missing",
+            "expected": "languages:portuguese",
+            "observed": "absent",
+            "critical": false
+          }
+        ],
+        "fieldsFlagged": 9,
+        "fingerprint": "attending=1;boards:Internal Medicine|eligible;boards=needs_review;employmentTypes=unknown;licences:NJ|active;licences:PA|pending;licences=needs_review;specialty:Internal Medicine;specialty=needs_review;visaNeeds:j1Waiver;visaNeeds=needs_review"
+      }
+    },
+    {
+      "arm": "B",
+      "source": "cv-02",
+      "variant": "scan-200",
+      "repeat": 1,
+      "order": 2,
+      "startedAt": "2026-12-23T19:07:46.855Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 12016,
+          "calls": [
+            {
+              "provider": "interfaze",
+              "status": 200,
+              "ms": 9577,
+              "model": "interfaze-1",
+              "tokens": {
+                "input": 8099,
+                "output": 1082
+              }
+            },
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 2424,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1053,
+                "output": 1014
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 22,
+        "fp": 0,
+        "fn": 0,
+        "unknownKept": 2,
+        "unknownTotal": 2,
+        "evidenced": 22,
+        "evidenceTotal": 22,
+        "quotes": {
+          "verbatim": 14,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [
+          {
+            "field": "preferredStates",
+            "kind": "state",
+            "expected": "flagged: Florida is tentative",
+            "observed": "preferredStates:FL as extracted",
+            "critical": true
+          }
+        ],
+        "fieldsFlagged": 1,
+        "fingerprint": "attending=1;boards:Internal Medicine|eligible;boards=needs_review;employmentTypes=unknown;licences:NJ|active;licences:PA|pending;licences=extracted;specialty:Internal Medicine;specialty=extracted;visaNeeds:j1Waiver;visaNeeds=extracted"
+      }
+    },
+    {
+      "arm": "A",
+      "source": "cv-02",
+      "variant": "scan-200",
+      "repeat": 2,
+      "order": 14,
+      "startedAt": "2026-12-23T19:09:43.576Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 2863,
+          "calls": [
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 2856,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1076,
+                "output": 1141
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 22,
+        "fp": 0,
+        "fn": 0,
+        "unknownKept": 2,
+        "unknownTotal": 2,
+        "evidenced": 22,
+        "evidenceTotal": 22,
+        "quotes": {
+          "verbatim": 15,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [],
+        "fieldsFlagged": 9,
+        "fingerprint": "attending=1;boards:Internal Medicine|eligible;boards=needs_review;employmentTypes=unknown;licences:NJ|active;licences:PA|pending;licences=needs_review;specialty:Internal Medicine;specialty=needs_review;visaNeeds:j1Waiver;visaNeeds=needs_review"
+      }
+    },
+    {
+      "arm": "B",
+      "source": "cv-02",
+      "variant": "scan-200",
+      "repeat": 2,
+      "order": 15,
+      "startedAt": "2026-12-23T19:09:50.440Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 8251,
+          "calls": [
+            {
+              "provider": "interfaze",
+              "status": 200,
+              "ms": 5584,
+              "model": "interfaze-1",
+              "tokens": {
+                "input": 8099,
+                "output": 541
+              }
+            },
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 2658,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1053,
+                "output": 1078
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 22,
+        "fp": 0,
+        "fn": 0,
+        "unknownKept": 2,
+        "unknownTotal": 2,
+        "evidenced": 22,
+        "evidenceTotal": 22,
+        "quotes": {
+          "verbatim": 14,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [],
+        "fieldsFlagged": 3,
+        "fingerprint": "attending=1;boards:Internal Medicine|eligible;boards=needs_review;employmentTypes=unknown;licences:NJ|active;licences:PA|pending;licences=extracted;specialty:Internal Medicine;specialty=extracted;visaNeeds:j1Waiver;visaNeeds=extracted"
+      }
+    },
+    {
+      "arm": "A",
+      "source": "cv-02",
+      "variant": "scan-200",
+      "repeat": 3,
+      "order": 27,
+      "startedAt": "2026-12-23T19:11:42.255Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 2824,
+          "calls": [
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 2820,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1076,
+                "output": 1152
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 22,
+        "fp": 0,
+        "fn": 0,
+        "unknownKept": 2,
+        "unknownTotal": 2,
+        "evidenced": 22,
+        "evidenceTotal": 22,
+        "quotes": {
+          "verbatim": 13,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [],
+        "fieldsFlagged": 9,
+        "fingerprint": "attending=1;boards:Internal Medicine|eligible;boards=needs_review;employmentTypes=unknown;licences:NJ|active;licences:PA|pending;licences=needs_review;specialty:Internal Medicine;specialty=needs_review;visaNeeds:j1Waiver;visaNeeds=needs_review"
+      }
+    },
+    {
+      "arm": "B",
+      "source": "cv-02",
+      "variant": "scan-200",
+      "repeat": 3,
+      "order": 26,
+      "startedAt": "2026-12-23T19:11:30.625Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 7629,
+          "calls": [
+            {
+              "provider": "interfaze",
+              "status": 200,
+              "ms": 5014,
+              "model": "interfaze-1",
+              "tokens": {
+                "input": 8099,
+                "output": 557
+              }
+            },
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 2604,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1053,
+                "output": 1137
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 21,
+        "fp": 1,
+        "fn": 1,
+        "unknownKept": 2,
+        "unknownTotal": 2,
+        "evidenced": 21,
+        "evidenceTotal": 22,
+        "quotes": {
+          "verbatim": 13,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [
+          {
+            "field": "experience",
+            "kind": "wrong",
+            "expected": "not claimed",
+            "observed": "experience:training|Internal Medicine|2023-01|2023-06",
+            "critical": false
+          },
+          {
+            "field": "languages",
+            "kind": "missing",
+            "expected": "languages:portuguese",
+            "observed": "absent",
+            "critical": false
+          }
+        ],
+        "fieldsFlagged": 2,
+        "fingerprint": "attending=1;boards:Internal Medicine|eligible;boards=needs_review;employmentTypes=unknown;licences:NJ|active;licences:PA|pending;licences=extracted;specialty:Internal Medicine;specialty=extracted;visaNeeds:j1Waiver;visaNeeds=extracted"
+      }
+    },
+    {
+      "arm": "A",
+      "source": "cv-03",
+      "variant": "original",
+      "repeat": 1,
+      "order": 4,
+      "startedAt": "2026-12-23T19:06:57.604Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 1908,
+          "calls": [
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 1889,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1076,
+                "output": 516
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 6,
+        "fp": 0,
+        "fn": 1,
+        "unknownKept": 8,
+        "unknownTotal": 8,
+        "evidenced": 1,
+        "evidenceTotal": 6,
+        "quotes": {
+          "verbatim": 3,
+          "stitched": 1,
+          "altered": 0
+        },
+        "issues": [
+          {
+            "field": "experience",
+            "kind": "missing",
+            "expected": "experience:training|Emergency Medicine|2024-07|current",
+            "observed": "absent",
+            "critical": false
+          }
+        ],
+        "fieldsFlagged": 2,
+        "fingerprint": "attending=0;boards=unknown;employmentTypes=unknown;licences=unknown;specialty:Emergency Medicine;specialty=extracted;visaNeeds=unknown"
+      }
+    },
+    {
+      "arm": "B",
+      "source": "cv-03",
+      "variant": "original",
+      "repeat": 1,
+      "order": 5,
+      "startedAt": "2026-12-23T19:07:03.513Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 8665,
+          "calls": [
+            {
+              "provider": "interfaze",
+              "status": 200,
+              "ms": 7018,
+              "model": "interfaze-1",
+              "tokens": {
+                "input": 7816,
+                "output": 813
+              }
+            },
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 1629,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 781,
+                "output": 506
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 6,
+        "fp": 0,
+        "fn": 1,
+        "unknownKept": 8,
+        "unknownTotal": 8,
+        "evidenced": 6,
+        "evidenceTotal": 6,
+        "quotes": {
+          "verbatim": 3,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [
+          {
+            "field": "experience",
+            "kind": "missing",
+            "expected": "experience:training|Emergency Medicine|2024-07|current",
+            "observed": "absent",
+            "critical": false
+          },
+          {
+            "field": "skills",
+            "kind": "state",
+            "expected": "flagged: US is an uncertain abbreviation",
+            "observed": "skills:ultrasound as extracted",
+            "critical": false
+          }
+        ],
+        "fieldsFlagged": 0,
+        "fingerprint": "attending=0;boards=unknown;employmentTypes=unknown;licences=unknown;specialty:Emergency Medicine;specialty=extracted;visaNeeds=unknown"
+      }
+    },
+    {
+      "arm": "A",
+      "source": "cv-03",
+      "variant": "original",
+      "repeat": 2,
+      "order": 11,
+      "startedAt": "2026-12-23T19:09:17.796Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 1913,
+          "calls": [
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 1888,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1076,
+                "output": 522
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 6,
+        "fp": 0,
+        "fn": 1,
+        "unknownKept": 8,
+        "unknownTotal": 8,
+        "evidenced": 6,
+        "evidenceTotal": 6,
+        "quotes": {
+          "verbatim": 4,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [
+          {
+            "field": "experience",
+            "kind": "missing",
+            "expected": "experience:training|Emergency Medicine|2024-07|current",
+            "observed": "absent",
+            "critical": false
+          },
+          {
+            "field": "skills",
+            "kind": "state",
+            "expected": "flagged: US is an uncertain abbreviation",
+            "observed": "skills:ultrasound as extracted",
+            "critical": false
+          }
+        ],
+        "fieldsFlagged": 1,
+        "fingerprint": "attending=0;boards=unknown;employmentTypes=unknown;licences=unknown;specialty:Emergency Medicine;specialty=extracted;visaNeeds=unknown"
+      }
+    },
+    {
+      "arm": "B",
+      "source": "cv-03",
+      "variant": "original",
+      "repeat": 2,
+      "order": 10,
+      "startedAt": "2026-12-23T19:09:06.921Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 6874,
+          "calls": [
+            {
+              "provider": "interfaze",
+              "status": 200,
+              "ms": 4735,
+              "model": "interfaze-1",
+              "tokens": {
+                "input": 7816,
+                "output": 275
+              }
+            },
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 2114,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 781,
+                "output": 557
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 6,
+        "fp": 0,
+        "fn": 1,
+        "unknownKept": 8,
+        "unknownTotal": 8,
+        "evidenced": 6,
+        "evidenceTotal": 6,
+        "quotes": {
+          "verbatim": 4,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [
+          {
+            "field": "experience",
+            "kind": "missing",
+            "expected": "experience:training|Emergency Medicine|2024-07|current",
+            "observed": "absent",
+            "critical": false
+          }
+        ],
+        "fieldsFlagged": 2,
+        "fingerprint": "attending=0;boards=unknown;employmentTypes=unknown;licences=unknown;specialty:Emergency Medicine;specialty=extracted;visaNeeds=unknown"
+      }
+    },
+    {
+      "arm": "A",
+      "source": "cv-03",
+      "variant": "original",
+      "repeat": 3,
+      "order": 22,
+      "startedAt": "2026-12-23T19:10:56.142Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 1801,
+          "calls": [
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 1784,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1076,
+                "output": 539
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 6,
+        "fp": 0,
+        "fn": 1,
+        "unknownKept": 8,
+        "unknownTotal": 8,
+        "evidenced": 6,
+        "evidenceTotal": 6,
+        "quotes": {
+          "verbatim": 4,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [
+          {
+            "field": "experience",
+            "kind": "missing",
+            "expected": "experience:training|Emergency Medicine|2024-07|current",
+            "observed": "absent",
+            "critical": false
+          },
+          {
+            "field": "skills",
+            "kind": "state",
+            "expected": "flagged: US is an uncertain abbreviation",
+            "observed": "skills:ultrasound as extracted",
+            "critical": false
+          }
+        ],
+        "fieldsFlagged": 1,
+        "fingerprint": "attending=0;boards=unknown;employmentTypes=unknown;licences=unknown;specialty:Emergency Medicine;specialty=extracted;visaNeeds=unknown"
+      }
+    },
+    {
+      "arm": "B",
+      "source": "cv-03",
+      "variant": "original",
+      "repeat": 3,
+      "order": 23,
+      "startedAt": "2026-12-23T19:11:01.943Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 5383,
+          "calls": [
+            {
+              "provider": "interfaze",
+              "status": 200,
+              "ms": 3806,
+              "model": "interfaze-1",
+              "tokens": {
+                "input": 7816,
+                "output": 275
+              }
+            },
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 1560,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 781,
+                "output": 503
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 6,
+        "fp": 0,
+        "fn": 1,
+        "unknownKept": 8,
+        "unknownTotal": 8,
+        "evidenced": 6,
+        "evidenceTotal": 6,
+        "quotes": {
+          "verbatim": 3,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [
+          {
+            "field": "experience",
+            "kind": "missing",
+            "expected": "experience:training|Emergency Medicine|2024-07|current",
+            "observed": "absent",
+            "critical": false
+          },
+          {
+            "field": "skills",
+            "kind": "state",
+            "expected": "flagged: US is an uncertain abbreviation",
+            "observed": "skills:ultrasound as extracted",
+            "critical": false
+          }
+        ],
+        "fieldsFlagged": 0,
+        "fingerprint": "attending=0;boards=unknown;employmentTypes=unknown;licences=unknown;specialty:Emergency Medicine;specialty=extracted;visaNeeds=unknown"
+      }
+    },
+    {
+      "arm": "A",
+      "source": "cv-03",
+      "variant": "scan-200",
+      "repeat": 1,
+      "order": 4,
+      "startedAt": "2026-12-23T19:08:10.274Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 2176,
+          "calls": [
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 2169,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1076,
+                "output": 514
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 6,
+        "fp": 0,
+        "fn": 1,
+        "unknownKept": 8,
+        "unknownTotal": 8,
+        "evidenced": 6,
+        "evidenceTotal": 6,
+        "quotes": {
+          "verbatim": 4,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [
+          {
+            "field": "experience",
+            "kind": "missing",
+            "expected": "experience:training|Emergency Medicine|2024-07|current",
+            "observed": "absent",
+            "critical": false
+          }
+        ],
+        "fieldsFlagged": 4,
+        "fingerprint": "attending=0;boards=unknown;employmentTypes=unknown;licences=unknown;specialty:Emergency Medicine;specialty=needs_review;visaNeeds=unknown"
+      }
+    },
+    {
+      "arm": "B",
+      "source": "cv-03",
+      "variant": "scan-200",
+      "repeat": 1,
+      "order": 5,
+      "startedAt": "2026-12-23T19:08:16.474Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 8910,
+          "calls": [
+            {
+              "provider": "interfaze",
+              "status": 200,
+              "ms": 7201,
+              "model": "interfaze-1",
+              "tokens": {
+                "input": 7816,
+                "output": 796
+              }
+            },
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 1681,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 781,
+                "output": 535
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 6,
+        "fp": 0,
+        "fn": 1,
+        "unknownKept": 8,
+        "unknownTotal": 8,
+        "evidenced": 6,
+        "evidenceTotal": 6,
+        "quotes": {
+          "verbatim": 4,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [
+          {
+            "field": "experience",
+            "kind": "missing",
+            "expected": "experience:training|Emergency Medicine|2024-07|current",
+            "observed": "absent",
+            "critical": false
+          },
+          {
+            "field": "skills",
+            "kind": "state",
+            "expected": "flagged: US is an uncertain abbreviation",
+            "observed": "skills:ultrasound as extracted",
+            "critical": false
+          }
+        ],
+        "fieldsFlagged": 1,
+        "fingerprint": "attending=0;boards=unknown;employmentTypes=unknown;licences=unknown;specialty:Emergency Medicine;specialty=extracted;visaNeeds=unknown"
+      }
+    },
+    {
+      "arm": "A",
+      "source": "cv-03",
+      "variant": "scan-200",
+      "repeat": 2,
+      "order": 17,
+      "startedAt": "2026-12-23T19:10:12.803Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 1869,
+          "calls": [
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 1866,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1076,
+                "output": 512
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 6,
+        "fp": 0,
+        "fn": 1,
+        "unknownKept": 8,
+        "unknownTotal": 8,
+        "evidenced": 6,
+        "evidenceTotal": 6,
+        "quotes": {
+          "verbatim": 4,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [
+          {
+            "field": "experience",
+            "kind": "missing",
+            "expected": "experience:training|Emergency Medicine|2024-07|current",
+            "observed": "absent",
+            "critical": false
+          }
+        ],
+        "fieldsFlagged": 4,
+        "fingerprint": "attending=0;boards=unknown;employmentTypes=unknown;licences=unknown;specialty:Emergency Medicine;specialty=needs_review;visaNeeds=unknown"
+      }
+    },
+    {
+      "arm": "B",
+      "source": "cv-03",
+      "variant": "scan-200",
+      "repeat": 2,
+      "order": 16,
+      "startedAt": "2026-12-23T19:10:02.693Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 6110,
+          "calls": [
+            {
+              "provider": "interfaze",
+              "status": 200,
+              "ms": 4560,
+              "model": "interfaze-1",
+              "tokens": {
+                "input": 7816,
+                "output": 274
+              }
+            },
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 1540,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 781,
+                "output": 536
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 6,
+        "fp": 0,
+        "fn": 1,
+        "unknownKept": 8,
+        "unknownTotal": 8,
+        "evidenced": 6,
+        "evidenceTotal": 6,
+        "quotes": {
+          "verbatim": 4,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [
+          {
+            "field": "experience",
+            "kind": "missing",
+            "expected": "experience:training|Emergency Medicine|2024-07|current",
+            "observed": "absent",
+            "critical": false
+          },
+          {
+            "field": "skills",
+            "kind": "state",
+            "expected": "flagged: US is an uncertain abbreviation",
+            "observed": "skills:ultrasound as extracted",
+            "critical": false
+          }
+        ],
+        "fieldsFlagged": 1,
+        "fingerprint": "attending=0;boards=unknown;employmentTypes=unknown;licences=unknown;specialty:Emergency Medicine;specialty=extracted;visaNeeds=unknown"
+      }
+    },
+    {
+      "arm": "A",
+      "source": "cv-03",
+      "variant": "scan-200",
+      "repeat": 3,
+      "order": 28,
+      "startedAt": "2026-12-23T19:11:49.081Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 2035,
+          "calls": [
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 2026,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1076,
+                "output": 530
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 6,
+        "fp": 0,
+        "fn": 1,
+        "unknownKept": 8,
+        "unknownTotal": 8,
+        "evidenced": 6,
+        "evidenceTotal": 6,
+        "quotes": {
+          "verbatim": 3,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [
+          {
+            "field": "experience",
+            "kind": "missing",
+            "expected": "experience:training|Emergency Medicine|2024-07|current",
+            "observed": "absent",
+            "critical": false
+          }
+        ],
+        "fieldsFlagged": 4,
+        "fingerprint": "attending=0;boards=unknown;employmentTypes=unknown;licences=unknown;specialty:Emergency Medicine;specialty=needs_review;visaNeeds=unknown"
+      }
+    },
+    {
+      "arm": "B",
+      "source": "cv-03",
+      "variant": "scan-200",
+      "repeat": 3,
+      "order": 29,
+      "startedAt": "2026-12-23T19:11:55.118Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 5761,
+          "calls": [
+            {
+              "provider": "interfaze",
+              "status": 200,
+              "ms": 4098,
+              "model": "interfaze-1",
+              "tokens": {
+                "input": 7816,
+                "output": 275
+              }
+            },
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 1653,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 781,
+                "output": 485
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 6,
+        "fp": 0,
+        "fn": 1,
+        "unknownKept": 8,
+        "unknownTotal": 8,
+        "evidenced": 6,
+        "evidenceTotal": 6,
+        "quotes": {
+          "verbatim": 3,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [
+          {
+            "field": "experience",
+            "kind": "missing",
+            "expected": "experience:training|Emergency Medicine|2024-07|current",
+            "observed": "absent",
+            "critical": false
+          },
+          {
+            "field": "skills",
+            "kind": "state",
+            "expected": "flagged: US is an uncertain abbreviation",
+            "observed": "skills:ultrasound as extracted",
+            "critical": false
+          }
+        ],
+        "fieldsFlagged": 0,
+        "fingerprint": "attending=0;boards=unknown;employmentTypes=unknown;licences=unknown;specialty:Emergency Medicine;specialty=extracted;visaNeeds=unknown"
+      }
+    }
+  ]
+}
