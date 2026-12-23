@@ -19,11 +19,11 @@ Open http://127.0.0.1:3000 and add one or more PDFs from `fixtures/cvs/`. Tick t
 ## How it works
 
 1. **Read.** The server checks the file, then Gemini returns a structured draft. Scans go through Interfaze OCR first.
-2. **Verify.** Code checks that the AI's quotes appear in the PDF. Unsupported, ambiguous or outdated details are flagged for review.
+2. **Verify.** Code checks that the AI's quotes appear in the PDF and say what they are cited for. Being eligible for a visa is kept apart from needing support, and a "maybe" place apart from a firm one. Unsupported, ambiguous or outdated details are flagged for review.
 3. **Review.** The physician fixes or confirms fields. Anything left flagged counts as unknown, never as a yes or no.
 4. **Match.** Plain code scores each job. The AI never sets a score.
 
-The match % adds up points for specialty (35), practice focus (15), experience (15), skills (15), location (10), work type (5) and languages (5), using only what the job asks for. Licences, boards, visas and required experience are checked separately, so a high % can still have a blocker. The weights are a starting judgment, not fitted to hiring data.
+The match % adds up points for specialty (35), practice focus (15), experience (15), skills (15), location (10), work type (5) and languages (5), using only what the job asks for. A location or work type the physician hasn't answered is left out of the score, and coverage shows how much could be checked. Licences, boards, visas and required experience are checked separately, so a high % can still have a blocker. The weights are a starting judgment, not fitted to hiring data.
 
 ## Saved matches
 
@@ -35,6 +35,7 @@ Confirming a profile saves all 12 matches to `saved-matches/`, one JSON file per
 |---|---|
 | `src/server/` | PDF checks, AI providers and fallback |
 | `src/lib/draft.ts` | Prompt, AI output format and evidence checks |
+| `src/lib/evidence.ts` | Rules for what a quote does and doesn't support |
 | `src/lib/profile.ts` | Profile format |
 | `src/lib/jobs.ts` | How each posting is interpreted. `jobs.json` is unchanged |
 | `src/lib/matching.ts` | Scoring and requirement checks |
@@ -66,12 +67,12 @@ BASE_URL=http://127.0.0.1:3000 node scripts/live-check.mjs   # real AI calls; ne
 Compares Gemini reading the PDF with Gemini reading Interfaze's transcription, against hand-written answers for the three sample CVs.
 
 ```bash
-npm run eval:extraction                                    # offline: scorer tests, then the report from recorded runs
+npm run eval:extraction                                    # offline: scorer tests, then replays recorded drafts with current rules
 npm run eval:extraction:live -- --tier core                # shows the planned calls
 npm run eval:extraction:live -- --tier core --confirm      # makes them
 ```
 
-Direct Gemini stays the default: F1 was about the same (0.97 and 0.96 on originals, 0.97 for both on scans) and it was three times faster. Neither version passed every gate. See the [decision](evals/extraction/reports/DECISION.md) for the errors and limits.
+Direct Gemini stays the default: accuracy was about the same (F1 0.98 and 0.97) and it was over twice as fast. Interfaze is worth using for scans, where it leaves far fewer fields to review. Neither version passed every gate on both formats. See the [decision](evals/extraction/reports/DECISION.md) for the errors and limits.
 
 The seven benchmark physicians in `tests/benchmark.test.ts` were known during development. They catch regressions but don't prove ranking quality.
 

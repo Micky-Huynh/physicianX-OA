@@ -77,7 +77,7 @@ export function checkQuote(quote: string, sourcePages: string[]): QuoteCheck {
 }
 
 /** Fields where any wrong or missing claim is critical, whatever the average says. */
-const CRITICAL: ProfileKey[] = ["specialty", "boards", "licences", "visaNeeds", "visaEligibility", "employmentTypes"];
+const CRITICAL: ProfileKey[] = ["specialty", "fellowships", "boards", "licences", "visaNeeds", "visaEligibility", "employmentTypes"];
 
 /** Fields the app fills by moving a claim out of a neighbour, so the neighbour's quotes count too. */
 const SHARED_QUOTES: Partial<Record<ProfileKey, ProfileKey[]>> = {

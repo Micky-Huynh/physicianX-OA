@@ -16,6 +16,7 @@ import {
   preferenceStates,
   saysNoSupportNeeded,
   supportsBoard,
+  supportsFellowship,
   supportsLicence,
   visaStatement,
   workTypeStatement,
@@ -143,7 +144,7 @@ export function toProfile(draft: Draft, pages: string[] | null, asOf: string): P
   const profile = {
     specialty: { ...specialty, value: draft.specialty.items[0] ?? null },
     subspecialties: build(draft.subspecialties),
-    fellowships: build(draft.fellowships),
+    fellowships: buildFellowships(),
     boards: buildBoards(),
     licences: buildLicences(),
     experience: buildExperience(),
@@ -166,6 +167,17 @@ export function toProfile(draft: Draft, pages: string[] | null, asOf: string): P
         ? `Your CV lists ${stale.discipline} as eligible, dated ${stale.statusDate}. Has that changed?`
         : weak && `Your CV doesn't clearly show that you're ${weak.status} in ${weak.discipline}. Please check it.`,
     );
+  }
+
+  /** A fellowship the CV doesn't name is left out, so nobody can approve an invented one by mistake. */
+  function buildFellowships() {
+    const contexts = contextsOf(draft.fellowships.quotes);
+    // With no readable text or no traceable quote, build() already flags the whole field.
+    if (!contexts.length) return build(draft.fellowships);
+    const items = draft.fellowships.items.filter((f) => supportsFellowship(f, contexts));
+    const dropped = draft.fellowships.items.filter((f) => !items.includes(f));
+    const built = build({ ...draft.fellowships, items }, dropped.length > 0 && "We left out a fellowship because your CV doesn't clearly name it. Please check this list.");
+    return dropped.length ? { ...built, state: "needs_review" } : built;
   }
 
   function buildLicences() {

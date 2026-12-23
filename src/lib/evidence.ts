@@ -153,3 +153,7 @@ export function supportsBoard({ discipline, status }: { discipline: string; stat
   if (!about.length) return false;
   return status !== "certified" || about.some((c) => /\b(certified|diplomate|passed)\b/i.test(c) || !NOT_YET_CERTIFIED.test(c));
 }
+
+/** A sentence about a fellowship has to name the field. "Other" is any fellowship we don't list. */
+export const supportsFellowship = (discipline: string, contexts: string[]): boolean =>
+  contexts.flatMap(clauses).some((c) => /\bfellow(s|ship|ships)?\b/i.test(c) && (BOARD_NAME[discipline]?.test(c) ?? true));

@@ -116,6 +116,12 @@ describe("scoring", () => {
     expect(scored((d) => d.skills.items.reverse()).fingerprint).toBe(base);
   });
 
+  it("treats an invented fellowship as critical", () => {
+    const bad = run(perfect());
+    bad.profile.fellowships = { ...bad.profile.fellowships, value: ["Critical Care Medicine"], state: "extracted" };
+    expect(score(rafael, aliases, PAGE, bad).issues).toContainEqual(expect.objectContaining({ field: "fellowships", critical: true }));
+  });
+
   it("scores an invalid draft as missing everything", () => {
     const s = score(jordan, aliases, PAGE, null);
     expect(s).toMatchObject({ valid: false, tp: 0, fn: jordan.claims.length, unknownKept: 0 });

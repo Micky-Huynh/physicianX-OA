@@ -1,0 +1,2798 @@
+{
+  "config": {
+    "gemini": "gemini-3.5-flash-lite",
+    "interfaze": "interfaze-1",
+    "prompt": "6ed27832c6b2",
+    "schema": "adddeb576bc8",
+    "requests": "b6e6809b639c",
+    "fixtures": "7c44d55c62d2",
+    "normalization": "101631bc971e",
+    "scoring": "9035806a614a",
+    "matching": "2",
+    "asOf": "2026-12"
+  },
+  "coverageProblems": [],
+  "core": {
+    "A": {
+      "runs": 18,
+      "valid": 18,
+      "recoveredByRetry": 0,
+      "tp": 307,
+      "fp": 1,
+      "fn": 5,
+      "precision": 0.9967532467532467,
+      "recall": 0.9839743589743589,
+      "pooledF1": 0.9903225806451613,
+      "meanPhysicianF1": 0.9809178743961352,
+      "perPhysicianF1": {
+        "cv-01": 1,
+        "cv-02": 0.9927536231884058,
+        "cv-03": 0.95
+      },
+      "criticalIssues": 0,
+      "runsWithCritical": 0,
+      "unknownKept": 84,
+      "unknownTotal": 84,
+      "unsupported": 1,
+      "predicted": 308,
+      "evidenced": 305,
+      "evidenceTotal": 308,
+      "criticalUncited": 0,
+      "quotes": {
+        "verbatim": 207,
+        "stitched": 1,
+        "altered": 1
+      },
+      "stableGroups": 1,
+      "groups": 6,
+      "fieldsFlaggedPerRun": 4.611111111111111,
+      "medianSeconds": 2.8815,
+      "tokens": {
+        "gemini": [
+          21600,
+          18424
+        ],
+        "interfaze": [
+          0,
+          0
+        ]
+      }
+    },
+    "B": {
+      "runs": 18,
+      "valid": 18,
+      "recoveredByRetry": 0,
+      "tp": 306,
+      "fp": 0,
+      "fn": 6,
+      "precision": 1,
+      "recall": 0.9807692307692307,
+      "pooledF1": 0.9902912621359223,
+      "meanPhysicianF1": 0.9743589743589745,
+      "perPhysicianF1": {
+        "cv-01": 1,
+        "cv-02": 1,
+        "cv-03": 0.9230769230769231
+      },
+      "criticalIssues": 0,
+      "runsWithCritical": 0,
+      "unknownKept": 84,
+      "unknownTotal": 84,
+      "unsupported": 0,
+      "predicted": 306,
+      "evidenced": 305,
+      "evidenceTotal": 306,
+      "criticalUncited": 1,
+      "quotes": {
+        "verbatim": 188,
+        "stitched": 1,
+        "altered": 0
+      },
+      "stableGroups": 5,
+      "groups": 6,
+      "fieldsFlaggedPerRun": 1,
+      "medianSeconds": 7.5405,
+      "tokens": {
+        "gemini": [
+          20207,
+          17785
+        ],
+        "interfaze": [
+          144786,
+          8902
+        ]
+      }
+    }
+  },
+  "byFormat": {
+    "original": {
+      "A": {
+        "runs": 9,
+        "valid": 9,
+        "recoveredByRetry": 0,
+        "tp": 154,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1,
+        "recall": 0.9871794871794872,
+        "pooledF1": 0.9935483870967742,
+        "meanPhysicianF1": 0.9833333333333334,
+        "perPhysicianF1": {
+          "cv-01": 1,
+          "cv-02": 1,
+          "cv-03": 0.95
+        },
+        "criticalIssues": 0,
+        "runsWithCritical": 0,
+        "unknownKept": 42,
+        "unknownTotal": 42,
+        "unsupported": 0,
+        "predicted": 154,
+        "evidenced": 154,
+        "evidenceTotal": 154,
+        "criticalUncited": 0,
+        "quotes": {
+          "verbatim": 106,
+          "stitched": 0,
+          "altered": 0
+        },
+        "stableGroups": 0,
+        "groups": 3,
+        "fieldsFlaggedPerRun": 1.1111111111111112,
+        "medianSeconds": 2.843,
+        "tokens": {
+          "gemini": [
+            10800,
+            9308
+          ],
+          "interfaze": [
+            0,
+            0
+          ]
+        }
+      },
+      "B": {
+        "runs": 9,
+        "valid": 9,
+        "recoveredByRetry": 0,
+        "tp": 153,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1,
+        "recall": 0.9807692307692307,
+        "pooledF1": 0.9902912621359223,
+        "meanPhysicianF1": 0.9743589743589745,
+        "perPhysicianF1": {
+          "cv-01": 1,
+          "cv-02": 1,
+          "cv-03": 0.9230769230769231
+        },
+        "criticalIssues": 0,
+        "runsWithCritical": 0,
+        "unknownKept": 42,
+        "unknownTotal": 42,
+        "unsupported": 0,
+        "predicted": 153,
+        "evidenced": 152,
+        "evidenceTotal": 153,
+        "criticalUncited": 1,
+        "quotes": {
+          "verbatim": 92,
+          "stitched": 1,
+          "altered": 0
+        },
+        "stableGroups": 2,
+        "groups": 3,
+        "fieldsFlaggedPerRun": 1,
+        "medianSeconds": 7.507,
+        "tokens": {
+          "gemini": [
+            10104,
+            8909
+          ],
+          "interfaze": [
+            72393,
+            4436
+          ]
+        }
+      }
+    },
+    "scan-200": {
+      "A": {
+        "runs": 9,
+        "valid": 9,
+        "recoveredByRetry": 0,
+        "tp": 153,
+        "fp": 1,
+        "fn": 3,
+        "precision": 0.9935064935064936,
+        "recall": 0.9807692307692307,
+        "pooledF1": 0.9870967741935484,
+        "meanPhysicianF1": 0.9785024154589372,
+        "perPhysicianF1": {
+          "cv-01": 1,
+          "cv-02": 0.9855072463768116,
+          "cv-03": 0.95
+        },
+        "criticalIssues": 0,
+        "runsWithCritical": 0,
+        "unknownKept": 42,
+        "unknownTotal": 42,
+        "unsupported": 1,
+        "predicted": 154,
+        "evidenced": 151,
+        "evidenceTotal": 154,
+        "criticalUncited": 0,
+        "quotes": {
+          "verbatim": 101,
+          "stitched": 1,
+          "altered": 1
+        },
+        "stableGroups": 1,
+        "groups": 3,
+        "fieldsFlaggedPerRun": 8.11111111111111,
+        "medianSeconds": 2.957,
+        "tokens": {
+          "gemini": [
+            10800,
+            9116
+          ],
+          "interfaze": [
+            0,
+            0
+          ]
+        }
+      },
+      "B": {
+        "runs": 9,
+        "valid": 9,
+        "recoveredByRetry": 0,
+        "tp": 153,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1,
+        "recall": 0.9807692307692307,
+        "pooledF1": 0.9902912621359223,
+        "meanPhysicianF1": 0.9743589743589745,
+        "perPhysicianF1": {
+          "cv-01": 1,
+          "cv-02": 1,
+          "cv-03": 0.9230769230769231
+        },
+        "criticalIssues": 0,
+        "runsWithCritical": 0,
+        "unknownKept": 42,
+        "unknownTotal": 42,
+        "unsupported": 0,
+        "predicted": 153,
+        "evidenced": 153,
+        "evidenceTotal": 153,
+        "criticalUncited": 0,
+        "quotes": {
+          "verbatim": 96,
+          "stitched": 0,
+          "altered": 0
+        },
+        "stableGroups": 3,
+        "groups": 3,
+        "fieldsFlaggedPerRun": 1,
+        "medianSeconds": 7.574,
+        "tokens": {
+          "gemini": [
+            10103,
+            8876
+          ],
+          "interfaze": [
+            72393,
+            4466
+          ]
+        }
+      }
+    }
+  },
+  "gates": {
+    "original": {
+      "A": {
+        "Complete, unique pairs": true,
+        "Every draft valid": true,
+        "No critical errors": true,
+        "Unknowns stay unknown": true,
+        "No altered quotes": true,
+        "Every critical claim cited": true,
+        "At least 95% of claims cited": true,
+        "Mean physician F1 at least 0.9": true
+      },
+      "B": {
+        "Complete, unique pairs": true,
+        "Every draft valid": true,
+        "No critical errors": true,
+        "Unknowns stay unknown": true,
+        "No altered quotes": true,
+        "Every critical claim cited": false,
+        "At least 95% of claims cited": true,
+        "Mean physician F1 at least 0.9": true
+      }
+    },
+    "scan-200": {
+      "A": {
+        "Complete, unique pairs": true,
+        "Every draft valid": true,
+        "No critical errors": true,
+        "Unknowns stay unknown": true,
+        "No altered quotes": false,
+        "Every critical claim cited": true,
+        "At least 95% of claims cited": true,
+        "Mean physician F1 at least 0.9": true
+      },
+      "B": {
+        "Complete, unique pairs": true,
+        "Every draft valid": true,
+        "No critical errors": true,
+        "Unknowns stay unknown": true,
+        "No altered quotes": true,
+        "Every critical claim cited": true,
+        "At least 95% of claims cited": true,
+        "Mean physician F1 at least 0.9": true
+      }
+    }
+  },
+  "wins": {
+    "preferredStates": {
+      "A": 0,
+      "B": 1,
+      "shared": 0
+    },
+    "experience": {
+      "A": 2,
+      "B": 0,
+      "shared": 4
+    }
+  },
+  "failures": [
+    {
+      "source": "cv-02",
+      "variant": "scan-200",
+      "field": "experience",
+      "kind": "evidence",
+      "expected": "experience:training|Internal Medicine|2020-07|2023-06 citing IM Residency + 7/1/2020 - June 2023",
+      "observed": "not fully cited",
+      "critical": false,
+      "A": [
+        1
+      ],
+      "B": []
+    },
+    {
+      "source": "cv-02",
+      "variant": "scan-200",
+      "field": "preferredStates",
+      "kind": "missing",
+      "expected": "preferredStates:NY",
+      "observed": "absent",
+      "critical": false,
+      "A": [
+        2
+      ],
+      "B": []
+    },
+    {
+      "source": "cv-02",
+      "variant": "scan-200",
+      "field": "tentativeStates",
+      "kind": "wrong",
+      "expected": "not claimed",
+      "observed": "tentativeStates:NY",
+      "critical": false,
+      "A": [
+        2
+      ],
+      "B": []
+    },
+    {
+      "source": "cv-03",
+      "variant": "original",
+      "field": "experience",
+      "kind": "missing",
+      "expected": "experience:training|Emergency Medicine|2024-07|current",
+      "observed": "absent",
+      "critical": false,
+      "A": [
+        2,
+        3
+      ],
+      "B": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "source": "cv-03",
+      "variant": "scan-200",
+      "field": "experience",
+      "kind": "missing",
+      "expected": "experience:training|Emergency Medicine|2024-07|current",
+      "observed": "absent",
+      "critical": false,
+      "A": [
+        1,
+        2
+      ],
+      "B": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "source": "cv-03",
+      "variant": "scan-200",
+      "field": "experience",
+      "kind": "evidence",
+      "expected": "experience:training|Emergency Medicine|2024-07|current citing Emergency Medicine Residency + July 2024 - June 2027",
+      "observed": "not fully cited",
+      "critical": false,
+      "A": [
+        3
+      ],
+      "B": []
+    },
+    {
+      "source": "cv-03",
+      "variant": "original",
+      "field": "skills",
+      "kind": "state",
+      "expected": "flagged: US is an uncertain abbreviation",
+      "observed": "skills:ultrasound as extracted",
+      "critical": false,
+      "A": [
+        1,
+        2,
+        3
+      ],
+      "B": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "source": "cv-03",
+      "variant": "scan-200",
+      "field": "skills",
+      "kind": "state",
+      "expected": "flagged: US is an uncertain abbreviation",
+      "observed": "skills:ultrasound as extracted",
+      "critical": false,
+      "A": [],
+      "B": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "source": "cv-03",
+      "variant": "original",
+      "field": "specialty",
+      "kind": "evidence",
+      "expected": "specialty:Emergency Medicine citing Emergency Medicine or Emergency Department",
+      "observed": "not fully cited",
+      "critical": false,
+      "A": [],
+      "B": [
+        2
+      ]
+    }
+  ],
+  "beforeReviewTopJob": [
+    {
+      "arm": "A",
+      "source": "cv-01",
+      "variant": "original",
+      "repeat": 1,
+      "top": "job-001",
+      "status": "needs_confirmation",
+      "score": 100
+    },
+    {
+      "arm": "B",
+      "source": "cv-01",
+      "variant": "original",
+      "repeat": 1,
+      "top": "job-001",
+      "status": "needs_confirmation",
+      "score": 100
+    },
+    {
+      "arm": "A",
+      "source": "cv-01",
+      "variant": "original",
+      "repeat": 2,
+      "top": "job-001",
+      "status": "needs_confirmation",
+      "score": 100
+    },
+    {
+      "arm": "B",
+      "source": "cv-01",
+      "variant": "original",
+      "repeat": 2,
+      "top": "job-001",
+      "status": "needs_confirmation",
+      "score": 100
+    },
+    {
+      "arm": "A",
+      "source": "cv-01",
+      "variant": "original",
+      "repeat": 3,
+      "top": "job-001",
+      "status": "needs_confirmation",
+      "score": 100
+    },
+    {
+      "arm": "B",
+      "source": "cv-01",
+      "variant": "original",
+      "repeat": 3,
+      "top": "job-001",
+      "status": "needs_confirmation",
+      "score": 100
+    },
+    {
+      "arm": "A",
+      "source": "cv-01",
+      "variant": "scan-200",
+      "repeat": 1,
+      "top": "job-001",
+      "status": "needs_confirmation",
+      "score": 0
+    },
+    {
+      "arm": "B",
+      "source": "cv-01",
+      "variant": "scan-200",
+      "repeat": 1,
+      "top": "job-001",
+      "status": "needs_confirmation",
+      "score": 100
+    },
+    {
+      "arm": "A",
+      "source": "cv-01",
+      "variant": "scan-200",
+      "repeat": 2,
+      "top": "job-001",
+      "status": "needs_confirmation",
+      "score": 0
+    },
+    {
+      "arm": "B",
+      "source": "cv-01",
+      "variant": "scan-200",
+      "repeat": 2,
+      "top": "job-001",
+      "status": "needs_confirmation",
+      "score": 100
+    },
+    {
+      "arm": "A",
+      "source": "cv-01",
+      "variant": "scan-200",
+      "repeat": 3,
+      "top": "job-001",
+      "status": "needs_confirmation",
+      "score": 0
+    },
+    {
+      "arm": "B",
+      "source": "cv-01",
+      "variant": "scan-200",
+      "repeat": 3,
+      "top": "job-001",
+      "status": "needs_confirmation",
+      "score": 100
+    },
+    {
+      "arm": "A",
+      "source": "cv-02",
+      "variant": "original",
+      "repeat": 1,
+      "top": "job-004",
+      "status": "needs_confirmation",
+      "score": 96
+    },
+    {
+      "arm": "B",
+      "source": "cv-02",
+      "variant": "original",
+      "repeat": 1,
+      "top": "job-004",
+      "status": "needs_confirmation",
+      "score": 96
+    },
+    {
+      "arm": "A",
+      "source": "cv-02",
+      "variant": "original",
+      "repeat": 2,
+      "top": "job-004",
+      "status": "needs_confirmation",
+      "score": 96
+    },
+    {
+      "arm": "B",
+      "source": "cv-02",
+      "variant": "original",
+      "repeat": 2,
+      "top": "job-004",
+      "status": "needs_confirmation",
+      "score": 96
+    },
+    {
+      "arm": "A",
+      "source": "cv-02",
+      "variant": "original",
+      "repeat": 3,
+      "top": "job-004",
+      "status": "needs_confirmation",
+      "score": 96
+    },
+    {
+      "arm": "B",
+      "source": "cv-02",
+      "variant": "original",
+      "repeat": 3,
+      "top": "job-004",
+      "status": "needs_confirmation",
+      "score": 96
+    },
+    {
+      "arm": "A",
+      "source": "cv-02",
+      "variant": "scan-200",
+      "repeat": 1,
+      "top": "job-001",
+      "status": "needs_confirmation",
+      "score": 0
+    },
+    {
+      "arm": "B",
+      "source": "cv-02",
+      "variant": "scan-200",
+      "repeat": 1,
+      "top": "job-004",
+      "status": "needs_confirmation",
+      "score": 96
+    },
+    {
+      "arm": "A",
+      "source": "cv-02",
+      "variant": "scan-200",
+      "repeat": 2,
+      "top": "job-001",
+      "status": "needs_confirmation",
+      "score": 0
+    },
+    {
+      "arm": "B",
+      "source": "cv-02",
+      "variant": "scan-200",
+      "repeat": 2,
+      "top": "job-004",
+      "status": "needs_confirmation",
+      "score": 96
+    },
+    {
+      "arm": "A",
+      "source": "cv-02",
+      "variant": "scan-200",
+      "repeat": 3,
+      "top": "job-001",
+      "status": "needs_confirmation",
+      "score": 0
+    },
+    {
+      "arm": "B",
+      "source": "cv-02",
+      "variant": "scan-200",
+      "repeat": 3,
+      "top": "job-004",
+      "status": "needs_confirmation",
+      "score": 96
+    },
+    {
+      "arm": "A",
+      "source": "cv-03",
+      "variant": "original",
+      "repeat": 1,
+      "top": "job-008",
+      "status": "needs_confirmation",
+      "score": 88
+    },
+    {
+      "arm": "B",
+      "source": "cv-03",
+      "variant": "original",
+      "repeat": 1,
+      "top": "job-008",
+      "status": "needs_confirmation",
+      "score": 88
+    },
+    {
+      "arm": "A",
+      "source": "cv-03",
+      "variant": "original",
+      "repeat": 2,
+      "top": "job-008",
+      "status": "needs_confirmation",
+      "score": 88
+    },
+    {
+      "arm": "B",
+      "source": "cv-03",
+      "variant": "original",
+      "repeat": 2,
+      "top": "job-008",
+      "status": "needs_confirmation",
+      "score": 18
+    },
+    {
+      "arm": "A",
+      "source": "cv-03",
+      "variant": "original",
+      "repeat": 3,
+      "top": "job-007",
+      "status": "needs_confirmation",
+      "score": 90
+    },
+    {
+      "arm": "B",
+      "source": "cv-03",
+      "variant": "original",
+      "repeat": 3,
+      "top": "job-007",
+      "status": "needs_confirmation",
+      "score": 90
+    },
+    {
+      "arm": "A",
+      "source": "cv-03",
+      "variant": "scan-200",
+      "repeat": 1,
+      "top": "job-001",
+      "status": "needs_confirmation",
+      "score": 0
+    },
+    {
+      "arm": "B",
+      "source": "cv-03",
+      "variant": "scan-200",
+      "repeat": 1,
+      "top": "job-008",
+      "status": "needs_confirmation",
+      "score": 88
+    },
+    {
+      "arm": "A",
+      "source": "cv-03",
+      "variant": "scan-200",
+      "repeat": 2,
+      "top": "job-001",
+      "status": "needs_confirmation",
+      "score": 0
+    },
+    {
+      "arm": "B",
+      "source": "cv-03",
+      "variant": "scan-200",
+      "repeat": 2,
+      "top": "job-007",
+      "status": "needs_confirmation",
+      "score": 90
+    },
+    {
+      "arm": "A",
+      "source": "cv-03",
+      "variant": "scan-200",
+      "repeat": 3,
+      "top": "job-001",
+      "status": "needs_confirmation",
+      "score": 0
+    },
+    {
+      "arm": "B",
+      "source": "cv-03",
+      "variant": "scan-200",
+      "repeat": 3,
+      "top": "job-007",
+      "status": "needs_confirmation",
+      "score": 90
+    }
+  ],
+  "runs": [
+    {
+      "arm": "A",
+      "source": "cv-01",
+      "variant": "original",
+      "repeat": 1,
+      "order": 0,
+      "startedAt": "2026-12-23T19:27:56.060Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 2912,
+          "calls": [
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 2844,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1200,
+                "output": 1239
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 22,
+        "fp": 0,
+        "fn": 0,
+        "unknownKept": 2,
+        "unknownTotal": 2,
+        "evidenced": 22,
+        "evidenceTotal": 22,
+        "criticalUncited": 0,
+        "quotes": {
+          "verbatim": 16,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [],
+        "fieldsFlagged": 0,
+        "fingerprint": "boards:Cardiovascular Disease|certified;boards=extracted;employmentTypes:full_time;employmentTypes:locum_tenens;employmentTypes=extracted;experience:attending|Cardiology|2021-07|current;experience:training|Cardiology|2017-07|2020-06;experience:training|Cardiology|2020-07|2021-06;experience:training|Internal Medicine|2014-07|2017-06;experience=extracted;fellowships:Cardiovascular Disease;fellowships:Other;fellowships=extracted;languages:english;languages:french;languages=extracted;licences:NY|active;licences=extracted;preferredStates:MA;preferredStates:NY;preferredStates=extracted;skills:cardioversion;skills:stress echocardiography;skills:stress testing;skills:temporary transvenous pacing;skills:transesophageal echocardiography;skills:transthoracic echocardiography;skills=extracted;specialty:Cardiology;specialty=extracted;subspecialties:Noninvasive Cardiology;subspecialties=extracted;tentativeStates=unknown;visaEligibility:tn;visaEligibility=extracted;visaNeeds=unknown"
+      }
+    },
+    {
+      "arm": "B",
+      "source": "cv-01",
+      "variant": "original",
+      "repeat": 1,
+      "order": 1,
+      "startedAt": "2026-12-23T19:28:02.975Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 8017,
+          "calls": [
+            {
+              "provider": "interfaze",
+              "status": 200,
+              "ms": 5312,
+              "model": "interfaze-1",
+              "tokens": {
+                "input": 8216,
+                "output": 658
+              }
+            },
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 2670,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1286,
+                "output": 1226
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 22,
+        "fp": 0,
+        "fn": 0,
+        "unknownKept": 2,
+        "unknownTotal": 2,
+        "evidenced": 22,
+        "evidenceTotal": 22,
+        "criticalUncited": 0,
+        "quotes": {
+          "verbatim": 14,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [],
+        "fieldsFlagged": 0,
+        "fingerprint": "boards:Cardiovascular Disease|certified;boards=extracted;employmentTypes:full_time;employmentTypes:locum_tenens;employmentTypes=extracted;experience:attending|Cardiology|2021-07|current;experience:training|Cardiology|2017-07|2020-06;experience:training|Cardiology|2020-07|2021-06;experience:training|Internal Medicine|2014-07|2017-06;experience=extracted;fellowships:Cardiovascular Disease;fellowships=extracted;languages:english;languages:french;languages=extracted;licences:NY|active;licences=extracted;preferredStates:MA;preferredStates:NY;preferredStates=extracted;skills:cardioversion;skills:stress echocardiography;skills:stress testing;skills:temporary transvenous pacing;skills:transesophageal echocardiography;skills:transthoracic echocardiography;skills=extracted;specialty:Cardiology;specialty=extracted;subspecialties:Noninvasive Cardiology;subspecialties=extracted;tentativeStates=unknown;visaEligibility:tn;visaEligibility=extracted;visaNeeds=unknown"
+      }
+    },
+    {
+      "arm": "A",
+      "source": "cv-01",
+      "variant": "original",
+      "repeat": 2,
+      "order": 13,
+      "startedAt": "2026-12-23T19:29:57.901Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 3443,
+          "calls": [
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 3412,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1200,
+                "output": 1258
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 22,
+        "fp": 0,
+        "fn": 0,
+        "unknownKept": 2,
+        "unknownTotal": 2,
+        "evidenced": 22,
+        "evidenceTotal": 22,
+        "criticalUncited": 0,
+        "quotes": {
+          "verbatim": 16,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [],
+        "fieldsFlagged": 2,
+        "fingerprint": "boards:Cardiovascular Disease|certified;boards=extracted;employmentTypes:full_time;employmentTypes:locum_tenens;employmentTypes=extracted;experience:attending|Cardiology|2021-07|current;experience:training|Cardiology|2017-07|2020-06;experience:training|Cardiology|2020-07|2021-06;experience:training|Internal Medicine|2014-07|2017-06;experience=extracted;fellowships:Cardiovascular Disease;fellowships=needs_review;languages:english;languages:french;languages=extracted;licences:NY|active;licences=extracted;preferredStates:MA;preferredStates:NY;preferredStates=needs_review;skills:cardioversion;skills:stress echocardiography;skills:stress testing;skills:temporary transvenous pacing;skills:transesophageal echocardiography;skills:transthoracic echocardiography;skills=extracted;specialty:Cardiology;specialty=extracted;subspecialties:Noninvasive Cardiology;subspecialties=extracted;tentativeStates=unknown;visaEligibility:tn;visaEligibility=extracted;visaNeeds=unknown"
+      }
+    },
+    {
+      "arm": "B",
+      "source": "cv-01",
+      "variant": "original",
+      "repeat": 2,
+      "order": 12,
+      "startedAt": "2026-12-23T19:29:45.908Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 7990,
+          "calls": [
+            {
+              "provider": "interfaze",
+              "status": 200,
+              "ms": 5188,
+              "model": "interfaze-1",
+              "tokens": {
+                "input": 8216,
+                "output": 658
+              }
+            },
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 2762,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1286,
+                "output": 1300
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 22,
+        "fp": 0,
+        "fn": 0,
+        "unknownKept": 2,
+        "unknownTotal": 2,
+        "evidenced": 22,
+        "evidenceTotal": 22,
+        "criticalUncited": 0,
+        "quotes": {
+          "verbatim": 15,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [],
+        "fieldsFlagged": 0,
+        "fingerprint": "boards:Cardiovascular Disease|certified;boards=extracted;employmentTypes:full_time;employmentTypes:locum_tenens;employmentTypes=extracted;experience:attending|Cardiology|2021-07|current;experience:training|Cardiology|2017-07|2020-06;experience:training|Cardiology|2020-07|2021-06;experience:training|Internal Medicine|2014-07|2017-06;experience=extracted;fellowships:Cardiovascular Disease;fellowships=extracted;languages:english;languages:french;languages=extracted;licences:NY|active;licences=extracted;preferredStates:MA;preferredStates:NY;preferredStates=extracted;skills:cardioversion;skills:stress echocardiography;skills:stress testing;skills:temporary transvenous pacing;skills:transesophageal echocardiography;skills:transthoracic echocardiography;skills=extracted;specialty:Cardiology;specialty=extracted;subspecialties:Noninvasive Cardiology;subspecialties=extracted;tentativeStates=unknown;visaEligibility:tn;visaEligibility=extracted;visaNeeds=unknown"
+      }
+    },
+    {
+      "arm": "A",
+      "source": "cv-01",
+      "variant": "original",
+      "repeat": 3,
+      "order": 24,
+      "startedAt": "2026-12-23T19:31:34.823Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 2767,
+          "calls": [
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 2739,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1200,
+                "output": 1220
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 22,
+        "fp": 0,
+        "fn": 0,
+        "unknownKept": 2,
+        "unknownTotal": 2,
+        "evidenced": 22,
+        "evidenceTotal": 22,
+        "criticalUncited": 0,
+        "quotes": {
+          "verbatim": 16,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [],
+        "fieldsFlagged": 0,
+        "fingerprint": "boards:Cardiovascular Disease|certified;boards=extracted;employmentTypes:full_time;employmentTypes:locum_tenens;employmentTypes=extracted;experience:attending|Cardiology|2021-07|current;experience:training|Cardiology|2017-07|2020-06;experience:training|Cardiology|2020-07|2021-06;experience:training|Internal Medicine|2014-07|2017-06;experience=extracted;fellowships:Cardiovascular Disease;fellowships:Other;fellowships=extracted;languages:english;languages:french;languages=extracted;licences:NY|active;licences=extracted;preferredStates:MA;preferredStates:NY;preferredStates=extracted;skills:cardioversion;skills:stress echocardiography;skills:stress testing;skills:temporary transvenous pacing;skills:transesophageal echocardiography;skills:transthoracic echocardiography;skills=extracted;specialty:Cardiology;specialty=extracted;subspecialties:Noninvasive Cardiology;subspecialties=extracted;tentativeStates=unknown;visaEligibility:tn;visaEligibility=extracted;visaNeeds=unknown"
+      }
+    },
+    {
+      "arm": "B",
+      "source": "cv-01",
+      "variant": "original",
+      "repeat": 3,
+      "order": 25,
+      "startedAt": "2026-12-23T19:31:41.598Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 8669,
+          "calls": [
+            {
+              "provider": "interfaze",
+              "status": 200,
+              "ms": 5986,
+              "model": "interfaze-1",
+              "tokens": {
+                "input": 8216,
+                "output": 675
+              }
+            },
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 2636,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1286,
+                "output": 1254
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 22,
+        "fp": 0,
+        "fn": 0,
+        "unknownKept": 2,
+        "unknownTotal": 2,
+        "evidenced": 22,
+        "evidenceTotal": 22,
+        "criticalUncited": 0,
+        "quotes": {
+          "verbatim": 15,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [],
+        "fieldsFlagged": 0,
+        "fingerprint": "boards:Cardiovascular Disease|certified;boards=extracted;employmentTypes:full_time;employmentTypes:locum_tenens;employmentTypes=extracted;experience:attending|Cardiology|2021-07|current;experience:training|Cardiology|2017-07|2020-06;experience:training|Cardiology|2020-07|2021-06;experience:training|Internal Medicine|2014-07|2017-06;experience=extracted;fellowships:Cardiovascular Disease;fellowships=extracted;languages:english;languages:french;languages=extracted;licences:NY|active;licences=extracted;preferredStates:MA;preferredStates:NY;preferredStates=extracted;skills:cardioversion;skills:stress echocardiography;skills:stress testing;skills:temporary transvenous pacing;skills:transesophageal echocardiography;skills:transthoracic echocardiography;skills=extracted;specialty:Cardiology;specialty=extracted;subspecialties:Noninvasive Cardiology;subspecialties=extracted;tentativeStates=unknown;visaEligibility:tn;visaEligibility=extracted;visaNeeds=unknown"
+      }
+    },
+    {
+      "arm": "A",
+      "source": "cv-01",
+      "variant": "scan-200",
+      "repeat": 1,
+      "order": 6,
+      "startedAt": "2026-12-23T19:28:49.883Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 3663,
+          "calls": [
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 3653,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1200,
+                "output": 1222
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 22,
+        "fp": 0,
+        "fn": 0,
+        "unknownKept": 2,
+        "unknownTotal": 2,
+        "evidenced": 22,
+        "evidenceTotal": 22,
+        "criticalUncited": 0,
+        "quotes": {
+          "verbatim": 15,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [],
+        "fieldsFlagged": 11,
+        "fingerprint": "boards:Cardiovascular Disease|certified;boards=needs_review;employmentTypes:full_time;employmentTypes:locum_tenens;employmentTypes=needs_review;experience:attending|Cardiology|2021-07|current;experience:training|Cardiology|2017-07|2020-06;experience:training|Cardiology|2020-07|2021-06;experience:training|Internal Medicine|2014-07|2017-06;experience=needs_review;fellowships:Cardiovascular Disease;fellowships=needs_review;languages:english;languages:french;languages=needs_review;licences:NY|active;licences=needs_review;preferredStates:MA;preferredStates:NY;preferredStates=needs_review;skills:cardioversion;skills:stress echocardiography;skills:stress testing;skills:temporary transvenous pacing;skills:transesophageal echocardiography;skills:transthoracic echocardiography;skills=needs_review;specialty:Cardiology;specialty=needs_review;subspecialties:Noninvasive Cardiology;subspecialties=needs_review;tentativeStates=unknown;visaEligibility:tn;visaEligibility=needs_review;visaNeeds=unknown"
+      }
+    },
+    {
+      "arm": "B",
+      "source": "cv-01",
+      "variant": "scan-200",
+      "repeat": 1,
+      "order": 7,
+      "startedAt": "2026-12-23T19:28:57.549Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 8342,
+          "calls": [
+            {
+              "provider": "interfaze",
+              "status": 200,
+              "ms": 5610,
+              "model": "interfaze-1",
+              "tokens": {
+                "input": 8216,
+                "output": 672
+              }
+            },
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 2710,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1285,
+                "output": 1226
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 22,
+        "fp": 0,
+        "fn": 0,
+        "unknownKept": 2,
+        "unknownTotal": 2,
+        "evidenced": 22,
+        "evidenceTotal": 22,
+        "criticalUncited": 0,
+        "quotes": {
+          "verbatim": 14,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [],
+        "fieldsFlagged": 0,
+        "fingerprint": "boards:Cardiovascular Disease|certified;boards=extracted;employmentTypes:full_time;employmentTypes:locum_tenens;employmentTypes=extracted;experience:attending|Cardiology|2021-07|current;experience:training|Cardiology|2017-07|2020-06;experience:training|Cardiology|2020-07|2021-06;experience:training|Internal Medicine|2014-07|2017-06;experience=extracted;fellowships:Cardiovascular Disease;fellowships=extracted;languages:english;languages:french;languages=extracted;licences:NY|active;licences=extracted;preferredStates:MA;preferredStates:NY;preferredStates=extracted;skills:cardioversion;skills:stress echocardiography;skills:stress testing;skills:temporary transvenous pacing;skills:transesophageal echocardiography;skills:transthoracic echocardiography;skills=extracted;specialty:Cardiology;specialty=extracted;subspecialties:Noninvasive Cardiology;subspecialties=extracted;tentativeStates=unknown;visaEligibility:tn;visaEligibility=extracted;visaNeeds=unknown"
+      }
+    },
+    {
+      "arm": "A",
+      "source": "cv-01",
+      "variant": "scan-200",
+      "repeat": 2,
+      "order": 19,
+      "startedAt": "2026-12-23T19:30:53.569Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 2957,
+          "calls": [
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 2949,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1200,
+                "output": 1248
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 22,
+        "fp": 0,
+        "fn": 0,
+        "unknownKept": 2,
+        "unknownTotal": 2,
+        "evidenced": 22,
+        "evidenceTotal": 22,
+        "criticalUncited": 0,
+        "quotes": {
+          "verbatim": 20,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [],
+        "fieldsFlagged": 11,
+        "fingerprint": "boards:Cardiovascular Disease|certified;boards=needs_review;employmentTypes:full_time;employmentTypes:locum_tenens;employmentTypes=needs_review;experience:attending|Cardiology|2021-07|current;experience:training|Cardiology|2017-07|2020-06;experience:training|Cardiology|2020-07|2021-06;experience:training|Internal Medicine|2014-07|2017-06;experience=needs_review;fellowships:Cardiovascular Disease;fellowships=needs_review;languages:english;languages:french;languages=needs_review;licences:NY|active;licences=needs_review;preferredStates:MA;preferredStates:NY;preferredStates=needs_review;skills:cardioversion;skills:stress echocardiography;skills:stress testing;skills:temporary transvenous pacing;skills:transesophageal echocardiography;skills:transthoracic echocardiography;skills=needs_review;specialty:Cardiology;specialty=needs_review;subspecialties:Noninvasive Cardiology;subspecialties=needs_review;tentativeStates=unknown;visaEligibility:tn;visaEligibility=needs_review;visaNeeds=unknown"
+      }
+    },
+    {
+      "arm": "B",
+      "source": "cv-01",
+      "variant": "scan-200",
+      "repeat": 2,
+      "order": 18,
+      "startedAt": "2026-12-23T19:30:39.803Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 9764,
+          "calls": [
+            {
+              "provider": "interfaze",
+              "status": 200,
+              "ms": 7165,
+              "model": "interfaze-1",
+              "tokens": {
+                "input": 8216,
+                "output": 658
+              }
+            },
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 2574,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1286,
+                "output": 1237
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 22,
+        "fp": 0,
+        "fn": 0,
+        "unknownKept": 2,
+        "unknownTotal": 2,
+        "evidenced": 22,
+        "evidenceTotal": 22,
+        "criticalUncited": 0,
+        "quotes": {
+          "verbatim": 15,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [],
+        "fieldsFlagged": 0,
+        "fingerprint": "boards:Cardiovascular Disease|certified;boards=extracted;employmentTypes:full_time;employmentTypes:locum_tenens;employmentTypes=extracted;experience:attending|Cardiology|2021-07|current;experience:training|Cardiology|2017-07|2020-06;experience:training|Cardiology|2020-07|2021-06;experience:training|Internal Medicine|2014-07|2017-06;experience=extracted;fellowships:Cardiovascular Disease;fellowships=extracted;languages:english;languages:french;languages=extracted;licences:NY|active;licences=extracted;preferredStates:MA;preferredStates:NY;preferredStates=extracted;skills:cardioversion;skills:stress echocardiography;skills:stress testing;skills:temporary transvenous pacing;skills:transesophageal echocardiography;skills:transthoracic echocardiography;skills=extracted;specialty:Cardiology;specialty=extracted;subspecialties:Noninvasive Cardiology;subspecialties=extracted;tentativeStates=unknown;visaEligibility:tn;visaEligibility=extracted;visaNeeds=unknown"
+      }
+    },
+    {
+      "arm": "A",
+      "source": "cv-01",
+      "variant": "scan-200",
+      "repeat": 3,
+      "order": 30,
+      "startedAt": "2026-12-23T19:32:28.580Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 2873,
+          "calls": [
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 2865,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1200,
+                "output": 1217
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 22,
+        "fp": 0,
+        "fn": 0,
+        "unknownKept": 2,
+        "unknownTotal": 2,
+        "evidenced": 22,
+        "evidenceTotal": 22,
+        "criticalUncited": 0,
+        "quotes": {
+          "verbatim": 14,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [],
+        "fieldsFlagged": 11,
+        "fingerprint": "boards:Cardiovascular Disease|certified;boards=needs_review;employmentTypes:full_time;employmentTypes:locum_tenens;employmentTypes=needs_review;experience:attending|Cardiology|2021-07|current;experience:training|Cardiology|2017-07|2020-06;experience:training|Cardiology|2020-07|2021-06;experience:training|Internal Medicine|2014-07|2017-06;experience=needs_review;fellowships:Cardiovascular Disease;fellowships=needs_review;languages:english;languages:french;languages=needs_review;licences:NY|active;licences=needs_review;preferredStates:MA;preferredStates:NY;preferredStates=needs_review;skills:cardioversion;skills:stress echocardiography;skills:stress testing;skills:temporary transvenous pacing;skills:transesophageal echocardiography;skills:transthoracic echocardiography;skills=needs_review;specialty:Cardiology;specialty=needs_review;subspecialties:Noninvasive Cardiology;subspecialties=needs_review;tentativeStates=unknown;visaEligibility:tn;visaEligibility=needs_review;visaNeeds=unknown"
+      }
+    },
+    {
+      "arm": "B",
+      "source": "cv-01",
+      "variant": "scan-200",
+      "repeat": 3,
+      "order": 31,
+      "startedAt": "2026-12-23T19:32:35.456Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 8525,
+          "calls": [
+            {
+              "provider": "interfaze",
+              "status": 200,
+              "ms": 5885,
+              "model": "interfaze-1",
+              "tokens": {
+                "input": 8216,
+                "output": 674
+              }
+            },
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 2619,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1286,
+                "output": 1237
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 22,
+        "fp": 0,
+        "fn": 0,
+        "unknownKept": 2,
+        "unknownTotal": 2,
+        "evidenced": 22,
+        "evidenceTotal": 22,
+        "criticalUncited": 0,
+        "quotes": {
+          "verbatim": 15,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [],
+        "fieldsFlagged": 0,
+        "fingerprint": "boards:Cardiovascular Disease|certified;boards=extracted;employmentTypes:full_time;employmentTypes:locum_tenens;employmentTypes=extracted;experience:attending|Cardiology|2021-07|current;experience:training|Cardiology|2017-07|2020-06;experience:training|Cardiology|2020-07|2021-06;experience:training|Internal Medicine|2014-07|2017-06;experience=extracted;fellowships:Cardiovascular Disease;fellowships=extracted;languages:english;languages:french;languages=extracted;licences:NY|active;licences=extracted;preferredStates:MA;preferredStates:NY;preferredStates=extracted;skills:cardioversion;skills:stress echocardiography;skills:stress testing;skills:temporary transvenous pacing;skills:transesophageal echocardiography;skills:transthoracic echocardiography;skills=extracted;specialty:Cardiology;specialty=extracted;subspecialties:Noninvasive Cardiology;subspecialties=extracted;tentativeStates=unknown;visaEligibility:tn;visaEligibility=extracted;visaNeeds=unknown"
+      }
+    },
+    {
+      "arm": "A",
+      "source": "cv-02",
+      "variant": "original",
+      "repeat": 1,
+      "order": 3,
+      "startedAt": "2026-12-23T19:28:26.837Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 3160,
+          "calls": [
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 3133,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1200,
+                "output": 1238
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 23,
+        "fp": 0,
+        "fn": 0,
+        "unknownKept": 2,
+        "unknownTotal": 2,
+        "evidenced": 23,
+        "evidenceTotal": 23,
+        "criticalUncited": 0,
+        "quotes": {
+          "verbatim": 15,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [],
+        "fieldsFlagged": 2,
+        "fingerprint": "boards:Internal Medicine|eligible;boards=needs_review;employmentTypes=unknown;experience:attending|Internal Medicine|2023-08|current;experience:other|Other|2021-03|2021-11;experience:training|Internal Medicine|2020-07|2023-06;experience:training|Other|2016|2017;experience=extracted;fellowships=unknown;languages:english;languages:portuguese;languages:spanish;languages=extracted;licences:NJ|active;licences:PA|pending;licences=extracted;preferredStates:NJ;preferredStates:NY;preferredStates:PA;preferredStates=extracted;skills:arterial blood gas;skills:arterial lines;skills:central venous catheterization;skills:ecg interpretation;skills:history and physical;skills:lumbar puncture;skills:paracentesis;skills:thoracentesis;skills:ventilator management;skills=extracted;specialty:Internal Medicine;specialty=extracted;subspecialties:Hospital Medicine;subspecialties=extracted;tentativeStates:FL;tentativeStates=needs_review;visaEligibility=unknown;visaNeeds:j1Waiver;visaNeeds=extracted"
+      }
+    },
+    {
+      "arm": "B",
+      "source": "cv-02",
+      "variant": "original",
+      "repeat": 1,
+      "order": 2,
+      "startedAt": "2026-12-23T19:28:14.996Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 7837,
+          "calls": [
+            {
+              "provider": "interfaze",
+              "status": 200,
+              "ms": 5141,
+              "model": "interfaze-1",
+              "tokens": {
+                "input": 8099,
+                "output": 541
+              }
+            },
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 2664,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1177,
+                "output": 1130
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 23,
+        "fp": 0,
+        "fn": 0,
+        "unknownKept": 2,
+        "unknownTotal": 2,
+        "evidenced": 23,
+        "evidenceTotal": 23,
+        "criticalUncited": 0,
+        "quotes": {
+          "verbatim": 13,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [],
+        "fieldsFlagged": 2,
+        "fingerprint": "boards:Internal Medicine|eligible;boards=needs_review;employmentTypes=unknown;experience:attending|Internal Medicine|2023-08|current;experience:other|Other|2021-03|2021-11;experience:training|Internal Medicine|2020-07|2023-06;experience=extracted;fellowships=unknown;languages:english;languages:portuguese;languages:spanish;languages=extracted;licences:NJ|active;licences:PA|pending;licences=extracted;preferredStates:NJ;preferredStates:NY;preferredStates:PA;preferredStates=extracted;skills:arterial blood gas;skills:arterial lines;skills:central venous catheterization;skills:ecg interpretation;skills:history and physical;skills:lumbar puncture;skills:paracentesis;skills:thoracentesis;skills:ventilator management;skills=extracted;specialty:Internal Medicine;specialty=extracted;subspecialties:Hospital Medicine;subspecialties=extracted;tentativeStates:FL;tentativeStates=needs_review;visaEligibility=unknown;visaNeeds:j1Waiver;visaNeeds=extracted"
+      }
+    },
+    {
+      "arm": "A",
+      "source": "cv-02",
+      "variant": "original",
+      "repeat": 2,
+      "order": 14,
+      "startedAt": "2026-12-23T19:30:05.346Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 2843,
+          "calls": [
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 2818,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1200,
+                "output": 1235
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 23,
+        "fp": 0,
+        "fn": 0,
+        "unknownKept": 2,
+        "unknownTotal": 2,
+        "evidenced": 23,
+        "evidenceTotal": 23,
+        "criticalUncited": 0,
+        "quotes": {
+          "verbatim": 14,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [],
+        "fieldsFlagged": 2,
+        "fingerprint": "boards:Internal Medicine|eligible;boards=needs_review;employmentTypes=unknown;experience:attending|Internal Medicine|2023-08|current;experience:other|Other|2021-03|2021-11;experience:training|Internal Medicine|2020-07|2023-06;experience:training|Other|2016|2017;experience=extracted;fellowships=unknown;languages:english;languages:portuguese;languages:spanish;languages=extracted;licences:NJ|active;licences:PA|pending;licences=extracted;preferredStates:NJ;preferredStates:NY;preferredStates:PA;preferredStates=extracted;skills:arterial blood gas;skills:arterial lines;skills:central venous catheterization;skills:ecg interpretation;skills:history and physical;skills:lumbar puncture;skills:paracentesis;skills:thoracentesis;skills:ventilator management;skills=extracted;specialty:Internal Medicine;specialty=extracted;subspecialties:Hospital Medicine;subspecialties=extracted;tentativeStates:FL;tentativeStates=needs_review;visaEligibility=unknown;visaNeeds:j1Waiver;visaNeeds=extracted"
+      }
+    },
+    {
+      "arm": "B",
+      "source": "cv-02",
+      "variant": "original",
+      "repeat": 2,
+      "order": 15,
+      "startedAt": "2026-12-23T19:30:12.192Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 7507,
+          "calls": [
+            {
+              "provider": "interfaze",
+              "status": 200,
+              "ms": 4902,
+              "model": "interfaze-1",
+              "tokens": {
+                "input": 8099,
+                "output": 557
+              }
+            },
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 2571,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1177,
+                "output": 1122
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 23,
+        "fp": 0,
+        "fn": 0,
+        "unknownKept": 2,
+        "unknownTotal": 2,
+        "evidenced": 23,
+        "evidenceTotal": 23,
+        "criticalUncited": 0,
+        "quotes": {
+          "verbatim": 13,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [],
+        "fieldsFlagged": 2,
+        "fingerprint": "boards:Internal Medicine|eligible;boards=needs_review;employmentTypes=unknown;experience:attending|Internal Medicine|2023-08|current;experience:other|Other|2021-03|2021-11;experience:training|Internal Medicine|2020-07|2023-06;experience=extracted;fellowships=unknown;languages:english;languages:portuguese;languages:spanish;languages=extracted;licences:NJ|active;licences:PA|pending;licences=extracted;preferredStates:NJ;preferredStates:NY;preferredStates:PA;preferredStates=extracted;skills:arterial blood gas;skills:arterial lines;skills:central venous catheterization;skills:ecg interpretation;skills:history and physical;skills:lumbar puncture;skills:paracentesis;skills:thoracentesis;skills:ventilator management;skills=extracted;specialty:Internal Medicine;specialty=extracted;subspecialties:Hospital Medicine;subspecialties=extracted;tentativeStates:FL;tentativeStates=needs_review;visaEligibility=unknown;visaNeeds:j1Waiver;visaNeeds=extracted"
+      }
+    },
+    {
+      "arm": "A",
+      "source": "cv-02",
+      "variant": "original",
+      "repeat": 3,
+      "order": 27,
+      "startedAt": "2026-12-23T19:32:05.461Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 2890,
+          "calls": [
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 2857,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1200,
+                "output": 1240
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 23,
+        "fp": 0,
+        "fn": 0,
+        "unknownKept": 2,
+        "unknownTotal": 2,
+        "evidenced": 23,
+        "evidenceTotal": 23,
+        "criticalUncited": 0,
+        "quotes": {
+          "verbatim": 17,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [],
+        "fieldsFlagged": 2,
+        "fingerprint": "boards:Internal Medicine|eligible;boards=needs_review;employmentTypes=unknown;experience:attending|Internal Medicine|2023-08|current;experience:other|Other|2021-03|2021-11;experience:training|Internal Medicine|2016|2017;experience:training|Internal Medicine|2020-07|2023-06;experience=extracted;fellowships=unknown;languages:english;languages:portuguese;languages:spanish;languages=extracted;licences:NJ|active;licences:PA|pending;licences=extracted;preferredStates:NJ;preferredStates:NY;preferredStates:PA;preferredStates=extracted;skills:arterial blood gas;skills:arterial lines;skills:central venous catheterization;skills:ecg interpretation;skills:history and physical;skills:lumbar puncture;skills:paracentesis;skills:thoracentesis;skills:ventilator management;skills=extracted;specialty:Internal Medicine;specialty=extracted;subspecialties:Hospital Medicine;subspecialties=extracted;tentativeStates:FL;tentativeStates=needs_review;visaEligibility=unknown;visaNeeds:j1Waiver;visaNeeds=extracted"
+      }
+    },
+    {
+      "arm": "B",
+      "source": "cv-02",
+      "variant": "original",
+      "repeat": 3,
+      "order": 26,
+      "startedAt": "2026-12-23T19:31:54.271Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 7185,
+          "calls": [
+            {
+              "provider": "interfaze",
+              "status": 200,
+              "ms": 4601,
+              "model": "interfaze-1",
+              "tokens": {
+                "input": 8099,
+                "output": 541
+              }
+            },
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 2551,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1177,
+                "output": 1109
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 23,
+        "fp": 0,
+        "fn": 0,
+        "unknownKept": 2,
+        "unknownTotal": 2,
+        "evidenced": 23,
+        "evidenceTotal": 23,
+        "criticalUncited": 0,
+        "quotes": {
+          "verbatim": 13,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [],
+        "fieldsFlagged": 2,
+        "fingerprint": "boards:Internal Medicine|eligible;boards=needs_review;employmentTypes=unknown;experience:attending|Internal Medicine|2023-08|current;experience:other|Other|2021-03|2021-11;experience:training|Internal Medicine|2020-07|2023-06;experience=extracted;fellowships=unknown;languages:english;languages:portuguese;languages:spanish;languages=extracted;licences:NJ|active;licences:PA|pending;licences=extracted;preferredStates:NJ;preferredStates:NY;preferredStates:PA;preferredStates=extracted;skills:arterial blood gas;skills:arterial lines;skills:central venous catheterization;skills:ecg interpretation;skills:history and physical;skills:lumbar puncture;skills:paracentesis;skills:thoracentesis;skills:ventilator management;skills=extracted;specialty:Internal Medicine;specialty=extracted;subspecialties:Hospital Medicine;subspecialties=extracted;tentativeStates:FL;tentativeStates=needs_review;visaEligibility=unknown;visaNeeds:j1Waiver;visaNeeds=extracted"
+      }
+    },
+    {
+      "arm": "A",
+      "source": "cv-02",
+      "variant": "scan-200",
+      "repeat": 1,
+      "order": 9,
+      "startedAt": "2026-12-23T19:29:22.403Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 3023,
+          "calls": [
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 3017,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1200,
+                "output": 1235
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 23,
+        "fp": 0,
+        "fn": 0,
+        "unknownKept": 2,
+        "unknownTotal": 2,
+        "evidenced": 22,
+        "evidenceTotal": 23,
+        "criticalUncited": 0,
+        "quotes": {
+          "verbatim": 15,
+          "stitched": 0,
+          "altered": 1
+        },
+        "issues": [
+          {
+            "field": "experience",
+            "kind": "evidence",
+            "expected": "experience:training|Internal Medicine|2020-07|2023-06 citing IM Residency + 7/1/2020 - June 2023",
+            "observed": "not fully cited",
+            "critical": false
+          }
+        ],
+        "fieldsFlagged": 10,
+        "fingerprint": "boards:Internal Medicine|eligible;boards=needs_review;employmentTypes=unknown;experience:attending|Internal Medicine|2023-08|current;experience:other|Other|2021-03|2021-11;experience:training|Internal Medicine|2016|2017;experience:training|Internal Medicine|2020-07|2023-06;experience=needs_review;fellowships=unknown;languages:english;languages:portuguese;languages:spanish;languages=needs_review;licences:NJ|active;licences:PA|pending;licences=needs_review;preferredStates:NJ;preferredStates:NY;preferredStates:PA;preferredStates=needs_review;skills:arterial blood gas;skills:arterial lines;skills:central venous catheterization;skills:ecg interpretation;skills:history and physical;skills:lumbar puncture;skills:paracentesis;skills:thoracentesis;skills:ventilator management;skills=needs_review;specialty:Internal Medicine;specialty=needs_review;subspecialties:Hospital Medicine;subspecialties=needs_review;tentativeStates:FL;tentativeStates=needs_review;visaEligibility=unknown;visaNeeds:j1Waiver;visaNeeds=needs_review"
+      }
+    },
+    {
+      "arm": "B",
+      "source": "cv-02",
+      "variant": "scan-200",
+      "repeat": 1,
+      "order": 8,
+      "startedAt": "2026-12-23T19:29:09.894Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 8506,
+          "calls": [
+            {
+              "provider": "interfaze",
+              "status": 200,
+              "ms": 5686,
+              "model": "interfaze-1",
+              "tokens": {
+                "input": 8099,
+                "output": 557
+              }
+            },
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 2805,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1177,
+                "output": 1137
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 23,
+        "fp": 0,
+        "fn": 0,
+        "unknownKept": 2,
+        "unknownTotal": 2,
+        "evidenced": 23,
+        "evidenceTotal": 23,
+        "criticalUncited": 0,
+        "quotes": {
+          "verbatim": 13,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [],
+        "fieldsFlagged": 2,
+        "fingerprint": "boards:Internal Medicine|eligible;boards=needs_review;employmentTypes=unknown;experience:attending|Internal Medicine|2023-08|current;experience:other|Other|2021-03|2021-11;experience:training|Internal Medicine|2020-07|2023-06;experience=extracted;fellowships=unknown;languages:english;languages:portuguese;languages:spanish;languages=extracted;licences:NJ|active;licences:PA|pending;licences=extracted;preferredStates:NJ;preferredStates:NY;preferredStates:PA;preferredStates=extracted;skills:arterial blood gas;skills:arterial lines;skills:central venous catheterization;skills:ecg interpretation;skills:history and physical;skills:lumbar puncture;skills:paracentesis;skills:thoracentesis;skills:ventilator management;skills=extracted;specialty:Internal Medicine;specialty=extracted;subspecialties:Hospital Medicine;subspecialties=extracted;tentativeStates:FL;tentativeStates=needs_review;visaEligibility=unknown;visaNeeds:j1Waiver;visaNeeds=extracted"
+      }
+    },
+    {
+      "arm": "A",
+      "source": "cv-02",
+      "variant": "scan-200",
+      "repeat": 2,
+      "order": 20,
+      "startedAt": "2026-12-23T19:31:00.529Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 3269,
+          "calls": [
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 3261,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1200,
+                "output": 1224
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 22,
+        "fp": 1,
+        "fn": 1,
+        "unknownKept": 2,
+        "unknownTotal": 2,
+        "evidenced": 22,
+        "evidenceTotal": 23,
+        "criticalUncited": 0,
+        "quotes": {
+          "verbatim": 14,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [
+          {
+            "field": "tentativeStates",
+            "kind": "wrong",
+            "expected": "not claimed",
+            "observed": "tentativeStates:NY",
+            "critical": false
+          },
+          {
+            "field": "preferredStates",
+            "kind": "missing",
+            "expected": "preferredStates:NY",
+            "observed": "absent",
+            "critical": false
+          }
+        ],
+        "fieldsFlagged": 10,
+        "fingerprint": "boards:Internal Medicine|eligible;boards=needs_review;employmentTypes=unknown;experience:attending|Internal Medicine|2023-08|current;experience:other|Other|2021-03|2021-11;experience:training|Internal Medicine|2016|2017;experience:training|Internal Medicine|2020-07|2023-06;experience=needs_review;fellowships=unknown;languages:english;languages:portuguese;languages:spanish;languages=needs_review;licences:NJ|active;licences:PA|pending;licences=needs_review;preferredStates:NJ;preferredStates:PA;preferredStates=needs_review;skills:arterial blood gas;skills:arterial lines;skills:central venous catheterization;skills:ecg interpretation;skills:history and physical;skills:lumbar puncture;skills:paracentesis;skills:thoracentesis;skills:ventilator management;skills=needs_review;specialty:Internal Medicine;specialty=needs_review;subspecialties:Hospital Medicine;subspecialties=needs_review;tentativeStates:FL;tentativeStates:NY;tentativeStates=needs_review;visaEligibility=unknown;visaNeeds:j1Waiver;visaNeeds=needs_review"
+      }
+    },
+    {
+      "arm": "B",
+      "source": "cv-02",
+      "variant": "scan-200",
+      "repeat": 2,
+      "order": 21,
+      "startedAt": "2026-12-23T19:31:07.801Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 7574,
+          "calls": [
+            {
+              "provider": "interfaze",
+              "status": 200,
+              "ms": 5104,
+              "model": "interfaze-1",
+              "tokens": {
+                "input": 8099,
+                "output": 541
+              }
+            },
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 2454,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1177,
+                "output": 1125
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 23,
+        "fp": 0,
+        "fn": 0,
+        "unknownKept": 2,
+        "unknownTotal": 2,
+        "evidenced": 23,
+        "evidenceTotal": 23,
+        "criticalUncited": 0,
+        "quotes": {
+          "verbatim": 14,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [],
+        "fieldsFlagged": 2,
+        "fingerprint": "boards:Internal Medicine|eligible;boards=needs_review;employmentTypes=unknown;experience:attending|Internal Medicine|2023-08|current;experience:other|Other|2021-03|2021-11;experience:training|Internal Medicine|2020-07|2023-06;experience=extracted;fellowships=unknown;languages:english;languages:portuguese;languages:spanish;languages=extracted;licences:NJ|active;licences:PA|pending;licences=extracted;preferredStates:NJ;preferredStates:NY;preferredStates:PA;preferredStates=extracted;skills:arterial blood gas;skills:arterial lines;skills:central venous catheterization;skills:ecg interpretation;skills:history and physical;skills:lumbar puncture;skills:paracentesis;skills:thoracentesis;skills:ventilator management;skills=extracted;specialty:Internal Medicine;specialty=extracted;subspecialties:Hospital Medicine;subspecialties=extracted;tentativeStates:FL;tentativeStates=needs_review;visaEligibility=unknown;visaNeeds:j1Waiver;visaNeeds=extracted"
+      }
+    },
+    {
+      "arm": "A",
+      "source": "cv-02",
+      "variant": "scan-200",
+      "repeat": 3,
+      "order": 33,
+      "startedAt": "2026-12-23T19:32:59.093Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 2980,
+          "calls": [
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 2975,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1200,
+                "output": 1227
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 23,
+        "fp": 0,
+        "fn": 0,
+        "unknownKept": 2,
+        "unknownTotal": 2,
+        "evidenced": 23,
+        "evidenceTotal": 23,
+        "criticalUncited": 0,
+        "quotes": {
+          "verbatim": 14,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [],
+        "fieldsFlagged": 10,
+        "fingerprint": "boards:Internal Medicine|eligible;boards=needs_review;employmentTypes=unknown;experience:attending|Internal Medicine|2023-08|current;experience:other|Other|2021-03|2021-11;experience:training|Internal Medicine|2016|2017;experience:training|Internal Medicine|2020-07|2023-06;experience=needs_review;fellowships=unknown;languages:english;languages:portuguese;languages:spanish;languages=needs_review;licences:NJ|active;licences:PA|pending;licences=needs_review;preferredStates:NJ;preferredStates:NY;preferredStates:PA;preferredStates=needs_review;skills:arterial blood gas;skills:arterial lines;skills:central venous catheterization;skills:ecg interpretation;skills:history and physical;skills:lumbar puncture;skills:paracentesis;skills:thoracentesis;skills:ventilator management;skills=needs_review;specialty:Internal Medicine;specialty=needs_review;subspecialties:Hospital Medicine;subspecialties=needs_review;tentativeStates:FL;tentativeStates=needs_review;visaEligibility=unknown;visaNeeds:j1Waiver;visaNeeds=needs_review"
+      }
+    },
+    {
+      "arm": "B",
+      "source": "cv-02",
+      "variant": "scan-200",
+      "repeat": 3,
+      "order": 32,
+      "startedAt": "2026-12-23T19:32:47.984Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 7107,
+          "calls": [
+            {
+              "provider": "interfaze",
+              "status": 200,
+              "ms": 4732,
+              "model": "interfaze-1",
+              "tokens": {
+                "input": 8099,
+                "output": 541
+              }
+            },
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 2360,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1177,
+                "output": 1107
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 23,
+        "fp": 0,
+        "fn": 0,
+        "unknownKept": 2,
+        "unknownTotal": 2,
+        "evidenced": 23,
+        "evidenceTotal": 23,
+        "criticalUncited": 0,
+        "quotes": {
+          "verbatim": 13,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [],
+        "fieldsFlagged": 2,
+        "fingerprint": "boards:Internal Medicine|eligible;boards=needs_review;employmentTypes=unknown;experience:attending|Internal Medicine|2023-08|current;experience:other|Other|2021-03|2021-11;experience:training|Internal Medicine|2020-07|2023-06;experience=extracted;fellowships=unknown;languages:english;languages:portuguese;languages:spanish;languages=extracted;licences:NJ|active;licences:PA|pending;licences=extracted;preferredStates:NJ;preferredStates:NY;preferredStates:PA;preferredStates=extracted;skills:arterial blood gas;skills:arterial lines;skills:central venous catheterization;skills:ecg interpretation;skills:history and physical;skills:lumbar puncture;skills:paracentesis;skills:thoracentesis;skills:ventilator management;skills=extracted;specialty:Internal Medicine;specialty=extracted;subspecialties:Hospital Medicine;subspecialties=extracted;tentativeStates:FL;tentativeStates=needs_review;visaEligibility=unknown;visaNeeds:j1Waiver;visaNeeds=extracted"
+      }
+    },
+    {
+      "arm": "A",
+      "source": "cv-03",
+      "variant": "original",
+      "repeat": 1,
+      "order": 4,
+      "startedAt": "2026-12-23T19:28:34.000Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 2612,
+          "calls": [
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 2592,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1200,
+                "output": 711
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "unknownKept": 10,
+        "unknownTotal": 10,
+        "evidenced": 7,
+        "evidenceTotal": 7,
+        "criticalUncited": 0,
+        "quotes": {
+          "verbatim": 5,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [
+          {
+            "field": "skills",
+            "kind": "state",
+            "expected": "flagged: US is an uncertain abbreviation",
+            "observed": "skills:ultrasound as extracted",
+            "critical": false
+          }
+        ],
+        "fieldsFlagged": 1,
+        "fingerprint": "boards=unknown;employmentTypes=unknown;experience:training|Emergency Medicine|2024-07|current;experience:training|Emergency Medicine|2024|current;experience=extracted;fellowships=unknown;languages=unknown;licences=unknown;preferredStates=needs_review;skills:airway management;skills:fast exam;skills:procedural sedation;skills:teaching;skills:trauma;skills:ultrasound;skills=extracted;specialty:Emergency Medicine;specialty=extracted;subspecialties=unknown;tentativeStates=unknown;visaEligibility=unknown;visaNeeds=unknown"
+      }
+    },
+    {
+      "arm": "B",
+      "source": "cv-03",
+      "variant": "original",
+      "repeat": 1,
+      "order": 5,
+      "startedAt": "2026-12-23T19:28:40.614Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 5267,
+          "calls": [
+            {
+              "provider": "interfaze",
+              "status": 200,
+              "ms": 3378,
+              "model": "interfaze-1",
+              "tokens": {
+                "input": 7816,
+                "output": 258
+              }
+            },
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 1871,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 905,
+                "output": 569
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 6,
+        "fp": 0,
+        "fn": 1,
+        "unknownKept": 10,
+        "unknownTotal": 10,
+        "evidenced": 6,
+        "evidenceTotal": 6,
+        "criticalUncited": 0,
+        "quotes": {
+          "verbatim": 3,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [
+          {
+            "field": "experience",
+            "kind": "missing",
+            "expected": "experience:training|Emergency Medicine|2024-07|current",
+            "observed": "absent",
+            "critical": false
+          },
+          {
+            "field": "skills",
+            "kind": "state",
+            "expected": "flagged: US is an uncertain abbreviation",
+            "observed": "skills:ultrasound as extracted",
+            "critical": false
+          }
+        ],
+        "fieldsFlagged": 0,
+        "fingerprint": "boards=unknown;employmentTypes=unknown;experience:training|Emergency Medicine|2024|current;experience=extracted;fellowships=unknown;languages=unknown;licences=unknown;preferredStates=unknown;skills:airway management;skills:fast exam;skills:procedural sedation;skills:teaching;skills:trauma;skills:ultrasound;skills=extracted;specialty:Emergency Medicine;specialty=extracted;subspecialties=unknown;tentativeStates=unknown;visaEligibility=unknown;visaNeeds=unknown"
+      }
+    },
+    {
+      "arm": "A",
+      "source": "cv-03",
+      "variant": "original",
+      "repeat": 2,
+      "order": 17,
+      "startedAt": "2026-12-23T19:30:33.855Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 1929,
+          "calls": [
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 1911,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1200,
+                "output": 588
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 6,
+        "fp": 0,
+        "fn": 1,
+        "unknownKept": 10,
+        "unknownTotal": 10,
+        "evidenced": 6,
+        "evidenceTotal": 6,
+        "criticalUncited": 0,
+        "quotes": {
+          "verbatim": 3,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [
+          {
+            "field": "experience",
+            "kind": "missing",
+            "expected": "experience:training|Emergency Medicine|2024-07|current",
+            "observed": "absent",
+            "critical": false
+          },
+          {
+            "field": "skills",
+            "kind": "state",
+            "expected": "flagged: US is an uncertain abbreviation",
+            "observed": "skills:ultrasound as extracted",
+            "critical": false
+          }
+        ],
+        "fieldsFlagged": 1,
+        "fingerprint": "boards=unknown;employmentTypes=unknown;experience:training|Emergency Medicine|2024|current;experience=extracted;fellowships=unknown;languages=unknown;licences=unknown;preferredStates=needs_review;skills:airway management;skills:fast exam;skills:procedural sedation;skills:teaching;skills:trauma;skills:ultrasound;skills=extracted;specialty:Emergency Medicine;specialty=extracted;subspecialties=unknown;tentativeStates=unknown;visaEligibility=unknown;visaNeeds=unknown"
+      }
+    },
+    {
+      "arm": "B",
+      "source": "cv-03",
+      "variant": "original",
+      "repeat": 2,
+      "order": 16,
+      "startedAt": "2026-12-23T19:30:23.703Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 6150,
+          "calls": [
+            {
+              "provider": "interfaze",
+              "status": 200,
+              "ms": 4332,
+              "model": "interfaze-1",
+              "tokens": {
+                "input": 7816,
+                "output": 274
+              }
+            },
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 1796,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 905,
+                "output": 620
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 6,
+        "fp": 0,
+        "fn": 1,
+        "unknownKept": 10,
+        "unknownTotal": 10,
+        "evidenced": 5,
+        "evidenceTotal": 6,
+        "criticalUncited": 1,
+        "quotes": {
+          "verbatim": 3,
+          "stitched": 1,
+          "altered": 0
+        },
+        "issues": [
+          {
+            "field": "specialty",
+            "kind": "evidence",
+            "expected": "specialty:Emergency Medicine citing Emergency Medicine or Emergency Department",
+            "observed": "not fully cited",
+            "critical": false
+          },
+          {
+            "field": "experience",
+            "kind": "missing",
+            "expected": "experience:training|Emergency Medicine|2024-07|current",
+            "observed": "absent",
+            "critical": false
+          },
+          {
+            "field": "skills",
+            "kind": "state",
+            "expected": "flagged: US is an uncertain abbreviation",
+            "observed": "skills:ultrasound as extracted",
+            "critical": false
+          }
+        ],
+        "fieldsFlagged": 2,
+        "fingerprint": "boards=unknown;employmentTypes=unknown;experience:training|Emergency Medicine|2024|current;experience=extracted;fellowships=unknown;languages=unknown;licences=unknown;preferredStates=needs_review;skills:airway management;skills:fast exam;skills:procedural sedation;skills:teaching;skills:trauma;skills:ultrasound;skills=extracted;specialty:Emergency Medicine;specialty=needs_review;subspecialties=unknown;tentativeStates=unknown;visaEligibility=unknown;visaNeeds=unknown"
+      }
+    },
+    {
+      "arm": "A",
+      "source": "cv-03",
+      "variant": "original",
+      "repeat": 3,
+      "order": 28,
+      "startedAt": "2026-12-23T19:32:12.354Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 2060,
+          "calls": [
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 2040,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1200,
+                "output": 579
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 6,
+        "fp": 0,
+        "fn": 1,
+        "unknownKept": 10,
+        "unknownTotal": 10,
+        "evidenced": 6,
+        "evidenceTotal": 6,
+        "criticalUncited": 0,
+        "quotes": {
+          "verbatim": 4,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [
+          {
+            "field": "experience",
+            "kind": "missing",
+            "expected": "experience:training|Emergency Medicine|2024-07|current",
+            "observed": "absent",
+            "critical": false
+          },
+          {
+            "field": "skills",
+            "kind": "state",
+            "expected": "flagged: US is an uncertain abbreviation",
+            "observed": "skills:ultrasound as extracted",
+            "critical": false
+          }
+        ],
+        "fieldsFlagged": 0,
+        "fingerprint": "boards=unknown;employmentTypes=unknown;experience:training|Emergency Medicine|2024|current;experience=extracted;fellowships=unknown;languages=unknown;licences=unknown;preferredStates=unknown;skills:airway management;skills:fast exam;skills:procedural sedation;skills:teaching;skills:trauma;skills:ultrasound;skills=extracted;specialty:Emergency Medicine;specialty=extracted;subspecialties=unknown;tentativeStates=unknown;visaEligibility=unknown;visaNeeds=unknown"
+      }
+    },
+    {
+      "arm": "B",
+      "source": "cv-03",
+      "variant": "original",
+      "repeat": 3,
+      "order": 29,
+      "startedAt": "2026-12-23T19:32:18.416Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 6161,
+          "calls": [
+            {
+              "provider": "interfaze",
+              "status": 200,
+              "ms": 4369,
+              "model": "interfaze-1",
+              "tokens": {
+                "input": 7816,
+                "output": 274
+              }
+            },
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 1769,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 905,
+                "output": 579
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 6,
+        "fp": 0,
+        "fn": 1,
+        "unknownKept": 10,
+        "unknownTotal": 10,
+        "evidenced": 6,
+        "evidenceTotal": 6,
+        "criticalUncited": 0,
+        "quotes": {
+          "verbatim": 3,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [
+          {
+            "field": "experience",
+            "kind": "missing",
+            "expected": "experience:training|Emergency Medicine|2024-07|current",
+            "observed": "absent",
+            "critical": false
+          },
+          {
+            "field": "skills",
+            "kind": "state",
+            "expected": "flagged: US is an uncertain abbreviation",
+            "observed": "skills:ultrasound as extracted",
+            "critical": false
+          }
+        ],
+        "fieldsFlagged": 1,
+        "fingerprint": "boards=unknown;employmentTypes=unknown;experience:training|Emergency Medicine|2024|current;experience=extracted;fellowships=unknown;languages=unknown;licences=unknown;preferredStates=needs_review;skills:airway management;skills:fast exam;skills:procedural sedation;skills:teaching;skills:trauma;skills:ultrasound;skills=extracted;specialty:Emergency Medicine;specialty=extracted;subspecialties=unknown;tentativeStates=unknown;visaEligibility=unknown;visaNeeds=unknown"
+      }
+    },
+    {
+      "arm": "A",
+      "source": "cv-03",
+      "variant": "scan-200",
+      "repeat": 1,
+      "order": 10,
+      "startedAt": "2026-12-23T19:29:29.427Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 2001,
+          "calls": [
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 1994,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1200,
+                "output": 565
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 6,
+        "fp": 0,
+        "fn": 1,
+        "unknownKept": 10,
+        "unknownTotal": 10,
+        "evidenced": 6,
+        "evidenceTotal": 6,
+        "criticalUncited": 0,
+        "quotes": {
+          "verbatim": 3,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [
+          {
+            "field": "experience",
+            "kind": "missing",
+            "expected": "experience:training|Emergency Medicine|2024-07|current",
+            "observed": "absent",
+            "critical": false
+          }
+        ],
+        "fieldsFlagged": 3,
+        "fingerprint": "boards=unknown;employmentTypes=unknown;experience:training|Emergency Medicine|2024|current;experience=needs_review;fellowships=unknown;languages=unknown;licences=unknown;preferredStates=unknown;skills:airway management;skills:fast exam;skills:procedural sedation;skills:teaching;skills:trauma;skills:ultrasound;skills=needs_review;specialty:Emergency Medicine;specialty=needs_review;subspecialties=unknown;tentativeStates=unknown;visaEligibility=unknown;visaNeeds=unknown"
+      }
+    },
+    {
+      "arm": "B",
+      "source": "cv-03",
+      "variant": "scan-200",
+      "repeat": 1,
+      "order": 11,
+      "startedAt": "2026-12-23T19:29:35.431Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 6474,
+          "calls": [
+            {
+              "provider": "interfaze",
+              "status": 200,
+              "ms": 4597,
+              "model": "interfaze-1",
+              "tokens": {
+                "input": 7816,
+                "output": 275
+              }
+            },
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 1870,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 905,
+                "output": 608
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 6,
+        "fp": 0,
+        "fn": 1,
+        "unknownKept": 10,
+        "unknownTotal": 10,
+        "evidenced": 6,
+        "evidenceTotal": 6,
+        "criticalUncited": 0,
+        "quotes": {
+          "verbatim": 4,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [
+          {
+            "field": "experience",
+            "kind": "missing",
+            "expected": "experience:training|Emergency Medicine|2024-07|current",
+            "observed": "absent",
+            "critical": false
+          },
+          {
+            "field": "skills",
+            "kind": "state",
+            "expected": "flagged: US is an uncertain abbreviation",
+            "observed": "skills:ultrasound as extracted",
+            "critical": false
+          }
+        ],
+        "fieldsFlagged": 1,
+        "fingerprint": "boards=unknown;employmentTypes=unknown;experience:training|Emergency Medicine|2024|current;experience=extracted;fellowships=unknown;languages=unknown;licences=unknown;preferredStates=needs_review;skills:airway management;skills:fast exam;skills:procedural sedation;skills:teaching;skills:trauma;skills:ultrasound;skills=extracted;specialty:Emergency Medicine;specialty=extracted;subspecialties=unknown;tentativeStates=unknown;visaEligibility=unknown;visaNeeds=unknown"
+      }
+    },
+    {
+      "arm": "A",
+      "source": "cv-03",
+      "variant": "scan-200",
+      "repeat": 2,
+      "order": 23,
+      "startedAt": "2026-12-23T19:31:28.998Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 1823,
+          "calls": [
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 1817,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1200,
+                "output": 580
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 6,
+        "fp": 0,
+        "fn": 1,
+        "unknownKept": 10,
+        "unknownTotal": 10,
+        "evidenced": 6,
+        "evidenceTotal": 6,
+        "criticalUncited": 0,
+        "quotes": {
+          "verbatim": 3,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [
+          {
+            "field": "experience",
+            "kind": "missing",
+            "expected": "experience:training|Emergency Medicine|2024-07|current",
+            "observed": "absent",
+            "critical": false
+          }
+        ],
+        "fieldsFlagged": 4,
+        "fingerprint": "boards=unknown;employmentTypes=unknown;experience:training|Emergency Medicine|2024|current;experience=needs_review;fellowships=unknown;languages=unknown;licences=unknown;preferredStates=needs_review;skills:airway management;skills:fast exam;skills:procedural sedation;skills:teaching;skills:trauma;skills:ultrasound;skills=needs_review;specialty:Emergency Medicine;specialty=needs_review;subspecialties=unknown;tentativeStates=unknown;visaEligibility=unknown;visaNeeds=unknown"
+      }
+    },
+    {
+      "arm": "B",
+      "source": "cv-03",
+      "variant": "scan-200",
+      "repeat": 2,
+      "order": 22,
+      "startedAt": "2026-12-23T19:31:19.379Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 5616,
+          "calls": [
+            {
+              "provider": "interfaze",
+              "status": 200,
+              "ms": 3627,
+              "model": "interfaze-1",
+              "tokens": {
+                "input": 7816,
+                "output": 274
+              }
+            },
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 1981,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 905,
+                "output": 608
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 6,
+        "fp": 0,
+        "fn": 1,
+        "unknownKept": 10,
+        "unknownTotal": 10,
+        "evidenced": 6,
+        "evidenceTotal": 6,
+        "criticalUncited": 0,
+        "quotes": {
+          "verbatim": 4,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [
+          {
+            "field": "experience",
+            "kind": "missing",
+            "expected": "experience:training|Emergency Medicine|2024-07|current",
+            "observed": "absent",
+            "critical": false
+          },
+          {
+            "field": "skills",
+            "kind": "state",
+            "expected": "flagged: US is an uncertain abbreviation",
+            "observed": "skills:ultrasound as extracted",
+            "critical": false
+          }
+        ],
+        "fieldsFlagged": 1,
+        "fingerprint": "boards=unknown;employmentTypes=unknown;experience:training|Emergency Medicine|2024|current;experience=extracted;fellowships=unknown;languages=unknown;licences=unknown;preferredStates=needs_review;skills:airway management;skills:fast exam;skills:procedural sedation;skills:teaching;skills:trauma;skills:ultrasound;skills=extracted;specialty:Emergency Medicine;specialty=extracted;subspecialties=unknown;tentativeStates=unknown;visaEligibility=unknown;visaNeeds=unknown"
+      }
+    },
+    {
+      "arm": "A",
+      "source": "cv-03",
+      "variant": "scan-200",
+      "repeat": 3,
+      "order": 34,
+      "startedAt": "2026-12-23T19:33:06.076Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 1772,
+          "calls": [
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 1765,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 1200,
+                "output": 598
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "unknownKept": 10,
+        "unknownTotal": 10,
+        "evidenced": 6,
+        "evidenceTotal": 7,
+        "criticalUncited": 0,
+        "quotes": {
+          "verbatim": 3,
+          "stitched": 1,
+          "altered": 0
+        },
+        "issues": [
+          {
+            "field": "experience",
+            "kind": "evidence",
+            "expected": "experience:training|Emergency Medicine|2024-07|current citing Emergency Medicine Residency + July 2024 - June 2027",
+            "observed": "not fully cited",
+            "critical": false
+          }
+        ],
+        "fieldsFlagged": 3,
+        "fingerprint": "boards=unknown;employmentTypes=unknown;experience:training|Emergency Medicine|2024-07|current;experience=needs_review;fellowships=unknown;languages=unknown;licences=unknown;preferredStates=unknown;skills:airway management;skills:fast exam;skills:procedural sedation;skills:teaching;skills:trauma;skills:ultrasound;skills=needs_review;specialty:Emergency Medicine;specialty=needs_review;subspecialties=unknown;tentativeStates=unknown;visaEligibility=unknown;visaNeeds=unknown"
+      }
+    },
+    {
+      "arm": "B",
+      "source": "cv-03",
+      "variant": "scan-200",
+      "repeat": 3,
+      "order": 35,
+      "startedAt": "2026-12-23T19:33:11.850Z",
+      "attempts": [
+        {
+          "ok": true,
+          "ms": 5400,
+          "calls": [
+            {
+              "provider": "interfaze",
+              "status": 200,
+              "ms": 3690,
+              "model": "interfaze-1",
+              "tokens": {
+                "input": 7816,
+                "output": 274
+              }
+            },
+            {
+              "provider": "gemini",
+              "status": 200,
+              "ms": 1702,
+              "model": "gemini-3.5-flash-lite",
+              "tokens": {
+                "input": 905,
+                "output": 591
+              }
+            }
+          ]
+        }
+      ],
+      "score": {
+        "valid": true,
+        "tp": 6,
+        "fp": 0,
+        "fn": 1,
+        "unknownKept": 10,
+        "unknownTotal": 10,
+        "evidenced": 6,
+        "evidenceTotal": 6,
+        "criticalUncited": 0,
+        "quotes": {
+          "verbatim": 4,
+          "stitched": 0,
+          "altered": 0
+        },
+        "issues": [
+          {
+            "field": "experience",
+            "kind": "missing",
+            "expected": "experience:training|Emergency Medicine|2024-07|current",
+            "observed": "absent",
+            "critical": false
+          },
+          {
+            "field": "skills",
+            "kind": "state",
+            "expected": "flagged: US is an uncertain abbreviation",
+            "observed": "skills:ultrasound as extracted",
+            "critical": false
+          }
+        ],
+        "fieldsFlagged": 1,
+        "fingerprint": "boards=unknown;employmentTypes=unknown;experience:training|Emergency Medicine|2024|current;experience=extracted;fellowships=unknown;languages=unknown;licences=unknown;preferredStates=needs_review;skills:airway management;skills:fast exam;skills:procedural sedation;skills:teaching;skills:trauma;skills:ultrasound;skills=extracted;specialty:Emergency Medicine;specialty=extracted;subspecialties=unknown;tentativeStates=unknown;visaEligibility=unknown;visaNeeds=unknown"
+      }
+    }
+  ]
+}

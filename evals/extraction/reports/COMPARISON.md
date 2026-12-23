@@ -10,32 +10,32 @@ All three columns use the version 2 answer key and scorer.
 
 | Outcome | Before | Replay | Rerun |
 |---|---|---|---|
-| Valid drafts | 18/18 | 18/18 | not run |
-| Mean physician F1, original / scan | 0.942 / 0.940 | 0.972 / 0.970 | not run |
-| TP / FP / FN | 293 / 14 / 19 | 305 / 2 / 7 | not run |
-| Critical errors (runs affected) | 30 (12/18) | 0 (0/18) | not run |
-| Unknown fields kept unknown | 78/84 | 84/84 | not run |
-| Claims fully cited | 281/307 | 293/307 | not run |
-| Critical claims not fully cited | 0 | 0 | not run |
-| Groups identical across 3 repeats | 1/6 | 1/6 | not run |
-| Fields flagged per run, original / scan | 1.1 / 8.0 | 1.2 / 8.3 | not run |
-| Median seconds | 2.7 | 2.7 | not run |
-| Formats passing every gate | none | scan-200 | not run |
+| Valid drafts | 18/18 | 18/18 | 18/18 |
+| Mean physician F1, original / scan | 0.942 / 0.940 | 0.972 / 0.970 | 0.983 / 0.979 |
+| TP / FP / FN | 293 / 14 / 19 | 305 / 2 / 7 | 307 / 1 / 5 |
+| Critical errors (runs affected) | 30 (12/18) | 0 (0/18) | 0 (0/18) |
+| Unknown fields kept unknown | 78/84 | 84/84 | 84/84 |
+| Claims fully cited | 281/307 | 293/307 | 305/308 |
+| Critical claims not fully cited | 0 | 0 | 0 |
+| Groups identical across 3 repeats | 1/6 | 1/6 | 1/6 |
+| Fields flagged per run, original / scan | 1.1 / 8.0 | 1.2 / 8.3 | 1.1 / 8.1 |
+| Median seconds | 2.7 | 2.7 | 2.9 |
+| Formats passing every gate | none | scan-200 | original |
 
 ## B Interfaze
 
 | Outcome | Before | Replay | Rerun |
 |---|---|---|---|
-| Valid drafts | 18/18 | 18/18 | not run |
-| Mean physician F1, original / scan | 0.933 / 0.940 | 0.962 / 0.970 | not run |
-| TP / FP / FN | 291 / 16 / 21 | 303 / 4 / 9 | not run |
-| Critical errors (runs affected) | 30 (12/18) | 0 (0/18) | not run |
-| Unknown fields kept unknown | 78/84 | 84/84 | not run |
-| Claims fully cited | 282/307 | 294/307 | not run |
-| Critical claims not fully cited | 2 | 2 | not run |
-| Groups identical across 3 repeats | 0/6 | 0/6 | not run |
-| Fields flagged per run, original / scan | 1.0 / 0.9 | 1.0 / 1.0 | not run |
-| Median seconds | 8.2 | 8.2 | not run |
-| Formats passing every gate | none | none | not run |
+| Valid drafts | 18/18 | 18/18 | 18/18 |
+| Mean physician F1, original / scan | 0.933 / 0.940 | 0.962 / 0.970 | 0.974 / 0.974 |
+| TP / FP / FN | 291 / 16 / 21 | 303 / 4 / 9 | 306 / 0 / 6 |
+| Critical errors (runs affected) | 30 (12/18) | 0 (0/18) | 0 (0/18) |
+| Unknown fields kept unknown | 78/84 | 84/84 | 84/84 |
+| Claims fully cited | 282/307 | 294/307 | 305/306 |
+| Critical claims not fully cited | 2 | 2 | 1 |
+| Groups identical across 3 repeats | 0/6 | 0/6 | 5/6 |
+| Fields flagged per run, original / scan | 1.0 / 0.9 | 1.0 / 1.0 | 1.0 / 1.0 |
+| Median seconds | 8.2 | 8.2 | 7.5 |
+| Formats passing every gate | none | none | scan-200 |
 
-Coverage problems: Before 0, Replay 0, Rerun not run. Before and replay timings are the same recorded calls.
+Coverage problems: Before 0, Replay 0, Rerun 0. Before and replay timings are the same recorded calls.

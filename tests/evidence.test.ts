@@ -78,6 +78,16 @@ describe("credentials", () => {
     [{ discipline: "Critical Care Medicine", status: "certified" }, "ABIM certified, Internal Medicine", false],
   ])("board %o from %s", (item, text, ok) => expect(supportsBoard(item, [text])).toBe(ok));
 
+  it("leaves out a fellowship the quote doesn't name, and flags the list", () => {
+    const page = "Fellowship, Critical Care Medicine\nFellowship, Medical Education";
+    const p = toProfile(
+      { ...emptyDraft(), fellowships: { items: ["Critical Care Medicine", "Interventional Cardiology"], quotes: page.split("\n"), uncertain: null } },
+      [page],
+      "2026-12",
+    );
+    expect(p.fellowships).toMatchObject({ value: ["Critical Care Medicine"], state: "needs_review" });
+  });
+
   it("flags a licence whose quote is real but about something else", () => {
     const p = profile("Clinic in Columbus, Ohio", { licences: section([{ state: "OH", status: "active" as const }], "Columbus, Ohio") });
     expect(p.licences.state).toBe("needs_review");
