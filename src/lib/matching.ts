@@ -92,7 +92,7 @@ const ALIASES: [RegExp, string][] = [
   [/^(pci|percutaneous coronary intervention)$/, "pci"],
   [/^(diagnostic )?(cardiac )?catheterization$/, "diagnostic catheterization"],
   [/^(iabp|intra-aortic balloon pump)$/, "intra-aortic balloon pump"],
-  [/^(cvcs?|central lines?|central venous (catheter|line)s?( placement)?)$/, "central venous catheter"],
+  [/^(cvcs?|central lines?|central venous (catheter(ization)?|line)s?( placement| insertion)?)$/, "central venous catheter"],
   [/^(a-lines?|art\.? lines?|arterial lines?)$/, "arterial line"],
   [/^(thora|thoracentesis)$/, "thoracentesis"],
   [/^(para|paracentesis)$/, "paracentesis"],

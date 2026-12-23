@@ -1,3 +1,4 @@
+import type { Draft } from "@/lib/draft";
 import type { Profile } from "@/lib/profile";
 
 type Values = { [K in keyof Profile]?: Profile[K]["value"] };
@@ -37,3 +38,13 @@ export const camille = () =>
     preferredStates: ["NY", "MA"],
     employmentTypes: ["full_time", "locum_tenens"],
   });
+
+/** A model draft that found nothing. */
+export function emptyDraft(): Draft {
+  const s = () => ({ items: [], quotes: [], uncertain: null });
+  return {
+    isPhysicianCv: true,
+    specialty: s(), subspecialties: s(), fellowships: s(), boards: s(), licences: s(), experience: s(),
+    skills: s(), languages: s(), visaNeeds: s(), preferredStates: s(), employmentTypes: s(),
+  };
+}
