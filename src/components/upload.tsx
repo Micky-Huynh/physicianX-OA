@@ -1,7 +1,12 @@
 "use client";
 
+import { LoaderCircleIcon, XIcon } from "lucide-react";
 import { useRef, useState } from "react";
 import type { Profile } from "@/lib/profile";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import { HowItWorks } from "./how-it-works";
+import { TypedHeadline } from "./typed-headline";
 
 export interface Confirmed {
   profile: Profile;
@@ -13,10 +18,11 @@ export interface Confirmed {
 export interface CvEntry {
   id: string;
   file: File;
-  status: "ready" | "queued" | "reading" | "read";
-  /** Ticked to send. Only matters before the CV has been read. */
-  selected: boolean;
+  /** "unread" means its reading was cancelled. */
+  status: "queued" | "reading" | "read" | "failed" | "unread";
   error?: string;
+  /** False when sending the same file again can't help. */
+  canRetry?: boolean;
   notice?: string;
   draft?: Profile;
   baseline?: Profile;
@@ -26,163 +32,174 @@ export interface CvEntry {
   saved?: { file: string } | "saving" | "failed";
 }
 
+/** True when the matches on record still reflect the profile. */
+export const isUpToDate = (cv: CvEntry) => !!cv.confirmed && cv.draft === cv.confirmed.profile;
+
 interface Props {
   cvs: CvEntry[];
-  activeId: string | null;
   busy: boolean;
+  /** Reads the files straight away. */
   onAdd: (files: File[]) => void;
-  onSelect: (id: string, on: boolean) => void;
-  onUse: (id: string | null) => void;
+  /** Reads the failed files again, where that could help. */
+  onRetry: () => void;
+  /** Reads CVs whose reading was cancelled. */
+  onRead: (cvs: CvEntry[]) => void;
+  onOpen: (cv: CvEntry) => void;
   onRemove: (id: string) => void;
-  onSend: () => void;
   onCancel: () => void;
-  onContinue: () => void;
 }
 
-const size = (bytes: number) => (bytes < 1024 * 1024 ? `${Math.ceil(bytes / 1024)} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`);
-
-export function Upload(props: Props) {
-  const { cvs, activeId, busy } = props;
+export function Upload({ cvs, busy, onAdd, onRetry, onRead, onOpen, onRemove, onCancel }: Props) {
   const input = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
 
-  const unread = cvs.filter((c) => c.status !== "read");
+  const unread = cvs.filter((c) => c.status === "unread");
   const read = cvs.filter((c) => c.status === "read");
-  const toSend = unread.filter((c) => c.selected).length;
-  const active = read.find((c) => c.id === activeId);
+  const failed = busy ? [] : cvs.filter((c) => c.status === "failed");
   const reading = cvs.find((c) => c.status === "reading");
+  const waiting = cvs.filter((c) => c.status === "queued").length;
 
   return (
-    <section className="py-8 sm:py-14">
-      <h1 tabIndex={-1} className="max-w-2xl text-3xl font-semibold tracking-tight text-balance sm:text-5xl">
-        See which jobs fit you, and why
-      </h1>
-      <p className="mt-4 max-w-xl text-muted">
-        Add a CV and we&apos;ll draft a profile. You check it, then we compare it with 12 roles.
-      </p>
+    <section>
+      <div className="glow -mx-4 rounded-b-3xl px-4 pt-12 pb-12 text-center sm:mx-0 sm:pt-20 sm:pb-16">
+        <TypedHeadline stopped={busy} />
+        <p className="mx-auto mt-5 max-w-lg text-lg text-balance text-white/85">Add your CV and see which of 12 jobs fit you, and why.</p>
 
-      <div
-        onDragOver={(e) => {
-          e.preventDefault();
-          setDragging(true);
-        }}
-        onDragLeave={() => setDragging(false)}
-        onDrop={(e) => {
-          e.preventDefault();
-          setDragging(false);
-          props.onAdd([...e.dataTransfer.files]);
-        }}
-        className={`panel mt-8 flex flex-col items-center justify-center gap-4 border-dashed p-6 text-center ${cvs.length ? "" : "min-h-56"} ${dragging ? "border-brand-soft bg-raised" : ""}`}
-      >
-        <input
-          ref={input}
-          type="file"
-          multiple
-          accept="application/pdf,.pdf"
-          className="sr-only"
-          tabIndex={-1}
-          aria-label="CV files"
-          onChange={(e) => {
-            props.onAdd([...(e.target.files ?? [])]);
-            e.target.value = "";
+        <div
+          onDragOver={(e) => {
+            e.preventDefault();
+            setDragging(!busy);
           }}
-        />
-        <button type="button" className={`btn ${cvs.length ? "btn-quiet" : "btn-primary"}`} onClick={() => input.current?.click()}>
-          {cvs.length ? "Add more CVs" : "Choose CVs"}
-        </button>
-        <p className="text-sm text-muted">Or drop them here. PDF, up to 5 MB and 10 pages each. Adding a file doesn&apos;t send it.</p>
-      </div>
-
-      <p role="status" className="sr-only">
-        {reading ? `Reading ${reading.file.name}` : ""}
-      </p>
-
-      {unread.length > 0 && (
-        <fieldset className="mt-8">
-          <legend className="text-lg font-medium">Choose which CVs to send</legend>
-          <ul className="mt-3 grid gap-3">
-            {unread.map((cv) => (
-              <Row key={cv.id} cv={cv} busy={busy} onRemove={props.onRemove}>
-                <input
-                  type="checkbox"
-                  className="size-5 shrink-0 accent-brand"
-                  checked={cv.selected}
-                  disabled={busy}
-                  onChange={(e) => props.onSelect(cv.id, e.target.checked)}
-                />
-              </Row>
-            ))}
-          </ul>
-          <div className="mt-4 flex flex-wrap items-center gap-3">
-            <button type="button" className="btn btn-primary" disabled={busy || !toSend} onClick={props.onSend}>
-              {busy ? "Reading" : toSend ? `Send ${toSend} ${toSend === 1 ? "CV" : "CVs"}` : "Select a CV to send"}
-            </button>
-            {busy && (
-              <button type="button" className="btn btn-quiet" onClick={props.onCancel}>
+          onDragLeave={() => setDragging(false)}
+          onDrop={(e) => {
+            e.preventDefault();
+            setDragging(false);
+            if (!busy) onAdd([...e.dataTransfer.files]);
+          }}
+          className={cn(
+            "composer mx-auto mt-8 flex max-w-2xl flex-col items-center justify-between gap-4 p-5 sm:flex-row sm:pl-7 sm:text-left",
+            dragging && "bg-brand/40",
+          )}
+        >
+          <input
+            ref={input}
+            type="file"
+            multiple
+            accept="application/pdf,.pdf"
+            className="sr-only"
+            tabIndex={-1}
+            aria-label="CV files"
+            disabled={busy}
+            onChange={(e) => {
+              onAdd([...(e.target.files ?? [])]);
+              e.target.value = "";
+            }}
+          />
+          <div className="flex min-w-0 items-center gap-4">
+            {busy && <LoaderCircleIcon aria-hidden className="size-6 shrink-0 animate-spin text-brand-soft" />}
+            <div className="min-w-0">
+              <p role="status" className="break-all">
+                {busy ? (reading?.file.name ?? "Your CV") : failed.length ? "" : "Drop your CV here"}
+                {busy && <span className="sr-only">. </span>}
+                {busy && (
+                  <span className="block text-sm break-normal text-muted-foreground">
+                    Reading your CV, usually a few seconds{waiting > 0 && `. ${waiting} more waiting`}
+                  </span>
+                )}
+              </p>
+              {!busy && !failed.length && (
+                <p className="text-sm text-muted-foreground">PDF, up to 5 MB and 10 pages. We read it as soon as you add it.</p>
+              )}
+              {failed.length > 0 && (
+                <ul role="alert" className="grid gap-2">
+                  {failed.map((cv) => (
+                    <li key={cv.id}>
+                      <span className="break-all">{cv.file.name}</span>
+                      <span className="block text-sm text-bad">{cv.error}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </div>
+          <div className="flex shrink-0 flex-wrap justify-center gap-2">
+            {busy ? (
+              <Button variant="outline" onClick={onCancel}>
                 Cancel
-              </button>
+              </Button>
+            ) : (
+              <>
+                {failed.some((c) => c.canRetry) && <Button onClick={onRetry}>Try again</Button>}
+                <Button variant={failed.some((c) => c.canRetry) ? "outline" : "default"} onClick={() => input.current?.click()}>
+                  {failed.length ? "Choose another CV" : "Choose CV"}
+                </Button>
+              </>
             )}
           </div>
-        </fieldset>
-      )}
+        </div>
 
-      {read.length > 0 && (
-        <fieldset className="mt-8">
-          <legend className="text-lg font-medium">Choose which profile to use</legend>
-          <p className="mt-1 text-sm text-muted">One at a time. Your edits to each CV are kept while this page is open.</p>
-          <ul className="mt-3 grid gap-3">
-            {read.map((cv) => (
-              <Row key={cv.id} cv={cv} busy={busy} highlight={cv.id === activeId} onRemove={props.onRemove}>
-                <input
-                  type="checkbox"
-                  className="size-5 shrink-0 accent-brand"
-                  checked={cv.id === activeId}
-                  onChange={(e) => props.onUse(e.target.checked ? cv.id : null)}
-                />
-              </Row>
-            ))}
-          </ul>
-          <button type="button" className={`btn mt-4 ${toSend ? "btn-quiet" : "btn-primary"}`} disabled={busy || !active} onClick={props.onContinue}>
-            {!active ? "Select a profile" : active.confirmed && active.draft === active.confirmed.profile ? "See matches" : "Review profile"}
-          </button>
-        </fieldset>
-      )}
+        {unread.length > 0 && <UnreadCvs cvs={unread} busy={busy} onRead={onRead} onRemove={onRemove} />}
+        {read.length > 0 && <AddedCvs cvs={read} busy={busy} onOpen={onOpen} onRemove={onRemove} />}
 
-      <p className="mt-8 max-w-xl text-sm text-muted">
-        This is a demo, so use sample CVs rather than real ones. The CVs you send go to an AI service to be read. This app
-        doesn&apos;t save the CVs, but it does save your match results as a JSON file.
-      </p>
+        <p className="mx-auto mt-6 max-w-2xl text-sm text-white/80">
+          This is a demo, so use sample CVs only. Adding a CV sends it to an AI service to be read. We save your match results as a JSON
+          file, but not the CV.
+        </p>
+      </div>
+
+      <HowItWorks />
     </section>
   );
 }
 
-function Row(props: { cv: CvEntry; busy: boolean; highlight?: boolean; onRemove: (id: string) => void; children: React.ReactNode }) {
-  const { cv } = props;
-  const state = {
-    ready: "Not sent",
-    queued: "Waiting",
-    reading: "Reading, usually a few seconds",
-    read: cv.confirmed ? "Reviewed" : "Read, not reviewed yet",
-  }[cv.status];
+function UnreadCvs({ cvs, busy, onRead, onRemove }: Pick<Props, "cvs" | "busy" | "onRead" | "onRemove">) {
   return (
-    <li className={`panel flex items-center gap-3 p-4 ${props.highlight ? "border-brand-soft" : ""}`}>
-      <label className="flex min-h-11 min-w-0 flex-1 cursor-pointer items-center gap-3">
-        {props.children}
-        <span className="min-w-0">
-          <span className="block text-sm font-medium break-all">{cv.file.name}</span>
-          <span className="block text-sm text-muted">
-            {size(cv.file.size)}. {state}.
-          </span>
-          {cv.error && (
-            <span role="alert" className="mt-1 block text-sm text-bad">
-              {cv.error}
+    <div className="mx-auto mt-6 max-w-2xl text-sm">
+      <h2 id="unread-cvs">Not read yet. Nothing more is sent until you choose Read.</h2>
+      <ul aria-labelledby="unread-cvs" className="mt-2 grid justify-center gap-2">
+        {cvs.map((cv) => (
+          <li key={cv.id} className="flex min-w-0 items-center gap-2">
+            <span className="min-w-0 flex-1 truncate text-left" title={cv.file.name}>
+              {cv.file.name}
             </span>
-          )}
-        </span>
-      </label>
-      <button type="button" className="btn btn-quiet shrink-0" disabled={props.busy} onClick={() => props.onRemove(cv.id)}>
-        Remove<span className="sr-only"> {cv.file.name}</span>
-      </button>
-    </li>
+            <Button variant="outline" disabled={busy} onClick={() => onRead([cv])}>
+              Read<span className="sr-only"> {cv.file.name}</span>
+            </Button>
+            <RemoveButton cv={cv} busy={busy} onRemove={onRemove} />
+          </li>
+        ))}
+      </ul>
+      {cvs.length > 1 && (
+        <Button className="mt-3" disabled={busy} onClick={() => onRead(cvs)}>
+          Read all {cvs.length}
+        </Button>
+      )}
+    </div>
+  );
+}
+
+function RemoveButton({ cv, busy, onRemove }: { cv: CvEntry } & Pick<Props, "busy" | "onRemove">) {
+  return (
+    <Button variant="ghost" className="min-w-11 px-0" aria-label={`Remove ${cv.file.name}`} disabled={busy} onClick={() => onRemove(cv.id)}>
+      <XIcon aria-hidden />
+    </Button>
+  );
+}
+
+function AddedCvs({ cvs, busy, onOpen, onRemove }: Pick<Props, "cvs" | "busy" | "onOpen" | "onRemove">) {
+  return (
+    <div className="mx-auto mt-6 max-w-2xl text-sm">
+      <h2 id="added-cvs">Open a CV you&apos;ve already added</h2>
+      <ul aria-labelledby="added-cvs" className="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-2">
+        {cvs.map((cv) => (
+          <li key={cv.id} className="flex max-w-full min-w-0 items-center">
+            <Button variant="outline" className="min-w-0 shrink" title={cv.file.name} disabled={busy} onClick={() => onOpen(cv)}>
+              <span className="max-w-56 truncate">{cv.file.name}</span>
+            </Button>
+            <RemoveButton cv={cv} busy={busy} onRemove={onRemove} />
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

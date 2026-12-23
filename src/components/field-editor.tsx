@@ -15,7 +15,15 @@ import {
   type ProfileKey,
   type Role,
 } from "@/lib/profile";
+import { PLACE_NAMES, PROVINCES } from "@/lib/places";
 import { STATE_NAMES, US_STATES } from "@/lib/us-states";
+import { useKeptState } from "./kept-state";
+import { CheckIcon, XIcon } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Input } from "@/components/ui/input";
+import { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from "@/components/ui/native-select";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 
 type AnyField = Profile[ProfileKey];
 type Patch = { value?: unknown; complete?: boolean };
@@ -55,6 +63,10 @@ export function summarize(name: ProfileKey, field: AnyField): string[] {
       return (v as NonNullable<Profile["licences"]["value"]>).map((l) => `${l.state}: ${LICENCE_LABELS[l.status].toLowerCase()}`);
     case "experience":
       return (v as Role[]).map((r) => `${r.title}, ${r.start ?? "start unknown"} to ${r.end ?? "present"} (${text(r.kind).toLowerCase()})`);
+    case "skills":
+    case "languages":
+    case "preferredStates":
+      return (v as string[]).map(text);
     default:
       return [(v as string[]).map(text).join(", ")];
   }
@@ -66,7 +78,9 @@ export function FieldEditor({ name, field, onChange }: { name: ProfileKey; field
 
   switch (name) {
     case "specialty":
-      return <Select label="Specialty" value={(field.value as string) ?? ""} options={SPECIALTIES} onChange={set} placeholder="Choose one" />;
+      return (
+        <Select label="Specialty" value={(field.value as string) ?? ""} options={SPECIALTIES} onChange={set} placeholder="Choose one" />
+      );
     case "subspecialties":
       return <Checks legend="Practice focus" options={SUBSPECIALTIES} value={items} onChange={set} />;
     case "fellowships":
@@ -83,7 +97,16 @@ export function FieldEditor({ name, field, onChange }: { name: ProfileKey; field
     case "tentativeStates":
       return null; // Answered one place at a time on its own card.
     case "employmentTypes":
-      return <WorkTypes value={items} onChange={set} />;
+      return (
+        <Checks
+          legend="Preferred work type"
+          options={[...EMPLOYMENT_TYPES, ANY]}
+          labels={{ [ANY]: "Open to any" }}
+          value={items}
+          onChange={set}
+          exclusive={ANY}
+        />
+      );
     case "preferredStates": {
       const states = items as string[];
       const any = states.includes(ANY);
@@ -92,12 +115,16 @@ export function FieldEditor({ name, field, onChange }: { name: ProfileKey; field
           <Check label="No preference" checked={any} onChange={(on) => set(on ? [ANY] : null)} />
           {!any && (
             <>
-              <Chips items={states} onRemove={(s) => set(orNull(states.filter((x) => x !== s)))} />
+              <Chips items={states} names={PLACE_NAMES} onRemove={(s) => set(orNull(states.filter((x) => x !== s)))} />
               <Select
-                label="Add a state"
+                label="Add a state or province"
                 value=""
-                options={US_STATES.filter((s) => !states.includes(s))}
-                placeholder="Choose a state"
+                groups={[
+                  { label: "US states", options: US_STATES.filter((s) => !states.includes(s)) },
+                  { label: "Canadian provinces and territories", options: PROVINCES.filter((s) => !states.includes(s)) },
+                ]}
+                labels={PLACE_NAMES}
+                placeholder="Choose a state or province"
                 onChange={(s) => set([...states, s])}
               />
             </>
@@ -107,7 +134,14 @@ export function FieldEditor({ name, field, onChange }: { name: ProfileKey; field
     }
     case "skills":
     case "languages":
-      return <TextList label={name === "skills" ? "Add a skill or procedure" : "Add a language"} items={items} onChange={(v) => set(orNull(v))} />;
+      return (
+        <TextList
+          name={name}
+          label={name === "skills" ? "Add a skill or procedure" : "Add a language"}
+          items={items}
+          onChange={(v) => set(orNull(v))}
+        />
+      );
     case "boards":
       return (
         <>
@@ -115,13 +149,25 @@ export function FieldEditor({ name, field, onChange }: { name: ProfileKey; field
             items={items as { discipline: string; status: string }[]}
             blank={{ discipline: "", status: "" }}
             isComplete={(b) => !!b.discipline && !!b.status}
+            name={name}
             addLabel="Add a board"
-            confirmLabel="Confirm board"
             onChange={set}
             render={(b, edit) => (
               <>
-                <Select label="Board" value={b.discipline} options={BOARD_DISCIPLINES} placeholder={b.discipline ? undefined : "Choose a board"} onChange={(discipline) => edit({ ...b, discipline })} />
-                <Select label="Status" value={b.status} options={BOARD_STATUSES} placeholder={b.status ? undefined : "Choose a status"} onChange={(status) => edit({ ...b, status })} />
+                <Select
+                  label="Board"
+                  value={b.discipline}
+                  placeholder={b.discipline ? undefined : "Choose one"}
+                  options={BOARD_DISCIPLINES}
+                  onChange={(discipline) => edit({ ...b, discipline })}
+                />
+                <Select
+                  label="Status"
+                  value={b.status}
+                  placeholder={b.status ? undefined : "Choose one"}
+                  options={BOARD_STATUSES}
+                  onChange={(status) => edit({ ...b, status })}
+                />
               </>
             )}
           />
@@ -135,13 +181,27 @@ export function FieldEditor({ name, field, onChange }: { name: ProfileKey; field
             items={items as { state: string; status: string }[]}
             blank={{ state: "", status: "" }}
             isComplete={(l) => !!l.state && !!l.status}
+            name={name}
             addLabel="Add a licence"
-            confirmLabel="Confirm licence"
             onChange={set}
             render={(l, edit) => (
               <>
-                <Select label="State" value={l.state} options={US_STATES} labels={STATE_NAMES} placeholder={l.state ? undefined : "Choose a state"} onChange={(state) => edit({ ...l, state })} />
-                <Select label="Status" value={l.status} options={LICENCE_STATUSES} labels={LICENCE_LABELS} placeholder={l.status ? undefined : "Choose a status"} onChange={(status) => edit({ ...l, status })} />
+                <Select
+                  label="State"
+                  value={l.state}
+                  placeholder={l.state ? undefined : "Choose one"}
+                  options={US_STATES}
+                  labels={STATE_NAMES}
+                  onChange={(state) => edit({ ...l, state })}
+                />
+                <Select
+                  label="Status"
+                  value={l.status}
+                  placeholder={l.status ? undefined : "Choose one"}
+                  options={LICENCE_STATUSES}
+                  labels={LICENCE_LABELS}
+                  onChange={(status) => edit({ ...l, status })}
+                />
               </>
             )}
           />
@@ -154,17 +214,29 @@ export function FieldEditor({ name, field, onChange }: { name: ProfileKey; field
           items={items as Role[]}
           blank={{ title: "", kind: "" as Role["kind"], specialty: "" as Role["specialty"], focus: null, start: null, end: null }}
           isComplete={(r) => !!r.title.trim() && !!r.kind && !!r.specialty}
+          name={name}
           addLabel="Add a role"
-          confirmLabel="Confirm role"
           onChange={set}
           render={(r, edit) => (
             <>
               <label className="grid gap-1 text-sm">
-                <span className="text-muted">Title</span>
-                <input className="input" value={r.title} onChange={(e) => edit({ ...r, title: e.target.value })} />
+                <span className="text-muted-foreground">Title</span>
+                <Input value={r.title} onChange={(e) => edit({ ...r, title: e.target.value })} />
               </label>
-              <Select label="Type" value={r.kind} options={["attending", "training", "other"]} placeholder={r.kind ? undefined : "Choose a type"} onChange={(kind) => edit({ ...r, kind: kind as Role["kind"] })} />
-              <Select label="Specialty" value={r.specialty} options={SPECIALTIES} placeholder={r.specialty ? undefined : "Choose a specialty"} onChange={(s) => edit({ ...r, specialty: s as Role["specialty"] })} />
+              <Select
+                label="Type"
+                value={r.kind}
+                placeholder={r.kind ? undefined : "Choose one"}
+                options={["attending", "training", "other"]}
+                onChange={(kind) => edit({ ...r, kind: kind as Role["kind"] })}
+              />
+              <Select
+                label="Specialty"
+                value={r.specialty}
+                placeholder={r.specialty ? undefined : "Choose one"}
+                options={SPECIALTIES}
+                onChange={(s) => edit({ ...r, specialty: s as Role["specialty"] })}
+              />
               <Select
                 label="Focus"
                 value={r.focus ?? ""}
@@ -186,22 +258,30 @@ const orNull = <T,>(a: T[]) => (a.length ? a : null);
 function Select(props: {
   label: string;
   value: string;
-  options: readonly string[];
+  options?: readonly string[];
+  /** Options under headings, instead of one plain list. */
+  groups?: { label: string; options: readonly string[] }[];
   labels?: Record<string, string>;
   placeholder?: string;
   onChange: (v: string) => void;
 }) {
+  const option = (o: string) => (
+    <NativeSelectOption key={o} value={o}>
+      {props.labels?.[o] ?? text(o)}
+    </NativeSelectOption>
+  );
   return (
     <label className="grid gap-1 text-sm">
-      <span className="text-muted">{props.label}</span>
-      <select className="input" value={props.value} onChange={(e) => props.onChange(e.target.value)}>
-        {props.placeholder && <option value="">{props.placeholder}</option>}
-        {props.options.map((o) => (
-          <option key={o} value={o}>
-            {props.labels?.[o] ?? text(o)}
-          </option>
+      <span className="text-muted-foreground">{props.label}</span>
+      <NativeSelect value={props.value} onChange={(e) => props.onChange(e.target.value)}>
+        {props.placeholder && <NativeSelectOption value="">{props.placeholder}</NativeSelectOption>}
+        {props.options?.map(option)}
+        {props.groups?.map((g) => (
+          <NativeSelectOptGroup key={g.label} label={g.label}>
+            {g.options.map(option)}
+          </NativeSelectOptGroup>
         ))}
-      </select>
+      </NativeSelect>
     </label>
   );
 }
@@ -209,57 +289,43 @@ function Select(props: {
 function Check({ label, checked, onChange }: { label: string; checked: boolean; onChange: (on: boolean) => void }) {
   return (
     <label className="flex min-h-11 items-center gap-3 text-sm">
-      <input type="checkbox" className="size-5 shrink-0 accent-brand" checked={checked} onChange={(e) => onChange(e.target.checked)} />
+      <Checkbox checked={checked} onCheckedChange={(on) => onChange(on === true)} />
       {label}
     </label>
   );
 }
 
+/** Pills like the ones on the PhysicianX homepage. More than one can apply. */
 function Checks(props: {
   legend: string;
   options: readonly string[];
+  labels?: Record<string, string>;
   value: string[];
+  /** Picking this clears the others, and the reverse. */
   exclusive?: string;
   onChange: (v: string[] | null) => void;
 }) {
-  const toggle = (o: string, on: boolean) => {
-    if (!on) return props.onChange(orNull(props.value.filter((v) => v !== o)));
-    if (o === props.exclusive) return props.onChange([o]);
-    props.onChange([...props.value.filter((v) => v !== props.exclusive), o]);
+  const change = (next: string[]) => {
+    const added = next.find((v) => !props.value.includes(v));
+    if (added && added === props.exclusive) return props.onChange([added]);
+    props.onChange(orNull(added ? next.filter((v) => v !== props.exclusive) : next));
   };
   return (
-    <fieldset>
-      <legend className="text-sm text-muted">{props.legend}</legend>
-      <div className="mt-1 grid gap-x-6 sm:grid-cols-2">
-        {props.options.map((o) => (
-          <Check key={o} label={text(o)} checked={props.value.includes(o)} onChange={(on) => toggle(o, on)} />
-        ))}
-      </div>
-    </fieldset>
-  );
-}
-
-/** Round like the design, but still checkboxes: a CV can ask for more than one type. */
-function WorkTypes({ value, onChange }: { value: string[]; onChange: (v: string[] | null) => void }) {
-  const toggle = (o: string, on: boolean) => {
-    if (!on) return onChange(orNull(value.filter((v) => v !== o)));
-    onChange(o === ANY ? [ANY] : [...value.filter((v) => v !== ANY), o]);
-  };
-  return (
-    <fieldset>
-      <legend className="sr-only">Preferred work type, choose any that apply</legend>
-      {[...EMPLOYMENT_TYPES, ANY].map((o) => (
-        <label key={o} className="flex min-h-11 items-center gap-3 text-sm">
-          <input
-            type="checkbox"
-            className="size-5 shrink-0 appearance-none rounded-full border border-muted checked:border-[6px] checked:border-brand-soft forced-colors:appearance-auto"
-            checked={value.includes(o)}
-            onChange={(e) => toggle(o, e.target.checked)}
-          />
-          {o === ANY ? "Open to any" : text(o)}
-        </label>
+    <ToggleGroup
+      type="multiple"
+      variant="outline"
+      spacing={2}
+      aria-label={`${props.legend}, choose any that apply`}
+      value={props.value}
+      onValueChange={change}
+    >
+      {props.options.map((o) => (
+        <ToggleGroupItem key={o} value={o}>
+          {props.value.includes(o) && <CheckIcon aria-hidden />}
+          {props.labels?.[o] ?? text(o)}
+        </ToggleGroupItem>
       ))}
-    </fieldset>
+    </ToggleGroup>
   );
 }
 
@@ -267,31 +333,35 @@ function WorkTypes({ value, onChange }: { value: string[]; onChange: (v: string[
 function Complete({ label, field, onChange }: { label: string; field: AnyField; onChange: (p: Patch) => void }) {
   return (
     <div className="mt-3">
-      <Check label={label} checked={field.complete} onChange={(complete) => onChange({ complete, value: field.value ?? (complete ? [] : null) })} />
-      <p className="text-xs text-muted">Tick this and we&apos;ll treat anything missing as a no, not a question.</p>
+      <Check
+        label={label}
+        checked={field.complete}
+        onChange={(complete) => onChange({ complete, value: field.value ?? (complete ? [] : null) })}
+      />
+      <p className="text-xs text-muted-foreground">Tick this and we&apos;ll treat anything missing as a no, not a question.</p>
     </div>
   );
 }
 
-function Chips({ items, onRemove }: { items: string[]; onRemove: (s: string) => void }) {
+function Chips({ items, names, onRemove }: { items: string[]; names?: Record<string, string>; onRemove: (s: string) => void }) {
   if (!items.length) return null;
   return (
     <ul className="my-2 flex flex-wrap gap-2">
       {items.map((s) => (
         <li key={s}>
-          <button type="button" className="flex min-h-9 items-center gap-2 rounded-full bg-raised px-3 text-left text-sm" onClick={() => onRemove(s)}>
+          <Button variant="secondary" size="sm" className="bg-white/10 text-left hover:bg-white/20" onClick={() => onRemove(s)}>
             {s}
-            <span aria-hidden>×</span>
-            <span className="sr-only">, remove</span>
-          </button>
+            <XIcon aria-hidden />
+            <span className="sr-only">{names?.[s] && `, ${names[s]}`}, remove</span>
+          </Button>
         </li>
       ))}
     </ul>
   );
 }
 
-function TextList({ label, items, onChange }: { label: string; items: string[]; onChange: (v: string[]) => void }) {
-  const [value, setValue] = useState("");
+function TextList({ name, label, items, onChange }: { name: ProfileKey; label: string; items: string[]; onChange: (v: string[]) => void }) {
+  const [value, setValue] = useKeptState(`${name}-typed`, "");
   return (
     <>
       <Chips items={items} onRemove={(s) => onChange(items.filter((x) => x !== s))} />
@@ -299,59 +369,62 @@ function TextList({ label, items, onChange }: { label: string; items: string[]; 
         className="mt-2 flex items-end gap-2"
         onSubmit={(e) => {
           e.preventDefault();
-          const added = value.split(",").map((s) => s.trim()).filter(Boolean);
+          const added = value
+            .split(",")
+            .map((s) => s.trim())
+            .filter(Boolean);
           if (added.length) onChange([...new Set([...items, ...added])]);
           setValue("");
         }}
       >
         <label className="grid flex-1 gap-1 text-sm">
-          <span className="text-muted">{label}</span>
-          <input className="input" value={value} onChange={(e) => setValue(e.target.value)} />
+          <span className="text-muted-foreground">{label}</span>
+          <Input value={value} onChange={(e) => setValue(e.target.value)} />
         </label>
-        <button className="btn btn-quiet">Add</button>
+        <Button type="submit" variant="outline">
+          Add
+        </Button>
       </form>
     </>
   );
 }
 
+/** A new row is held here until it's complete, so an unanswered default is never saved as a fact. */
 function Rows<T>(props: {
+  name: ProfileKey;
   items: T[];
-  /** Starts empty. Nothing is added to the profile until it is filled in and confirmed. */
   blank: T;
   isComplete: (item: T) => boolean;
   addLabel: string;
-  confirmLabel: string;
   onChange: (v: T[] | null) => void;
   render: (item: T, edit: (v: T) => void) => React.ReactNode;
 }) {
   const { items, onChange } = props;
-  const [adding, setAdding] = useState<T | null>(null);
   // Stable ids, so removing a row never moves typed text into its neighbour.
   const [ids, setIds] = useState(() => items.map(() => crypto.randomUUID() as string));
+  const [adding, setAdding] = useKeptState<T | null>(`${props.name}-adding`, null);
   return (
     <div className="grid gap-4">
       {items.map((item, i) => (
         <div key={ids[i] ?? i} className="grid items-end gap-3 border-b border-line pb-4 sm:grid-cols-2">
           {props.render(item, (v) => onChange(items.map((x, j) => (j === i ? v : x))))}
-          <button
-            type="button"
-            className="btn btn-quiet justify-self-start"
+          <Button
+            variant="outline"
+            className="justify-self-start"
             onClick={() => {
               setIds(ids.filter((_, j) => j !== i));
               onChange(orNull(items.filter((_, j) => j !== i)));
             }}
           >
             Remove
-          </button>
+          </Button>
         </div>
       ))}
       {adding ? (
-        <div className="grid items-end gap-3 sm:grid-cols-2">
+        <div className="grid items-end gap-3 border-b border-line pb-4 sm:grid-cols-2">
           {props.render(adding, setAdding)}
-          <div className="flex flex-wrap gap-3 sm:col-span-2">
-            <button
-              type="button"
-              className="btn btn-primary"
+          <div className="flex flex-wrap gap-3">
+            <Button
               disabled={!props.isComplete(adding)}
               onClick={() => {
                 setIds([...ids, crypto.randomUUID()]);
@@ -359,17 +432,17 @@ function Rows<T>(props: {
                 setAdding(null);
               }}
             >
-              {props.confirmLabel}
-            </button>
-            <button type="button" className="btn btn-quiet" onClick={() => setAdding(null)}>
+              Save
+            </Button>
+            <Button variant="outline" onClick={() => setAdding(null)}>
               Cancel
-            </button>
+            </Button>
           </div>
         </div>
       ) : (
-        <button type="button" className="btn btn-quiet justify-self-start" onClick={() => setAdding(props.blank)}>
+        <Button variant="outline" className="justify-self-start" onClick={() => setAdding(props.blank)}>
           {props.addLabel}
-        </button>
+        </Button>
       )}
     </div>
   );
@@ -380,9 +453,8 @@ function DateInput({ label, value, onChange }: { label: string; value: string | 
   const valid = raw === "" || /^(19|20)\d{2}(-(0[1-9]|1[0-2]))?$/.test(raw);
   return (
     <label className="grid gap-1 text-sm">
-      <span className="text-muted">{label}</span>
-      <input
-        className="input"
+      <span className="text-muted-foreground">{label}</span>
+      <Input
         placeholder="YYYY-MM"
         value={raw}
         aria-invalid={!valid}

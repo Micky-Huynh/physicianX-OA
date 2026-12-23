@@ -16,7 +16,7 @@ node_modules/
 coverage/
 next-env.d.ts
 *.tsbuildinfo
-npm-debug.log*
+*.log
 
 # Raw eval outputs. The scored report is committed
 /evals/extraction/runs/

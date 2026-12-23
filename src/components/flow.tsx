@@ -5,9 +5,10 @@ import { useEffect, useRef, useState } from "react";
 import { createTracker, durationBucket } from "@/lib/analytics";
 import { buildMatchExport, exportFileName, type ExportInput } from "@/lib/match-export";
 import type { Profile, ProfileKey } from "@/lib/profile";
+import { Button } from "@/components/ui/button";
 import { needsAttention, Review } from "./review";
 import { Results } from "./results";
-import { Upload, type Confirmed, type CvEntry } from "./upload";
+import { isUpToDate, Upload, type Confirmed, type CvEntry } from "./upload";
 
 type Stage = "upload" | "review" | "results";
 const STAGES: [Stage, string][] = [
@@ -34,13 +35,12 @@ export function Flow() {
   const saves = useRef<Promise<void>>(Promise.resolve());
 
   const active = cvs.find((c) => c.id === activeId);
-  const patch = (id: string, change: Partial<CvEntry>) =>
-    setCvs((all) => all.map((c) => (c.id === id ? { ...c, ...change } : c)));
+  const patch = (id: string, change: Partial<CvEntry>) => setCvs((all) => all.map((c) => (c.id === id ? { ...c, ...change } : c)));
   // Unsaved edits must be applied or discarded before matches can be shown again.
   const available: Record<Stage, boolean> = {
     upload: true,
     review: !busy && !!active?.draft,
-    results: !busy && !!active?.confirmed && active.draft === active.confirmed.profile,
+    results: !busy && !!active && isUpToDate(active),
   };
   const view: Stage = available[stage] ? stage : stage === "results" && available.review ? "review" : "upload";
   const go = (next: Stage, field: ProfileKey | null = null) => {
@@ -75,14 +75,25 @@ export function Flow() {
     }
   }, [view, focusField]);
 
+  const open = (cv: CvEntry) => {
+    setActiveId(cv.id);
+    go(isUpToDate(cv) ? "results" : "review");
+  };
+
+  /** Reads new files straight away. Adding one that failed or was cancelled reads it again; adding one we've read opens it. */
   function add(files: File[]) {
+    if (busy) return;
     const same = (a: File, b: File) => a.name === b.name && a.size === b.size && a.lastModified === b.lastModified;
-    setCvs((all) => [
-      ...all,
-      ...files
-        .filter((f) => !all.some((c) => same(c.file, f)))
-        .map((file): CvEntry => ({ id: crypto.randomUUID(), file, status: "ready", selected: true, applyTn: true })),
-    ]);
+    const known = cvs.filter((c) => files.some((f) => same(c.file, f)));
+    const added = files
+      .filter((f) => !known.some((c) => same(c.file, f)))
+      .map((file): CvEntry => ({ id: crypto.randomUUID(), file, status: "queued", applyTn: true }));
+    const batch = [...known.filter((c) => c.status !== "read"), ...added];
+    if (batch.length) {
+      // Older failures give way to the new attempt.
+      setCvs((all) => [...all.filter((c) => c.status !== "failed" || batch.includes(c)), ...added]);
+      void send(batch);
+    } else if (known.length === 1) open(known[0]);
   }
 
   /** Returns true if the CV was read. */
@@ -106,8 +117,7 @@ export function Flow() {
       if (request.current !== controller) return false;
       if (!res.ok) {
         finish(body.error.retryable ? "failed" : "rejected");
-        // Leave it ticked only if sending the same file again could work.
-        patch(cv.id, { status: "ready", error: body.error.message, selected: body.error.retryable });
+        patch(cv.id, { status: "failed", error: body.error.message, canRetry: body.error.retryable });
         return false;
       }
       const profile = body.profile as Profile;
@@ -117,29 +127,28 @@ export function Flow() {
     } catch {
       if (request.current !== controller) return false;
       finish("failed");
-      patch(cv.id, { status: "ready", error: "We couldn't reach the server. Check your connection and try again." });
+      patch(cv.id, { status: "failed", canRetry: true, error: "We couldn't reach the server. Check your connection and try again." });
       return false;
     }
   }
 
-  async function send() {
-    const batch = cvs.filter((c) => c.status === "ready" && c.selected);
-    if (busy || !batch.length) return;
+  async function send(batch: CvEntry[]) {
     const controller = new AbortController();
     request.current = controller;
     setBusy(true);
     for (const cv of batch) patch(cv.id, { status: "queued", error: undefined });
     // One at a time, to stay inside free-tier rate limits.
-    const done: string[] = [];
+    let firstRead: string | null = null;
     for (const cv of batch) {
-      if (await read(cv, controller)) done.push(cv.id);
+      if (await read(cv, controller)) firstRead ??= cv.id;
       if (request.current !== controller) return;
     }
     request.current = null;
     setBusy(false);
-    if (done.length) setActiveId(done[0]);
-    // With a single CV there is nothing to choose, so go straight to review.
-    if (batch.length === 1 && done.length === 1) go("review");
+    if (firstRead) {
+      setActiveId(firstRead);
+      go("review");
+    }
   }
 
   function cancel() {
@@ -147,7 +156,8 @@ export function Flow() {
     request.current = null;
     c?.abort();
     setBusy(false);
-    setCvs((all) => all.map((cv) => (cv.status === "queued" || cv.status === "reading" ? { ...cv, status: "ready" } : cv)));
+    // They stay listed, but nothing is sent again until someone asks.
+    setCvs((all) => all.map((cv) => (cv.status === "queued" || cv.status === "reading" ? { ...cv, status: "unread" } : cv)));
   }
 
   const exportInput = (cv: CvEntry, confirmed: Confirmed, applyTn: boolean): ExportInput => ({
@@ -208,24 +218,25 @@ export function Flow() {
     go("results");
   }
 
+  const failedCount = cvs.filter((c) => c.status === "failed").length;
   const current = STAGES.findIndex(([s]) => s === view);
 
   return (
-    <div className="mx-auto max-w-4xl px-4 pb-16 sm:px-6">
-      <header className="flex flex-wrap items-center justify-between gap-4 py-6">
-        <Image src="/physicianx-logo-white.svg" alt="PhysicianX" width={140} height={28} priority className="h-7 w-auto" />
-        <ol className="flex gap-4 text-sm" aria-label="Progress">
+    <div className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
+      <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 py-5">
+        <Image src="/physicianx-logo-white.svg" alt="PhysicianX" width={190} height={28} priority className="h-7 w-auto" />
+        <ol className="flex flex-wrap gap-1 rounded-[1.75rem] border border-line bg-white/5 p-1 text-sm" aria-label="Progress">
           {STAGES.map(([s, label], i) => (
             <li key={s}>
-              <button
-                type="button"
+              <Button
+                variant={i === current ? "default" : "ghost"}
                 disabled={!available[s]}
                 aria-current={s === view ? "step" : undefined}
                 onClick={() => s !== view && go(s)}
-                className={`min-h-11 border-b-2 disabled:opacity-60 ${i === current ? "border-brand-soft font-medium" : "border-transparent text-muted enabled:hover:text-white"}`}
+                className="px-4 font-medium disabled:opacity-60"
               >
-                {i + 1}. {label}
-              </button>
+                {label}
+              </Button>
             </li>
           ))}
         </ol>
@@ -234,26 +245,29 @@ export function Flow() {
         {view === "upload" && (
           <Upload
             cvs={cvs}
-            activeId={activeId}
             busy={busy}
             onAdd={add}
-            onSelect={(id, selected) => patch(id, { selected })}
-            onUse={setActiveId}
+            onRetry={() => void send(cvs.filter((c) => c.status === "failed" && c.canRetry))}
+            onRead={(batch) => void send(batch)}
+            onOpen={open}
             onRemove={(id) => {
               setCvs((all) => all.filter((c) => c.id !== id));
               if (id === activeId) setActiveId(null);
             }}
-            onSend={send}
             onCancel={cancel}
-            onContinue={() => active && go(active.confirmed && active.draft === active.confirmed.profile ? "results" : "review")}
           />
         )}
         {view !== "upload" && active && (
-          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-sm">
-            <p className="min-w-0 break-all text-muted">Using {active.file.name}</p>
-            <button type="button" className="btn btn-quiet" onClick={() => go("upload")}>
+          <div className="flex flex-wrap items-center gap-x-3 pt-4 text-sm">
+            <p className="min-w-0 break-all text-muted-foreground">{active.file.name}</p>
+            <Button variant="link" className="px-0" onClick={() => go("upload")}>
               Change CV
-            </button>
+            </Button>
+            {failedCount > 0 && (
+              <p role="status" className="pb-3 text-warn">
+                {failedCount === 1 ? "1 other CV" : `${failedCount} other CVs`} couldn&apos;t be read. Choose Change CV to see why.
+              </p>
+            )}
           </div>
         )}
         {view === "review" && active?.draft && (

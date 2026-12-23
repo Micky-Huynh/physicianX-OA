@@ -1,20 +1,38 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
-@theme inline {
-  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
-}
+@custom-variant dark (&:is(.dark *));
 
+/* Colours, type and pill shapes are taken from the live physicianx.com styles. */
 @theme {
+  --font-sans: -apple-system, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --color-ink: #070719;
-  --color-panel: #10152a;
-  --color-raised: #1a2140;
-  --color-line: #2c3558;
-  --color-muted: #a9b3d1;
-  --color-brand: #3643fc;
-  --color-brand-soft: #8fb0ff;
+  --color-panel: #0c1024;
+  --color-raised: #161c38;
+  --color-line: #2b3457;
+  --color-brand: #3a5aff;
+  --color-brand-soft: #9fbaff;
   --color-good: #40d987;
   --color-warn: #ffc861;
-  --color-bad: #ff8f8f;
+  --color-bad: #ff9a9a;
+
+  /* shadcn tokens, pointed at the PhysicianX colours above. */
+  --color-background: var(--color-ink);
+  --color-foreground: #fff;
+  --color-card: var(--color-panel);
+  --color-card-foreground: #fff;
+  --color-primary: var(--color-brand);
+  --color-primary-foreground: #fff;
+  --color-secondary: var(--color-raised);
+  --color-secondary-foreground: #fff;
+  --color-muted: var(--color-raised);
+  --color-muted-foreground: #a9b3d1;
+  --color-accent: #222b50;
+  --color-accent-foreground: #fff;
+  --color-destructive: var(--color-bad);
+  --color-border: var(--color-line);
+  --color-input: var(--color-line);
+  --color-ring: var(--color-brand-soft);
 }
 
 :root {
@@ -24,9 +42,13 @@
 body {
   background: var(--color-ink);
   color: #fff;
+  overflow-x: clip;
 }
 
 @layer base {
+  * {
+    border-color: var(--color-border);
+  }
   button:not(:disabled),
   summary,
   select,
@@ -44,25 +66,50 @@ body {
 }
 
 @layer components {
-  .btn {
-    @apply inline-flex min-h-11 items-center justify-center rounded-lg px-4 py-2 text-sm font-medium transition-colors disabled:opacity-50;
+  .typing-cursor {
+    animation: blink 1s ease-in-out infinite;
   }
-  .btn-primary {
-    @apply bg-brand text-white hover:bg-[#4d59ff];
+  /* The large box that holds one step. */
+  .frame {
+    @apply rounded-3xl border border-line bg-linear-to-b from-panel to-[#090d2b];
   }
-  .btn-quiet {
-    @apply border border-line bg-transparent text-white hover:bg-raised;
+  .display {
+    @apply font-extralight tracking-tight text-balance;
   }
-  .input {
-    @apply min-h-11 w-full min-w-0 rounded-lg border border-line bg-ink px-3 py-2 text-sm text-white aria-invalid:border-bad;
+  .glow {
+    background: radial-gradient(60% 75% at 50% 100%, rgb(58 90 255 / 0.55), rgb(58 90 255 / 0.12) 60%, transparent);
   }
-  .panel {
-    @apply rounded-xl border border-line bg-panel;
+  .composer {
+    @apply rounded-[1.75rem] border border-[#487bff] bg-[#1d2550]/80;
+    box-shadow: 0 0 28px rgb(72 123 255 / 0.35);
+  }
+}
+
+@keyframes pixel-in {
+  from {
+    opacity: 0;
+  }
+}
+
+[data-pixel-tiles] [data-pixel-content] {
+  animation: var(--pixel-color);
+}
+
+@keyframes pixel-color {
+  from {
+    filter: grayscale(1);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * {
+  /* Exceptions are small fades and the typing cursor, where nothing slides or zooms. */
+  *:not([data-keep-motion]) {
     animation: none !important;
     transition: none !important;
   }
