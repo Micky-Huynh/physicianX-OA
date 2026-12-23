@@ -33,10 +33,29 @@ export function Flow() {
   const active = cvs.find((c) => c.id === activeId);
   const patch = (id: string, change: Partial<CvEntry>) =>
     setCvs((all) => all.map((c) => (c.id === id ? { ...c, ...change } : c)));
+  // Unsaved edits must be applied or discarded before matches can be shown again.
+  const available: Record<Stage, boolean> = {
+    upload: true,
+    review: !busy && !!active?.draft,
+    results: !busy && !!active?.confirmed && active.draft === active.confirmed.profile,
+  };
+  const view: Stage = available[stage] ? stage : stage === "results" && available.review ? "review" : "upload";
   const go = (next: Stage, field: ProfileKey | null = null) => {
+    // Lets the browser's Back and Forward buttons move between steps.
+    if (next !== view) window.history.pushState({ stage: next }, "");
     setFocusField(field);
     setStage(next);
   };
+
+  useEffect(() => {
+    const onPop = (e: PopStateEvent) => {
+      if (request.current) return; // Stay put while CVs are being read.
+      setFocusField(null);
+      setStage((e.state?.stage as Stage | undefined) ?? "upload");
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
 
   useEffect(() => {
     if (firstRender.current) {
@@ -51,7 +70,7 @@ export function Flow() {
       window.scrollTo(0, 0);
       main.current?.querySelector("h1")?.focus({ preventScroll: true });
     }
-  }, [stage, focusField]);
+  }, [view, focusField]);
 
   function add(files: File[]) {
     const same = (a: File, b: File) => a.name === b.name && a.size === b.size && a.lastModified === b.lastModified;
@@ -154,7 +173,7 @@ export function Flow() {
     go("results");
   }
 
-  const current = STAGES.findIndex(([s]) => s === stage);
+  const current = STAGES.findIndex(([s]) => s === view);
 
   return (
     <div className="mx-auto max-w-4xl px-4 pb-16 sm:px-6">
@@ -162,18 +181,22 @@ export function Flow() {
         <Image src="/physicianx-logo-white.svg" alt="PhysicianX" width={140} height={28} priority className="h-7 w-auto" />
         <ol className="flex gap-4 text-sm" aria-label="Progress">
           {STAGES.map(([s, label], i) => (
-            <li
-              key={s}
-              aria-current={s === stage ? "step" : undefined}
-              className={i === current ? "border-b-2 border-brand-soft pb-1 font-medium" : "pb-1 text-muted"}
-            >
-              {i + 1}. {label}
+            <li key={s}>
+              <button
+                type="button"
+                disabled={!available[s]}
+                aria-current={s === view ? "step" : undefined}
+                onClick={() => s !== view && go(s)}
+                className={`min-h-11 border-b-2 disabled:opacity-60 ${i === current ? "border-brand-soft font-medium" : "border-transparent text-muted enabled:hover:text-white"}`}
+              >
+                {i + 1}. {label}
+              </button>
             </li>
           ))}
         </ol>
       </header>
       <main ref={main}>
-        {stage === "upload" && (
+        {view === "upload" && (
           <Upload
             cvs={cvs}
             activeId={activeId}
@@ -190,7 +213,7 @@ export function Flow() {
             onContinue={() => active && go(active.confirmed && active.draft === active.confirmed.profile ? "results" : "review")}
           />
         )}
-        {stage !== "upload" && active && (
+        {view !== "upload" && active && (
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-sm">
             <p className="min-w-0 break-all text-muted">Using {active.file.name}</p>
             <button type="button" className="btn btn-quiet" onClick={() => go("upload")}>
@@ -198,7 +221,7 @@ export function Flow() {
             </button>
           </div>
         )}
-        {stage === "review" && active?.draft && (
+        {view === "review" && active?.draft && (
           <Review
             key={active.id}
             profile={active.draft}
@@ -213,7 +236,7 @@ export function Flow() {
             onDiscard={discard}
           />
         )}
-        {stage === "results" && active?.confirmed && (
+        {view === "results" && active?.confirmed && (
           <Results
             key={active.id}
             {...active.confirmed}
