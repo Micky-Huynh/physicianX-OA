@@ -63,13 +63,13 @@ Rules:
 - boards: US boards only (ABIM, ABEM and similar). Never infer eligibility or certification from training. "ABIM, Cardiovascular Disease" means Cardiovascular Disease. statusDate is the date attached to the certification or exam.
 - licences: US states only, as two-letter codes. An application in progress is "pending". Never infer a licence from where someone worked.
 - fellowships: completed or current US or international clinical fellowships. Map cardiology to Cardiovascular Disease.
-- experience: all medical roles. Residency, fellowship and internship are "training". Independent practice, including staff and locum roles, is "attending". Research and non-clinical work is "other". Keep each date with its own role.
+- experience: all medical roles. Residency, fellowship and internship are "training". Independent practice, including staff and locum roles, is "attending". Research and non-clinical work is "other". Keep each date with its own role. Copy each title as written, including wording such as "locum" or "part-time" beside it.
 - focus and subspecialties: only when the CV describes that area of practice. Hospitalist work is Hospital Medicine.
 - skills: clinical skills, procedures and practice areas, one per item. Split combined entries: "stress echo and stress testing" is two items. Expand abbreviations when the medical meaning is clear. "US" in a skills list means ultrasound. Leave out credentials, exams, life support cards and soft skills other than teaching. Leave out anything described as limited or not current practice.
 - languages: names only, in English.
 - visaNeeds: only from an explicit statement. Never infer from nationality, birthplace or medical school. Use "none" only if the CV says no sponsorship is needed.
 - preferredStates: only stated job preferences, as two-letter US codes. Never use the home address. For vague regions, leave items empty and explain in uncertain.
-- employmentTypes: only types the person says they are looking for.`;
+- employmentTypes: only types the person says they are looking for. A current or past job is not a preference: someone working as a locum has not said they want locum work. If no preference is stated, leave items empty and uncertain null.`;
 
 const STATE_SET = new Set(US_STATES);
 
@@ -90,6 +90,16 @@ const monthsBetween = (from: string, to: string) => {
   };
   return n(to) - n(from);
 };
+
+const PREFERENCE_WORDING = /\b(seek\w*|look\w*|open to|interest\w*|prefer\w*|availab\w*|consider\w*|desir\w*|want\w*)\b/i;
+
+/** Holding a locum job doesn't mean wanting one, so job history alone is not a stated preference. */
+function statesWorkPreference({ employmentTypes: { quotes, uncertain }, experience }: Draft): boolean {
+  if (quotes.some((q) => PREFERENCE_WORDING.test(q))) return true;
+  const titles = experience.items.map((r) => squash(r.title)).filter(Boolean);
+  const isJobHistory = (q: string) => titles.some((t) => squash(q).includes(t) || t.includes(squash(q)));
+  return !uncertain && !quotes.some(isJobHistory);
+}
 
 /**
  * Turn a model draft into a reviewable profile. Code, not the model, decides
@@ -160,7 +170,9 @@ export function toProfile(draft: Draft, pages: string[] | null, asOf: string): P
     languages: build({ ...draft.languages, items: [...new Set(draft.languages.items.filter(Boolean))] }),
     visaNeeds: build(draft.visaNeeds),
     preferredStates: build({ ...draft.preferredStates, items: states(draft.preferredStates.items) }),
-    employmentTypes: build(draft.employmentTypes),
+    employmentTypes: build(
+      statesWorkPreference(draft) ? draft.employmentTypes : { items: [], quotes: [], uncertain: null },
+    ),
   };
   return profileSchema.parse(profile);
 }

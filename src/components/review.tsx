@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { FieldState, Profile, ProfileKey } from "@/lib/profile";
+import { usable, type FieldState, type Profile, type ProfileKey } from "@/lib/profile";
 import { FieldEditor, summarize } from "./field-editor";
 
 type AnyField = Profile[ProfileKey];
@@ -13,7 +13,7 @@ const FIELDS: Record<ProfileKey, { label: string; ask: string; optional?: boolea
   specialty: { label: "Specialty", ask: "We couldn't tell your specialty. Which one do you practise?" },
   experience: { label: "Training and experience", ask: "We didn't find any roles. Add your training and attending work." },
   preferredStates: { label: "Where you'd work", ask: "Which states would you consider?" },
-  employmentTypes: { label: "Work type", ask: "What kind of work are you looking for?" },
+  employmentTypes: { label: "Preferred work type", ask: "Which opportunities are you looking for?" },
   subspecialties: { label: "Practice focus", ask: "Add a focus if one applies.", optional: true },
   fellowships: { label: "Fellowships", ask: "Add any fellowships you completed.", optional: true },
   skills: { label: "Skills and procedures", ask: "Add the skills and procedures you use." },
@@ -26,11 +26,21 @@ export const needsAttention = (key: ProfileKey, state: FieldState) =>
   state === "needs_review" || (state === "unknown" && !FIELDS[key].optional);
 
 const BADGE: Record<FieldState, [string, string]> = {
-  needs_review: ["Please check", "border-warn/60 text-warn"],
-  unknown: ["Not found", "border-line text-muted"],
-  extracted: ["From your CV", "border-line text-muted"],
-  confirmed: ["Confirmed", "border-good/50 text-good"],
+  extracted: ["Extracted", "bg-good/15 text-good"],
+  needs_review: ["Needs confirmation", "bg-warn/15 text-warn"],
+  unknown: ["Not specified", "bg-raised text-white"],
+  confirmed: ["Confirmed", "border border-good/50 text-good"],
 };
+const LEGEND: [FieldState, string][] = [
+  ["extracted", "Stated in your CV"],
+  ["needs_review", "Ambiguous or possibly out of date"],
+  ["unknown", "Not in your CV"],
+];
+
+function Tag({ state }: { state: FieldState }) {
+  const [label, tone] = BADGE[state];
+  return <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs ${tone}`}>{label}</span>;
+}
 
 interface Props {
   profile: Profile;
@@ -55,6 +65,7 @@ export function Review(props: Props) {
       key={key}
       name={key}
       field={profile[key]}
+      context={key === "employmentTypes" ? currentRole(profile) : undefined}
       startOpen={key === openField || (first.includes(key) && profile[key].state === "unknown")}
       onChange={(f) => onChange(key, f)}
     />
@@ -70,6 +81,14 @@ export function Review(props: Props) {
           ? `${open} ${open === 1 ? "item needs" : "items need"} your input. You can skip any, and we'll treat them as unknown.`
           : "Nothing is waiting on you. Look it over, then see your matches."}
       </p>
+      <ul aria-label="What the tags mean" className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
+        {LEGEND.map(([state, meaning]) => (
+          <li key={state} className="flex items-center gap-2">
+            <Tag state={state} />
+            {meaning}
+          </li>
+        ))}
+      </ul>
       {notice && <p className="mt-4 rounded-lg border border-warn/60 p-3 text-sm">{notice}</p>}
 
       {first.length > 0 && (
@@ -99,15 +118,31 @@ export function Review(props: Props) {
   );
 }
 
-function FieldCard(props: { name: ProfileKey; field: AnyField; startOpen: boolean; onChange: (f: AnyField) => void }) {
-  const { name, field, onChange } = props;
+/** Shown beside the work type question as context, never used as the answer. */
+function currentRole(profile: Profile): string | undefined {
+  const titles = (usable(profile.experience) ?? []).filter((r) => r.kind !== "other" && r.end === null).map((r) => r.title);
+  return titles.length ? `Current role: ${titles.join(", ")}` : undefined;
+}
+
+function FieldCard(props: {
+  name: ProfileKey;
+  field: AnyField;
+  context?: string;
+  startOpen: boolean;
+  onChange: (f: AnyField) => void;
+}) {
+  const { name, field, context, onChange } = props;
+  // A short fixed list is quicker to answer in place than behind an Edit button.
+  const inline = name === "employmentTypes";
   const [editing, setEditing] = useState(props.startOpen);
   const { label, ask } = FIELDS[name];
-  const [badge, tone] = BADGE[field.state];
   const summary = summarize(name, field);
 
-  const update = (patch: { value?: unknown; complete?: boolean }) =>
-    onChange({ ...field, ...patch, origin: "user", state: "confirmed", note: undefined } as AnyField);
+  const update = (patch: { value?: unknown; complete?: boolean }) => {
+    const next = { ...field, ...patch, origin: "user", note: undefined };
+    // Clearing an answer leaves it unspecified, not confirmed.
+    onChange({ ...next, state: next.value === null ? "unknown" : "confirmed" } as AnyField);
+  };
 
   return (
     <article id={`field-${name}`} tabIndex={-1} aria-labelledby={`label-${name}`} className="panel scroll-mt-4 p-4 sm:p-5">
@@ -115,9 +150,10 @@ function FieldCard(props: { name: ProfileKey; field: AnyField; startOpen: boolea
         <h3 id={`label-${name}`} className="font-medium">
           {label}
         </h3>
-        <span className={`rounded-full border px-2.5 py-0.5 text-xs ${tone}`}>{badge}</span>
+        <Tag state={field.state} />
       </div>
-      {summary.length > 0 ? (
+      {context && <p className="mt-2 text-sm break-words text-muted">{context}</p>}
+      {inline ? null : summary.length > 0 ? (
         <ul className="mt-2 text-sm break-words text-white/90">
           {summary.map((s, i) => (
             <li key={i}>{s}</li>
@@ -128,7 +164,13 @@ function FieldCard(props: { name: ProfileKey; field: AnyField; startOpen: boolea
       )}
       {field.note && <p className="mt-2 text-sm text-warn">{field.note}</p>}
 
-      {editing && (
+      {inline && (
+        <div className="mt-2">
+          <FieldEditor name={name} field={field} onChange={update} />
+          <p className="mt-1 text-sm text-muted">{ask}</p>
+        </div>
+      )}
+      {!inline && editing && (
         <div className="mt-4 border-t border-line pt-4">
           <FieldEditor name={name} field={field} onChange={update} />
         </div>
@@ -140,10 +182,12 @@ function FieldCard(props: { name: ProfileKey; field: AnyField; startOpen: boolea
             Looks right
           </button>
         )}
-        <button type="button" className="btn btn-quiet" aria-expanded={editing} onClick={() => setEditing(!editing)}>
-          {editing ? "Done" : field.value === null ? "Add" : "Edit"}
-          <span className="sr-only"> {label}</span>
-        </button>
+        {!inline && (
+          <button type="button" className="btn btn-quiet" aria-expanded={editing} onClick={() => setEditing(!editing)}>
+            {editing ? "Done" : field.value === null ? "Add" : "Edit"}
+            <span className="sr-only"> {label}</span>
+          </button>
+        )}
       </div>
       {field.evidence.length > 0 && (
         <details className="mt-3 text-sm text-muted">

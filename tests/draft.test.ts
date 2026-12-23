@@ -75,4 +75,22 @@ describe("review states", () => {
     };
     expect(toProfile(d, ["Hospitalist"], AS_OF).experience).toMatchObject({ state: "needs_review", value: [{ start: null }] });
   });
+
+  it("treats a current locum job as context, not as a preference for locum work", () => {
+    const workTypes = (quote: string, uncertain: string | null) => {
+      const d = emptyDraft();
+      d.experience = {
+        items: [{ title: "Locum Hospitalist", kind: "attending", specialty: "Internal Medicine", focus: null, start: "2024-01", end: null, isCurrent: true }],
+        quotes: ["Locum Hospitalist"],
+        uncertain: null,
+      };
+      d.employmentTypes = { items: ["locum_tenens"], quotes: [quote], uncertain };
+      return toProfile(d, [`Locum Hospitalist. ${quote}`], AS_OF).employmentTypes;
+    };
+    const notSpecified = { state: "unknown", value: null, evidence: [] };
+    expect(workTypes("Locum Hospitalist", null)).toMatchObject(notSpecified);
+    expect(workTypes("Locum Hospitalist", "You mention locum work but no preference.")).toMatchObject(notSpecified);
+    expect(workTypes("Open to locum work", null)).toMatchObject({ state: "extracted", value: ["locum_tenens"] });
+    expect(workTypes("Would consider locum work", "Is this still true?")).toMatchObject({ state: "needs_review", value: ["locum_tenens"] });
+  });
 });

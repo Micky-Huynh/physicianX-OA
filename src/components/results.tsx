@@ -163,7 +163,7 @@ function JobCard({ result: r, rank, onOpen, onEdit }: { result: MatchResult; ran
             {job.title}
           </h2>
           <p className="mt-1 text-sm text-muted">
-            {job.organization}, {job.location.city}, {job.location.state}. {job.employmentType === "full_time" ? "Full time" : "Locum tenens"}.
+            {job.organization}, {job.location.city}, {job.location.state}. {job.employmentType === "full_time" ? "Full-time" : "Locum tenens"}.
           </p>
         </div>
         <p className="shrink-0 text-right">

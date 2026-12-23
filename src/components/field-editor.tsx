@@ -21,8 +21,8 @@ type Patch = { value?: unknown; complete?: boolean };
 
 const LABELS: Record<string, string> = {
   [ANY]: "No preference",
-  full_time: "Full time",
-  part_time: "Part time",
+  full_time: "Full-time",
+  part_time: "Part-time",
   locum_tenens: "Locum tenens",
   none: "I don't need visa support",
   h1b: "H-1B",
@@ -78,7 +78,7 @@ export function FieldEditor({ name, field, onChange }: { name: ProfileKey; field
     case "visaNeeds":
       return <Checks legend="Visa support you need" options={VISA_NEEDS} value={items} onChange={set} exclusive="none" />;
     case "employmentTypes":
-      return <Checks legend="Work you'd consider" options={[...EMPLOYMENT_TYPES, ANY]} value={items} onChange={set} exclusive={ANY} />;
+      return <WorkTypes value={items} onChange={set} />;
     case "preferredStates": {
       const states = items as string[];
       const any = states.includes(ANY);
@@ -224,6 +224,30 @@ function Checks(props: {
           <Check key={o} label={text(o)} checked={props.value.includes(o)} onChange={(on) => toggle(o, on)} />
         ))}
       </div>
+    </fieldset>
+  );
+}
+
+/** Round like the design, but still checkboxes: a CV can ask for more than one type. */
+function WorkTypes({ value, onChange }: { value: string[]; onChange: (v: string[] | null) => void }) {
+  const toggle = (o: string, on: boolean) => {
+    if (!on) return onChange(orNull(value.filter((v) => v !== o)));
+    onChange(o === ANY ? [ANY] : [...value.filter((v) => v !== ANY), o]);
+  };
+  return (
+    <fieldset>
+      <legend className="sr-only">Preferred work type, choose any that apply</legend>
+      {[...EMPLOYMENT_TYPES, ANY].map((o) => (
+        <label key={o} className="flex min-h-11 items-center gap-3 text-sm">
+          <input
+            type="checkbox"
+            className="size-5 shrink-0 appearance-none rounded-full border border-muted checked:border-[6px] checked:border-brand-soft forced-colors:appearance-auto"
+            checked={value.includes(o)}
+            onChange={(e) => toggle(o, e.target.checked)}
+          />
+          {o === ANY ? "Open to any" : text(o)}
+        </label>
+      ))}
     </fieldset>
   );
 }
