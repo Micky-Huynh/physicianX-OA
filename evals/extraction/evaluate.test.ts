@@ -183,7 +183,7 @@ describe("run sets", () => {
       TIERS.core.variants.flatMap((variant) =>
         [1, 2, 3].flatMap((repeat) =>
           (["A", "B"] as const).map((arm) => ({
-            arm, source: g.id, variant, repeat, config: "x", fixture: fixtures.find((f) => f.source === g.id && f.variant === variant)!.sha256,
+            arm, source: g.id, variant, repeat, config: "x", fixture: fixtures.find((f) => f.source === g.id && f.variant === variant)!.sha256, attempts: [{ ok: true, ms: [g.id, variant, repeat, arm].join().split("").reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 1e9, 0), calls: [{ provider: "gemini" as const, status: 200, ms: 100, model: "test" }] }],
           })),
         ),
       ),
@@ -195,6 +195,15 @@ describe("run sets", () => {
     expect(coverageProblems([...full(), full()[0]], fixtures, "x")).toEqual(["cv-01/original/r1/A appears 2 times"]);
     expect(coverageProblems(full().map((r, i) => (i ? r : { ...r, fixture: "old" })), fixtures, "x")).toHaveLength(1);
     expect(coverageProblems(full().map((r, i) => (i ? r : { ...r, config: "y" })), fixtures, "x")).toHaveLength(1);
+  });
+
+  it("catches a copied run and a failed call, but allows repeats that agree", () => {
+    const copied = full().map((r, i, all) => (i === 2 ? { ...r, attempts: all[0].attempts } : r));
+    expect(coverageProblems(copied, fixtures, "x")).toEqual(["cv-01/original/r2/A is a copy of cv-01/original/r1/A"]);
+    const failed = full().map((r, i) => (i ? r : { ...r, attempts: r.attempts.map((a) => ({ ...a, calls: a.calls.map((c) => ({ ...c, status: 503 })) })) }));
+    expect(coverageProblems(failed, fixtures, "x")).toEqual(["cv-01/original/r1/A has a non-success HTTP status: 503"]);
+    const agreeing = full().map((r) => ({ ...r, attempts: r.attempts.map((a) => ({ ...a, draft: perfect() })) }));
+    expect(coverageProblems(agreeing, fixtures, "x")).toEqual([]);
   });
 
   it("replays a draft recorded before the newer sections existed", () => {

@@ -2,6 +2,8 @@
 
 All three columns use the version 2 answer key and scorer.
 
+> **Erratum (2026-12-23).** The "Before" column's critical error count (12/18 in both arms) is inflated by a format change: the v2 scorer requires `visaEligibility` and `tentativeStates`, which the v1 format could not represent, guaranteeing failures for Camille and Rafael. Under the v1 scorer the counts were 4/18 (direct) and 7/18 (Interfaze). See [DECISION.md](DECISION.md) for the corrected comparison.
+
 - **Before:** version 1 drafts with the profiles the app built at the time.
 - **Replay:** the same version 1 drafts, rebuilt with the current rules. No new AI calls.
 - **Rerun:** new drafts from the current prompt, with the current rules.

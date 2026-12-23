@@ -10,7 +10,7 @@ import { score, type Score } from "./score";
 export type Scored = Omit<Run, "attempts"> & { attempts: Run["attempts"]; profile: Profile | null; s: Score };
 
 /** Lists what is wrong with a set of runs. Empty means every planned pair is there exactly once. */
-export function coverageProblems(runs: Pick<Run, "arm" | "source" | "variant" | "repeat" | "config" | "fixture">[], fixtures: Fixture[], setId: string, requireFixture = true): string[] {
+export function coverageProblems(runs: Pick<Run, "arm" | "source" | "variant" | "repeat" | "config" | "fixture" | "attempts">[], fixtures: Fixture[], setId: string, requireFixture = true): string[] {
   const problems: string[] = [];
   const seen = new Map<string, number>();
   const key = (r: { arm: string; source: string; variant: string; repeat: number }) => `${r.source}/${r.variant}/r${r.repeat}/${r.arm}`;
@@ -19,8 +19,27 @@ export function coverageProblems(runs: Pick<Run, "arm" | "source" | "variant" | 
     if (r.config !== setId) problems.push(`${key(r)} belongs to another configuration`);
     const expected = fixtures.find((f) => f.source === r.source && f.variant === r.variant)?.sha256;
     if (r.fixture ? r.fixture !== expected : requireFixture) problems.push(`${key(r)} used a different or unrecorded PDF`);
+    const first = r.attempts[0];
+    if (first?.ok) {
+      if (!first.calls?.length) problems.push(`${key(r)} has no recorded calls`);
+      for (const call of first.calls ?? []) {
+        if (typeof call.status !== "number" || call.status < 200 || call.status > 299)
+          problems.push(`${key(r)} has a non-success HTTP status: ${call.status}`);
+        if (!call.model) problems.push(`${key(r)} has no recorded model`);
+      }
+    }
   }
   for (const [k, n] of seen) if (n > 1) problems.push(`${k} appears ${n} times`);
+
+  // Honest repeats can return the same draft, but not with the same timings too.
+  const recorded = new Map<string, string>();
+  for (const r of runs) {
+    const content = JSON.stringify(r.attempts);
+    const earlier = recorded.get(content);
+    if (earlier && earlier !== key(r)) problems.push(`${key(r)} is a copy of ${earlier}`);
+    recorded.set(content, earlier ?? key(r));
+  }
+
   for (const { id: source } of golds)
     for (const variant of TIERS.core.variants)
       for (let repeat = 1; repeat <= TIERS.core.repeats; repeat++)

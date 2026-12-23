@@ -230,14 +230,14 @@ export function toProfile(draft: Draft, pages: string[] | null, asOf: string): P
     };
   }
 
-  /** Firm and tentative places are kept apart. The model can add doubt but can't remove it. */
+  /** Firm and tentative places are kept apart. Negated places are excluded entirely. */
   function buildStates() {
     const { preferredStates: preferred, tentativeStates: doubtful } = draft;
     const clean = (items: string[]) => [...new Set(items.map((s) => s.trim().toUpperCase()).filter((s) => STATE_SET.has(s)))];
     const quotes = [...new Set([...preferred.quotes, ...doubtful.quotes])];
     const said = preferenceStates(contextsOf(quotes));
     const doubted = new Set(clean(doubtful.items));
-    const all = clean([...preferred.items, ...doubtful.items]);
+    const all = clean([...preferred.items, ...doubtful.items]).filter((s) => !said.excluded.has(s));
     const maybe = all.filter((s) => doubted.has(s) || !said.firm.has(s));
     const firm = all.filter((s) => !maybe.includes(s));
     const names = new Intl.ListFormat("en", { type: "conjunction" }).format(maybe.map((s) => STATE_NAMES[s]));

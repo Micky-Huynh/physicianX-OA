@@ -6,6 +6,8 @@ Measured 2026-12-23: 3 synthetic CVs, 2 formats, 3 repeats, 36 new runs. See [CO
 
 ## Before and after
 
+> **Erratum (2026-12-23).** The "before" critical error count of 12/18 in both arms is misleading. The v2 scorer requires `visaEligibility` and `tentativeStates`, fields the v1 format had no place for, so all 12 Camille and Rafael runs in each arm failed automatically. Under the v1 scorer the actual counts were **4/18 (direct) and 7/18 (Interfaze)**. The honest v2-to-v2 comparison is: direct went from 1/18 (an invented fellowship, fixed after the live run) to 0/18; Interfaze was 0/18 throughout. About three quarters of A's F1 gain comes from the two new fields having somewhere to go, not from better reading by the model.
+
 Both columns use the version 2 scorer.
 
 | | A direct, before | A, now | B Interfaze, before | B, now |

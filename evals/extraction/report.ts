@@ -82,10 +82,19 @@ const passes = (m: Summary, complete: boolean) => Object.values(gates(m, complet
 
 export async function buildReport() {
   const current = await loadSet(configId(), "replay");
-  if (current) writeResults(current);
-  else console.log("No live runs recorded for the current prompt, schema, models and PDFs.");
-  await writeComparison(current);
+  if (current) {
+    const failed = writeResults(current);
+    await writeComparison(current);
+    if (failed) throw new Error("One or more eval gates failed. See RESULTS.md for details.");
+  } else {
+    console.log("No live runs recorded for the current prompt, schema, models and PDFs.");
+    await writeComparison(null);
+    throw new Error("No current runs to check.");
+  }
 }
+
+const COMPARISON_ERRATUM =
+  '> **Erratum (2026-12-23).** The "Before" column\'s critical error count (12/18 in both arms) is inflated by a format change: the v2 scorer requires `visaEligibility` and `tentativeStates`, which the v1 format could not represent, guaranteeing failures for Camille and Rafael. Under the v1 scorer the counts were 4/18 (direct) and 7/18 (Interfaze). See [DECISION.md](DECISION.md) for the corrected comparison.';
 
 /** The same scorer over three stages, so any difference comes from the pipeline and not the yardstick. */
 async function writeComparison(current: RunSet | null) {
@@ -118,6 +127,7 @@ async function writeComparison(current: RunSet | null) {
   const text = [
     "# Before and after",
     "All three columns use the version 2 answer key and scorer.",
+    COMPARISON_ERRATUM,
     "- **Before:** version 1 drafts with the profiles the app built at the time.\n- **Replay:** the same version 1 drafts, rebuilt with the current rules. No new AI calls.\n- **Rerun:** new drafts from the current prompt, with the current rules.",
     ...sections,
     `Coverage problems: ${stages.map(([n, set]) => `${n} ${set ? set.problems.length : "not run"}`).join(", ")}. Before and replay timings are the same recorded calls.`,
@@ -126,7 +136,8 @@ async function writeComparison(current: RunSet | null) {
   console.log(`Wrote ${DIR}/reports/COMPARISON.md`);
 }
 
-function writeResults({ runs, problems, config: extraction }: RunSet) {
+/** Returns true if any gate failed or coverage problems exist. */
+function writeResults({ runs, problems, config: extraction }: RunSet): boolean {
   const complete = problems.length === 0;
   const config = { ...extraction, normalization: sourceHash("normalization"), scoring: sourceHash("scoring"), matching: POLICY_VERSION, asOf: AS_OF };
   const pick = (arm: ArmId, variants: Variant[]) => runs.filter((r) => r.arm === arm && variants.includes(r.variant));
@@ -218,6 +229,11 @@ function writeResults({ runs, problems, config: extraction }: RunSet) {
   ].join("\n\n");
   writeFileSync(`${DIR}/reports/RESULTS.md`, md + "\n");
   console.log(`Wrote ${DIR}/reports/RESULTS.md and results.json from ${runs.length} runs.`);
+
+  const anyGateFailed = formats.some((v) => ARMS.some((a) => !passes(byFormat[v][a], complete)));
+  if (anyGateFailed) console.error("FAIL: one or more gates did not pass.");
+  if (problems.length) console.error(`FAIL: ${problems.length} coverage problem(s).`);
+  return anyGateFailed || problems.length > 0;
 }
 
 const id = (r: Scored) => ({ arm: r.arm, source: r.source, variant: r.variant, repeat: r.repeat });
