@@ -3,7 +3,7 @@ import { jobs } from "./jobs";
 import { matchAll, POLICY_VERSION } from "./matching";
 import { profileSchema } from "./profile";
 
-export const EXPORT_VERSION = 1;
+export const EXPORT_VERSION = 2;
 
 export const exportInputSchema = z.object({
   cvId: z.uuid(),
@@ -50,6 +50,8 @@ export function buildMatchExport(input: ExportInput, savedAt: string) {
           label: c.label,
           points: Math.round(c.weight * c.earned * 100) / 100,
           outOf: c.weight,
+          /** False means an unanswered preference, left out of the score. */
+          counted: c.counted,
           reason: c.reason,
         })),
       };

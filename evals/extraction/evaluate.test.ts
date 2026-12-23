@@ -4,6 +4,10 @@ import { jobs } from "@/lib/jobs";
 import { toProfile, type Draft } from "@/lib/draft";
 import { emptyDraft } from "../../tests/helpers";
 import { aliases, golds } from "./gold";
+import { upgradeDraft } from "./adapters";
+import { loadFixtures } from "./fixtures";
+import { coverageProblems } from "./load";
+import { TIERS } from "./run-live";
 import { canonicalSkill, checkQuote, f1, ratio, score } from "./score";
 
 const AS_OF = "2026-12";
@@ -35,7 +39,8 @@ function perfect(): Draft {
     skills: s(["CVC", "ABG", "Vent mgmt", "Paracentesis", "Thoracentesis", "LP", "EKG interpretation", "Arterial lines"], "CVC, ABG, vent mgmt, paracentesis, thora, LP, EKG interp., art. lines"),
     languages: s(["Spanish", "English", "Portuguese"], "Spanish (native) English (fluent) Port. (some)"),
     visaNeeds: s(["j1Waiver"], "J-1 (waiver needed)"),
-    preferredStates: s(["NJ", "PA", "NY", "FL"], "NJ/PA/NY or Florida? Open.", "Is Florida a firm choice?"),
+    preferredStates: s(["NJ", "PA", "NY"], "NJ/PA/NY or Florida? Open."),
+    tentativeStates: s(["FL"], "NJ/PA/NY or Florida? Open."),
   };
 }
 const run = (draft: Draft, page = PAGE) => ({ draft, profile: toProfile(draft, page, AS_OF) });
@@ -70,8 +75,20 @@ describe("scoring", () => {
   });
 
   it("rejects Florida as a confirmed preference", () => {
-    const s = scored((d) => (d.preferredStates.uncertain = null));
-    expect(s.issues).toEqual([expect.objectContaining({ field: "preferredStates", kind: "state", critical: true })]);
+    const good = run(perfect());
+    good.profile.preferredStates.value!.push("FL");
+    good.profile.tentativeStates = { ...good.profile.tentativeStates, value: null, state: "unknown" };
+    const { issues } = score(rafael, aliases, PAGE, good);
+    expect(issues).toContainEqual(expect.objectContaining({ expected: "never: Florida is tentative", critical: true }));
+    expect(issues).toContainEqual(expect.objectContaining({ kind: "missing", expected: "tentativeStates:FL" }));
+  });
+
+  it("keeps Florida tentative even when the model calls it firm", () => {
+    const s = scored((d) => {
+      d.preferredStates.items.push("FL");
+      d.tentativeStates = { items: [], quotes: [], uncertain: null };
+    });
+    expect(s.issues).toEqual([]);
   });
 
   it("does not credit a citation that is missing or belongs to another fact", () => {
@@ -80,6 +97,23 @@ describe("scoring", () => {
       d.specialty.quotes = ["Port. (some)"];
     });
     expect(s.evidenceTotal - s.evidenced).toBe(2);
+  });
+
+  it("wants a role's title and its dates, not just one of them", () => {
+    const s = scored((d) => (d.experience.quotes = ["Hospitalist (locums)", "IM Residency 7/1/2020 - June 2023"]));
+    expect(s.evidenceTotal - s.evidenced).toBe(1);
+    expect(s.criticalUncited).toBe(0);
+  });
+
+  it("counts a critical claim backed by unrelated text", () => {
+    expect(scored((d) => (d.licences.quotes = ["Spanish (native)"])).criticalUncited).toBe(2);
+  });
+
+  it("notices any change in a value or a review state between repeats", () => {
+    const base = scored().fingerprint;
+    expect(scored((d) => d.skills.items.pop()).fingerprint).not.toBe(base);
+    expect(scored((d) => (d.languages.uncertain = "Is this right?")).fingerprint).not.toBe(base);
+    expect(scored((d) => d.skills.items.reverse()).fingerprint).toBe(base);
   });
 
   it("scores an invalid draft as missing everything", () => {
@@ -96,13 +130,15 @@ describe("scoring", () => {
     expect(score(jordan, aliases, PAGE, run(d)).issues).toContainEqual(expect.objectContaining({ field: "experience", kind: "state", critical: true }));
   });
 
-  it("treats catheterization exposure as a wrong skill and TN as needing review", () => {
+  it("treats catheterization exposure as a wrong skill and a TN need as unsupported", () => {
     const d = emptyDraft();
     d.skills = { items: ["Diagnostic cardiac catheterization"], quotes: [], uncertain: null };
     d.visaNeeds = { items: ["tn"], quotes: ["TN status"], uncertain: null };
-    const { issues } = score(camille, aliases, ["TN status"], run(d, ["TN status"]));
+    const old = run(d, ["TN status"]);
+    old.profile.visaNeeds = { ...old.profile.visaNeeds, value: ["tn"], state: "extracted" };
+    const { issues } = score(camille, aliases, ["TN status"], old);
     expect(issues).toContainEqual(expect.objectContaining({ field: "skills", kind: "wrong" }));
-    expect(issues).toContainEqual(expect.objectContaining({ field: "visaNeeds", kind: "state", critical: true }));
+    expect(issues).toContainEqual(expect.objectContaining({ field: "visaNeeds", kind: "unknown_filled", critical: true }));
   });
 
   it("reports nothing to divide by as null", () => expect(ratio(0, 0)).toBeNull());
@@ -131,5 +167,35 @@ describe("downstream matching", () => {
       const c = matchAll(profile, jobs, { applyTn: true, asOf: AS_OF }).find((r) => r.jobId === id)!.criteria.find((x) => x.key === "employment")!;
       expect(c.assessed).toBe(0);
     }
+  });
+});
+
+describe("run sets", () => {
+  const fixtures = loadFixtures();
+  const full = () =>
+    golds.flatMap((g) =>
+      TIERS.core.variants.flatMap((variant) =>
+        [1, 2, 3].flatMap((repeat) =>
+          (["A", "B"] as const).map((arm) => ({
+            arm, source: g.id, variant, repeat, config: "x", fixture: fixtures.find((f) => f.source === g.id && f.variant === variant)!.sha256,
+          })),
+        ),
+      ),
+    );
+
+  it("accepts a complete set and names whatever is missing, repeated or stale", () => {
+    expect(coverageProblems(full(), fixtures, "x")).toEqual([]);
+    expect(coverageProblems(full().slice(1), fixtures, "x")).toEqual(["cv-01/original/r1/A is missing"]);
+    expect(coverageProblems([...full(), full()[0]], fixtures, "x")).toEqual(["cv-01/original/r1/A appears 2 times"]);
+    expect(coverageProblems(full().map((r, i) => (i ? r : { ...r, fixture: "old" })), fixtures, "x")).toHaveLength(1);
+    expect(coverageProblems(full().map((r, i) => (i ? r : { ...r, config: "y" })), fixtures, "x")).toHaveLength(1);
+  });
+
+  it("replays a draft recorded before the newer sections existed", () => {
+    const old = perfect() as Partial<Draft>;
+    old.preferredStates!.items.push("FL");
+    delete old.tentativeStates;
+    delete old.visaEligibility;
+    expect(score(rafael, aliases, PAGE, run(upgradeDraft(old as Draft))).issues).toEqual([]);
   });
 });

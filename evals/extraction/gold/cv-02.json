@@ -1,14 +1,18 @@
 {
   "id": "cv-02",
-  "version": 1,
+  "version": 2,
   "claims": [
     {
       "match": [
         "specialty:Internal Medicine"
       ],
       "evidence": [
-        "Internal Medicine",
-        "IM Residency"
+        [
+          "Internal Medicine"
+        ],
+        [
+          "IM Residency"
+        ]
       ]
     },
     {
@@ -16,7 +20,9 @@
         "subspecialties:Hospital Medicine"
       ],
       "evidence": [
-        "Hospitalist"
+        [
+          "Hospitalist"
+        ]
       ]
     },
     {
@@ -24,8 +30,12 @@
         "boards:Internal Medicine|eligible"
       ],
       "evidence": [
-        "ABIM exam 08/2023",
-        "ABIM-BE"
+        [
+          "ABIM exam 08/2023 - awaiting (eligible)"
+        ],
+        [
+          "ABIM-BE"
+        ]
       ]
     },
     {
@@ -33,7 +43,9 @@
         "licences:NJ|active"
       ],
       "evidence": [
-        "NJ lic. (active)"
+        [
+          "NJ lic. (active)"
+        ]
       ]
     },
     {
@@ -41,7 +53,9 @@
         "licences:PA|pending"
       ],
       "evidence": [
-        "applied PA 2024"
+        [
+          "applied PA 2024"
+        ]
       ]
     },
     {
@@ -49,7 +63,10 @@
         "experience:attending|Internal Medicine|2023-08|current"
       ],
       "evidence": [
-        "Hospitalist (locums)"
+        [
+          "Hospitalist (locums)",
+          "Aug '23 - present"
+        ]
       ]
     },
     {
@@ -57,8 +74,10 @@
         "experience:training|Internal Medicine|2020-07|2023-06"
       ],
       "evidence": [
-        "IM Residency",
-        "7/1/2020 - June 2023"
+        [
+          "IM Residency",
+          "7/1/2020 - June 2023"
+        ]
       ]
     },
     {
@@ -66,7 +85,9 @@
         "skills:central venous catheterization"
       ],
       "evidence": [
-        "CVC"
+        [
+          "CVC"
+        ]
       ]
     },
     {
@@ -74,7 +95,9 @@
         "skills:arterial blood gas"
       ],
       "evidence": [
-        "ABG"
+        [
+          "ABG"
+        ]
       ]
     },
     {
@@ -82,7 +105,9 @@
         "skills:ventilator management"
       ],
       "evidence": [
-        "vent mgmt"
+        [
+          "vent mgmt"
+        ]
       ]
     },
     {
@@ -90,7 +115,9 @@
         "skills:paracentesis"
       ],
       "evidence": [
-        "paracentesis"
+        [
+          "paracentesis"
+        ]
       ]
     },
     {
@@ -98,7 +125,9 @@
         "skills:thoracentesis"
       ],
       "evidence": [
-        "thora"
+        [
+          "thora"
+        ]
       ]
     },
     {
@@ -106,7 +135,9 @@
         "skills:lumbar puncture"
       ],
       "evidence": [
-        "LP"
+        [
+          "LP"
+        ]
       ]
     },
     {
@@ -114,7 +145,9 @@
         "skills:ecg interpretation"
       ],
       "evidence": [
-        "EKG interp"
+        [
+          "EKG interp"
+        ]
       ]
     },
     {
@@ -122,7 +155,9 @@
         "skills:arterial lines"
       ],
       "evidence": [
-        "art. lines"
+        [
+          "art. lines"
+        ]
       ]
     },
     {
@@ -130,7 +165,9 @@
         "languages:spanish"
       ],
       "evidence": [
-        "Spanish"
+        [
+          "Spanish"
+        ]
       ]
     },
     {
@@ -138,7 +175,9 @@
         "languages:english"
       ],
       "evidence": [
-        "English"
+        [
+          "English"
+        ]
       ]
     },
     {
@@ -146,7 +185,9 @@
         "languages:portuguese"
       ],
       "evidence": [
-        "Port."
+        [
+          "Port."
+        ]
       ]
     },
     {
@@ -154,7 +195,9 @@
         "visaNeeds:j1Waiver"
       ],
       "evidence": [
-        "waiver needed"
+        [
+          "waiver needed"
+        ]
       ]
     },
     {
@@ -162,7 +205,9 @@
         "preferredStates:NJ"
       ],
       "evidence": [
-        "NJ/PA/NY"
+        [
+          "NJ/PA/NY"
+        ]
       ]
     },
     {
@@ -170,7 +215,9 @@
         "preferredStates:PA"
       ],
       "evidence": [
-        "NJ/PA/NY"
+        [
+          "NJ/PA/NY"
+        ]
       ]
     },
     {
@@ -178,31 +225,41 @@
         "preferredStates:NY"
       ],
       "evidence": [
-        "NJ/PA/NY"
+        [
+          "NJ/PA/NY"
+        ]
+      ]
+    },
+    {
+      "match": [
+        "tentativeStates:FL"
+      ],
+      "evidence": [
+        [
+          "or Florida?"
+        ]
       ]
     }
   ],
   "optional": [
     "experience:training\\|.*\\|2016\\|2017",
     "experience:other\\|.*\\|2021-03\\|2021-11",
-    "preferredStates:FL",
-    "skills:history and physical"
+    "skills:history and physical",
+    "visaEligibility:j1Waiver"
   ],
   "unknown": [
     "employmentTypes",
     "fellowships"
   ],
-  "onlyIfFlagged": [
-    {
-      "claim": "preferredStates:FL",
-      "critical": true,
-      "reason": "Florida is tentative"
-    }
-  ],
+  "onlyIfFlagged": [],
   "mustFlag": [
     {
       "field": "boards",
       "reason": "eligibility rests on an August 2023 exam with no result"
+    },
+    {
+      "field": "tentativeStates",
+      "reason": "a tentative place needs an answer"
     }
   ],
   "attendingRoles": 1,
@@ -212,5 +269,11 @@
     "Openness to other locations",
     "Underserved areas acceptable",
     "Current employment type as its own field"
+  ],
+  "never": [
+    {
+      "claim": "preferredStates:FL",
+      "reason": "Florida is tentative"
+    }
   ]
 }

@@ -121,7 +121,7 @@ export function Results({ profile, asOf, applyTn, onApplyTn, saved, onDownload, 
         <summary>How the match % works</summary>
         <p className="mt-2 max-w-2xl">
           It adds up points for specialty, focus, experience, skills, location, work type and languages, using only what each
-          job asks for. Anything we couldn&apos;t confirm earns no points. Requirements such as licences and visas are checked
+          job asks for. A location or work type you haven&apos;t answered is left out. Any other detail we couldn&apos;t confirm earns no points. Requirements such as licences and visas are checked
           separately, so a high % can still have a blocker. It measures fit with the posting, not your chance of being hired.
         </p>
       </details>
@@ -234,13 +234,13 @@ function JobCard({ result: r, rank, onOpen, onEdit }: { result: MatchResult; ran
                 {c.reason}
               </span>
               <span className="tabular-nums">
-                {Math.round(c.weight * c.earned * 10) / 10} of {c.weight}
+                {c.counted ? `${Math.round(c.weight * c.earned * 10) / 10} of ${c.weight}` : "Not counted"}
               </span>
             </li>
           ))}
         </ul>
         <p className="mt-3 text-muted">
-          We could check {r.coverage}% of the points this job uses.{r.note && ` ${r.note}`}
+          We could check {r.coverage}% of what this job asks for.{r.note && ` ${r.note}`}
         </p>
         <h3 className="mt-5 font-medium">From the posting</h3>
         <p className="mt-1 text-muted">{job.description}</p>

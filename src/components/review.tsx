@@ -2,17 +2,20 @@
 
 import { useState } from "react";
 import { usable, type FieldState, type Profile, type ProfileKey } from "@/lib/profile";
+import { STATE_NAMES } from "@/lib/us-states";
 import { FieldEditor, summarize } from "./field-editor";
 
 type AnyField = Profile[ProfileKey];
 
 const FIELDS: Record<ProfileKey, { label: string; ask: string; optional?: boolean }> = {
   visaNeeds: { label: "Visa support", ask: "Do you need an employer to support a visa? Many roles don't offer it." },
+  visaEligibility: { label: "Visa eligibility", ask: "Add any visa you already qualify for.", optional: true },
   licences: { label: "State licences", ask: "We didn't find a US state licence. Add any you hold or have applied for." },
   boards: { label: "Board status", ask: "We didn't find your US board status. Are you certified or eligible?" },
   specialty: { label: "Specialty", ask: "We couldn't tell your specialty. Which one do you practise?" },
   experience: { label: "Training and experience", ask: "We didn't find any roles. Add your training and attending work." },
   preferredStates: { label: "Where you'd work", ask: "Which states would you consider?" },
+  tentativeStates: { label: "Places you said maybe to", ask: "", optional: true },
   employmentTypes: { label: "Preferred work type", ask: "Which opportunities are you looking for?" },
   subspecialties: { label: "Practice focus", ask: "Add a focus if one applies.", optional: true },
   fellowships: { label: "Fellowships", ask: "Add any fellowships you completed.", optional: true },
@@ -20,6 +23,8 @@ const FIELDS: Record<ProfileKey, { label: string; ask: string; optional?: boolea
   languages: { label: "Languages", ask: "Add the languages you speak with patients.", optional: true },
 };
 const ORDER = Object.keys(FIELDS) as ProfileKey[];
+
+const CREDENTIALS: ProfileKey[] = ["licences", "boards"];
 
 /** Missing optional details are shown, but don't demand attention. */
 export const needsAttention = (key: ProfileKey, state: FieldState) =>
@@ -60,12 +65,12 @@ export function Review(props: Props) {
   const rest = ORDER.filter((k) => !first.includes(k));
   const open = ORDER.filter((k) => needsAttention(k, profile[k].state)).length;
 
-  const card = (key: ProfileKey) => (
+  const card = (key: ProfileKey) => key === "tentativeStates" ? <MaybeCard key={key} profile={profile} onChange={onChange} /> : (
     <FieldCard
       key={key}
       name={key}
       field={profile[key]}
-      context={key === "employmentTypes" ? currentRole(profile) : undefined}
+      context={key === "employmentTypes" ? currentRole(profile) : key === "visaNeeds" ? eligibilityNote(profile) : undefined}
       startOpen={key === openField || (first.includes(key) && profile[key].state === "unknown")}
       onChange={(f) => onChange(key, f)}
     />
@@ -124,6 +129,60 @@ function currentRole(profile: Profile): string | undefined {
   return titles.length ? `Current role: ${titles.join(", ")}` : undefined;
 }
 
+/** Being eligible doesn't answer whether an employer has to support the visa, so we ask. */
+function eligibilityNote(profile: Profile): string | undefined {
+  const routes = profile.visaEligibility.value;
+  if (profile.visaNeeds.state === "confirmed" || !routes?.length) return undefined;
+  return `You're eligible for: ${summarize("visaEligibility", profile.visaEligibility).join(", ")}. That doesn't tell us if you need an employer to support it.`;
+}
+
+/** Each tentative place needs its own yes or no before it can count as a preference. */
+function MaybeCard({ profile, onChange }: { profile: Profile; onChange: Props["onChange"] }) {
+  const { tentativeStates: field, preferredStates: preferred } = profile;
+  if (field.value === null && field.origin === "cv") return null;
+  const answer = (state: string, include: boolean) => {
+    const left = field.value!.filter((s) => s !== state);
+    onChange("tentativeStates", { ...field, origin: "user", value: left.length ? left : null, ...(left.length ? {} : { state: "unknown", note: undefined }) });
+    if (include)
+      onChange("preferredStates", {
+        ...preferred,
+        value: [...new Set([...(preferred.value ?? []), state])],
+        origin: "user",
+        // Adding one place doesn't settle doubts about the others.
+        state: preferred.state === "needs_review" ? "needs_review" : "confirmed",
+      });
+  };
+  return (
+    <article id="field-tentativeStates" tabIndex={-1} aria-labelledby="label-tentativeStates" className="panel scroll-mt-4 p-4 sm:p-5">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h3 id="label-tentativeStates" className="font-medium">
+          {FIELDS.tentativeStates.label}
+        </h3>
+        {field.value && <Tag state={field.state} />}
+      </div>
+      {field.note && <p className="mt-2 text-sm text-warn">{field.note}</p>}
+      {!field.value && (
+        <p role="status" className="mt-2 text-sm text-muted">
+          All answered. You can change your places under {FIELDS.preferredStates.label}.
+        </p>
+      )}
+      <ul className="mt-3 grid gap-3">
+        {field.value?.map((s) => (
+          <li key={s} className="flex flex-wrap items-center gap-3 text-sm">
+            <span className="min-w-28">{STATE_NAMES[s]}</span>
+            <button type="button" className="btn btn-quiet" onClick={() => answer(s, true)}>
+              Include<span className="sr-only"> {STATE_NAMES[s]}</span>
+            </button>
+            <button type="button" className="btn btn-quiet" onClick={() => answer(s, false)}>
+              Leave out<span className="sr-only"> {STATE_NAMES[s]}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </article>
+  );
+}
+
 function FieldCard(props: {
   name: ProfileKey;
   field: AnyField;
@@ -138,7 +197,10 @@ function FieldCard(props: {
   const { label, ask } = FIELDS[name];
   const summary = summarize(name, field);
 
-  const update = (patch: { value?: unknown; complete?: boolean }) => {
+  const update = (patch: { value?: unknown; complete?: boolean }, approved = false) => {
+    // Editing one credential must not quietly approve another that is still in doubt.
+    const holdReview = CREDENTIALS.includes(name) && field.state === "needs_review" && !approved && patch.value !== null;
+    if (holdReview) return onChange({ ...field, ...patch, origin: "user" } as AnyField);
     const next = { ...field, ...patch, origin: "user", note: undefined };
     // Clearing an answer leaves it unspecified, not confirmed.
     onChange({ ...next, state: next.value === null ? "unknown" : "confirmed" } as AnyField);
@@ -178,7 +240,7 @@ function FieldCard(props: {
 
       <div className="mt-3 flex flex-wrap items-center gap-3">
         {field.state === "needs_review" && field.value !== null && (
-          <button type="button" className="btn btn-quiet" onClick={() => update({})}>
+          <button type="button" className="btn btn-quiet" onClick={() => update({}, true)}>
             Looks right
           </button>
         )}

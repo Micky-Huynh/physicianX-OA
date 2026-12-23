@@ -6,7 +6,8 @@ import type { Profile } from "@/lib/profile";
 import { GEMINI_MODEL, hasGemini, hasInterfaze, INTERFAZE_MODEL } from "@/server/providers";
 import { arms, type ArmId } from "./adapters";
 import { DIR, loadFixtures, sha256, type Variant } from "./fixtures";
-import { aliases, golds } from "./gold";
+import { golds } from "./gold";
+import { sourceHash } from "./versions";
 
 export const AS_OF = "2026-12";
 export const RUNS = `${DIR}/runs`;
@@ -44,18 +45,24 @@ export interface Run {
   order: number;
   startedAt: string;
   config: string;
+  /** Contents of the PDF that was sent. Absent in version 1 runs. */
+  fixture?: string;
+  /** Rules that produced the stored profile. Reports rebuild the profile from the draft and never rely on it. */
+  normalization?: string;
   /** Only the first attempt is scored. A second one shows whether a retry would have recovered. */
   attempts: Attempt[];
 }
 
-const config = {
+/** Everything that can change what a provider returns. A change to any of it starts a new set of runs. */
+const config = () => ({
   gemini: GEMINI_MODEL,
   interfaze: INTERFAZE_MODEL,
   prompt: sha256(EXTRACTION_PROMPT).slice(0, 12),
   schema: sha256(JSON.stringify(z.toJSONSchema(draftSchema, { target: "draft-7" }))).slice(0, 12),
-  gold: sha256(JSON.stringify([golds, aliases])).slice(0, 12),
-  asOf: AS_OF,
-};
+  requests: sourceHash("requests"),
+  fixtures: sha256(JSON.stringify(loadFixtures().map((f) => [f.source, f.variant, f.sha256]))).slice(0, 12),
+});
+export const configId = (c = config()) => sha256(JSON.stringify(c)).slice(0, 12);
 
 /** Notes status, time and token counts for each call. Never keeps request bodies or headers. */
 function recordCalls(calls: Call[]) {
@@ -107,7 +114,7 @@ export async function runLive(tierName: string, confirmed: boolean) {
   const missing = [!hasGemini() && "GEMINI_API_KEY", !hasInterfaze() && "INTERFAZE_API_KEY"].filter(Boolean);
   if (missing.length) throw new Error(`Missing ${missing.join(" and ")}. That arm would be untested, so nothing was run.`);
 
-  const id = sha256(JSON.stringify(config)).slice(0, 12);
+  const id = configId();
   const file = (r: Pick<Run, "arm" | "source" | "variant" | "repeat">) => `${RUNS}/${id}/${r.source}_${r.variant}_r${r.repeat}_${r.arm}.json`;
   const fixtures = loadFixtures();
   const plan: Pick<Run, "arm" | "source" | "variant" | "repeat">[] = [];
@@ -124,16 +131,16 @@ export async function runLive(tierName: string, confirmed: boolean) {
   if (!confirmed) return console.log("Nothing sent. Add --confirm to make these calls.");
 
   mkdirSync(`${RUNS}/${id}`, { recursive: true });
-  writeFileSync(`${RUNS}/${id}/config.json`, JSON.stringify(config, null, 2));
+  writeFileSync(`${RUNS}/${id}/config.json`, JSON.stringify(config(), null, 2));
   for (const [order, p] of todo.entries()) {
-    const { path } = fixtures.find((f) => f.source === p.source && f.variant === p.variant)!;
+    const { path, sha256: fixture } = fixtures.find((f) => f.source === p.source && f.variant === p.variant)!;
     const startedAt = new Date().toISOString();
     const attempts = [await attempt(p.arm, path)];
     if (!attempts[0].ok) {
       await sleep(RETRY_AFTER_MS);
       attempts.push(await attempt(p.arm, path));
     }
-    writeFileSync(file(p), JSON.stringify({ ...p, order, startedAt, config: id, attempts } satisfies Run, null, 2));
+    writeFileSync(file(p), JSON.stringify({ ...p, order, startedAt, config: id, fixture, normalization: sourceHash("normalization"), attempts } satisfies Run, null, 2));
     console.log(`${order + 1}/${todo.length} ${p.source} ${p.variant} r${p.repeat} ${p.arm}: ${attempts.map((a) => (a.ok ? `ok ${(a.ms / 1000).toFixed(1)}s` : a.error)).join(" -> ")}`);
     await sleep(PAUSE_MS);
   }

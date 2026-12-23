@@ -10,11 +10,12 @@ import {
   SPECIALTIES,
   SUBSPECIALTIES,
   VISA_NEEDS,
+  VISA_ROUTES,
   type Profile,
   type ProfileKey,
   type Role,
 } from "@/lib/profile";
-import { US_STATES } from "@/lib/us-states";
+import { STATE_NAMES, US_STATES } from "@/lib/us-states";
 
 type AnyField = Profile[ProfileKey];
 type Patch = { value?: unknown; complete?: boolean };
@@ -77,6 +78,10 @@ export function FieldEditor({ name, field, onChange }: { name: ProfileKey; field
       );
     case "visaNeeds":
       return <Checks legend="Visa support you need" options={VISA_NEEDS} value={items} onChange={set} exclusive="none" />;
+    case "visaEligibility":
+      return <Checks legend="Visas you qualify for" options={VISA_ROUTES} value={items} onChange={set} />;
+    case "tentativeStates":
+      return null; // Answered one place at a time on its own card.
     case "employmentTypes":
       return <WorkTypes value={items} onChange={set} />;
     case "preferredStates": {
@@ -108,13 +113,15 @@ export function FieldEditor({ name, field, onChange }: { name: ProfileKey; field
         <>
           <Rows
             items={items as { discipline: string; status: string }[]}
-            blank={{ discipline: "Internal Medicine", status: "certified" }}
+            blank={{ discipline: "", status: "" }}
+            isComplete={(b) => !!b.discipline && !!b.status}
             addLabel="Add a board"
+            confirmLabel="Confirm board"
             onChange={set}
             render={(b, edit) => (
               <>
-                <Select label="Board" value={b.discipline} options={BOARD_DISCIPLINES} onChange={(discipline) => edit({ ...b, discipline })} />
-                <Select label="Status" value={b.status} options={BOARD_STATUSES} onChange={(status) => edit({ ...b, status })} />
+                <Select label="Board" value={b.discipline} options={BOARD_DISCIPLINES} placeholder={b.discipline ? undefined : "Choose a board"} onChange={(discipline) => edit({ ...b, discipline })} />
+                <Select label="Status" value={b.status} options={BOARD_STATUSES} placeholder={b.status ? undefined : "Choose a status"} onChange={(status) => edit({ ...b, status })} />
               </>
             )}
           />
@@ -126,13 +133,15 @@ export function FieldEditor({ name, field, onChange }: { name: ProfileKey; field
         <>
           <Rows
             items={items as { state: string; status: string }[]}
-            blank={{ state: "NY", status: "active" }}
+            blank={{ state: "", status: "" }}
+            isComplete={(l) => !!l.state && !!l.status}
             addLabel="Add a licence"
+            confirmLabel="Confirm licence"
             onChange={set}
             render={(l, edit) => (
               <>
-                <Select label="State" value={l.state} options={US_STATES} onChange={(state) => edit({ ...l, state })} />
-                <Select label="Status" value={l.status} options={LICENCE_STATUSES} labels={LICENCE_LABELS} onChange={(status) => edit({ ...l, status })} />
+                <Select label="State" value={l.state} options={US_STATES} labels={STATE_NAMES} placeholder={l.state ? undefined : "Choose a state"} onChange={(state) => edit({ ...l, state })} />
+                <Select label="Status" value={l.status} options={LICENCE_STATUSES} labels={LICENCE_LABELS} placeholder={l.status ? undefined : "Choose a status"} onChange={(status) => edit({ ...l, status })} />
               </>
             )}
           />
@@ -143,8 +152,10 @@ export function FieldEditor({ name, field, onChange }: { name: ProfileKey; field
       return (
         <Rows
           items={items as Role[]}
-          blank={{ title: "New role", kind: "attending", specialty: "Internal Medicine", focus: null, start: null, end: null }}
+          blank={{ title: "", kind: "" as Role["kind"], specialty: "" as Role["specialty"], focus: null, start: null, end: null }}
+          isComplete={(r) => !!r.title.trim() && !!r.kind && !!r.specialty}
           addLabel="Add a role"
+          confirmLabel="Confirm role"
           onChange={set}
           render={(r, edit) => (
             <>
@@ -152,8 +163,8 @@ export function FieldEditor({ name, field, onChange }: { name: ProfileKey; field
                 <span className="text-muted">Title</span>
                 <input className="input" value={r.title} onChange={(e) => edit({ ...r, title: e.target.value })} />
               </label>
-              <Select label="Type" value={r.kind} options={["attending", "training", "other"]} onChange={(kind) => edit({ ...r, kind: kind as Role["kind"] })} />
-              <Select label="Specialty" value={r.specialty} options={SPECIALTIES} onChange={(s) => edit({ ...r, specialty: s as Role["specialty"] })} />
+              <Select label="Type" value={r.kind} options={["attending", "training", "other"]} placeholder={r.kind ? undefined : "Choose a type"} onChange={(kind) => edit({ ...r, kind: kind as Role["kind"] })} />
+              <Select label="Specialty" value={r.specialty} options={SPECIALTIES} placeholder={r.specialty ? undefined : "Choose a specialty"} onChange={(s) => edit({ ...r, specialty: s as Role["specialty"] })} />
               <Select
                 label="Focus"
                 value={r.focus ?? ""}
@@ -305,12 +316,16 @@ function TextList({ label, items, onChange }: { label: string; items: string[]; 
 
 function Rows<T>(props: {
   items: T[];
+  /** Starts empty. Nothing is added to the profile until it is filled in and confirmed. */
   blank: T;
+  isComplete: (item: T) => boolean;
   addLabel: string;
+  confirmLabel: string;
   onChange: (v: T[] | null) => void;
   render: (item: T, edit: (v: T) => void) => React.ReactNode;
 }) {
   const { items, onChange } = props;
+  const [adding, setAdding] = useState<T | null>(null);
   // Stable ids, so removing a row never moves typed text into its neighbour.
   const [ids, setIds] = useState(() => items.map(() => crypto.randomUUID() as string));
   return (
@@ -330,16 +345,32 @@ function Rows<T>(props: {
           </button>
         </div>
       ))}
-      <button
-        type="button"
-        className="btn btn-quiet justify-self-start"
-        onClick={() => {
-          setIds([...ids, crypto.randomUUID()]);
-          onChange([...items, props.blank]);
-        }}
-      >
-        {props.addLabel}
-      </button>
+      {adding ? (
+        <div className="grid items-end gap-3 sm:grid-cols-2">
+          {props.render(adding, setAdding)}
+          <div className="flex flex-wrap gap-3 sm:col-span-2">
+            <button
+              type="button"
+              className="btn btn-primary"
+              disabled={!props.isComplete(adding)}
+              onClick={() => {
+                setIds([...ids, crypto.randomUUID()]);
+                onChange([...items, adding]);
+                setAdding(null);
+              }}
+            >
+              {props.confirmLabel}
+            </button>
+            <button type="button" className="btn btn-quiet" onClick={() => setAdding(null)}>
+              Cancel
+            </button>
+          </div>
+        </div>
+      ) : (
+        <button type="button" className="btn btn-quiet justify-self-start" onClick={() => setAdding(props.blank)}>
+          {props.addLabel}
+        </button>
+      )}
     </div>
   );
 }

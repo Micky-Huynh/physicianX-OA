@@ -18,6 +18,8 @@ export const BOARD_DISCIPLINES = [
 export const BOARD_STATUSES = ["certified", "eligible", "neither"] as const;
 export const LICENCE_STATUSES = ["active", "pending", "eligible", "inactive"] as const;
 export const VISA_NEEDS = ["none", "h1b", "j1Waiver", "tn"] as const;
+/** Visas a CV can say someone qualifies for. Never treated as a need for employer support. */
+export const VISA_ROUTES = ["h1b", "j1Waiver", "tn"] as const;
 export const EMPLOYMENT_TYPES = ["full_time", "part_time", "locum_tenens"] as const;
 
 /** "No preference" is a real answer, distinct from not having answered. */
@@ -63,7 +65,10 @@ export const profileSchema = z.object({
   skills: field(z.array(z.string().min(1))),
   languages: field(z.array(z.string().min(1))),
   visaNeeds: field(z.array(z.enum(VISA_NEEDS))),
+  visaEligibility: field(z.array(z.enum(VISA_ROUTES))),
   preferredStates: field(z.array(z.union([stateCode, z.literal(ANY)]))),
+  /** Places the CV mentions as a "maybe". Not a preference until the physician says so. */
+  tentativeStates: field(z.array(stateCode)),
   employmentTypes: field(z.array(z.union([z.enum(EMPLOYMENT_TYPES), z.literal(ANY)]))),
 });
 

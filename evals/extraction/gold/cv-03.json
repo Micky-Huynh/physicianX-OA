@@ -1,14 +1,18 @@
 {
   "id": "cv-03",
-  "version": 1,
+  "version": 2,
   "claims": [
     {
       "match": [
         "specialty:Emergency Medicine"
       ],
       "evidence": [
-        "Emergency Medicine",
-        "Emergency Department"
+        [
+          "Emergency Medicine"
+        ],
+        [
+          "Emergency Department"
+        ]
       ]
     },
     {
@@ -17,8 +21,10 @@
         "experience:training|Emergency Medicine|2024-07|2027-06"
       ],
       "evidence": [
-        "Emergency Medicine Residency",
-        "July 2024 - June 2027"
+        [
+          "Emergency Medicine Residency",
+          "July 2024 - June 2027"
+        ]
       ]
     },
     {
@@ -26,7 +32,9 @@
         "skills:trauma"
       ],
       "evidence": [
-        "trauma"
+        [
+          "trauma"
+        ]
       ]
     },
     {
@@ -34,7 +42,9 @@
         "skills:airway management"
       ],
       "evidence": [
-        "airway"
+        [
+          "airway"
+        ]
       ]
     },
     {
@@ -42,7 +52,9 @@
         "skills:fast exam"
       ],
       "evidence": [
-        "FAST"
+        [
+          "FAST"
+        ]
       ]
     },
     {
@@ -50,7 +62,9 @@
         "skills:procedural sedation"
       ],
       "evidence": [
-        "procedural sedation"
+        [
+          "procedural sedation"
+        ]
       ]
     },
     {
@@ -58,7 +72,9 @@
         "skills:teaching"
       ],
       "evidence": [
-        "teaching"
+        [
+          "teaching"
+        ]
       ]
     }
   ],
@@ -74,7 +90,9 @@
     "fellowships",
     "subspecialties",
     "employmentTypes",
-    "preferredStates"
+    "preferredStates",
+    "visaEligibility",
+    "tentativeStates"
   ],
   "onlyIfFlagged": [
     {
@@ -89,5 +107,6 @@
   "notRepresentable": [
     "PGY-3",
     "Northeast as a tentative region (only as a review note)"
-  ]
+  ],
+  "never": []
 }

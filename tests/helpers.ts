@@ -17,7 +17,7 @@ export function makeProfile(values: Values): Profile {
   };
   const keys: (keyof Profile)[] = [
     "specialty", "subspecialties", "fellowships", "boards", "licences", "experience",
-    "skills", "languages", "visaNeeds", "preferredStates", "employmentTypes",
+    "skills", "languages", "visaNeeds", "visaEligibility", "preferredStates", "tentativeStates", "employmentTypes",
   ];
   return Object.fromEntries(keys.map((k) => [k, f(k)])) as unknown as Profile;
 }
@@ -45,6 +45,6 @@ export function emptyDraft(): Draft {
   return {
     isPhysicianCv: true,
     specialty: s(), subspecialties: s(), fellowships: s(), boards: s(), licences: s(), experience: s(),
-    skills: s(), languages: s(), visaNeeds: s(), preferredStates: s(), employmentTypes: s(),
+    skills: s(), languages: s(), visaNeeds: s(), visaEligibility: s(), preferredStates: s(), tentativeStates: s(), employmentTypes: s(),
   };
 }

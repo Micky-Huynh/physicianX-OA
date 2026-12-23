@@ -1,13 +1,15 @@
 {
   "id": "cv-01",
-  "version": 1,
+  "version": 2,
   "claims": [
     {
       "match": [
         "specialty:Cardiology"
       ],
       "evidence": [
-        "cardiolog"
+        [
+          "cardiolog"
+        ]
       ]
     },
     {
@@ -15,7 +17,9 @@
         "subspecialties:Noninvasive Cardiology"
       ],
       "evidence": [
-        "noninvasive cardiolog"
+        [
+          "noninvasive cardiolog"
+        ]
       ]
     },
     {
@@ -23,7 +27,9 @@
         "fellowships:Cardiovascular Disease"
       ],
       "evidence": [
-        "Fellowship, Cardiology"
+        [
+          "Fellowship, Cardiology"
+        ]
       ]
     },
     {
@@ -31,7 +37,9 @@
         "boards:Cardiovascular Disease|certified"
       ],
       "evidence": [
-        "American Board of Internal Medicine, Cardiovascular Disease"
+        [
+          "American Board of Internal Medicine, Cardiovascular Disease"
+        ]
       ]
     },
     {
@@ -39,7 +47,9 @@
         "licences:NY|active"
       ],
       "evidence": [
-        "New York State physician license, active"
+        [
+          "New York State physician license, active"
+        ]
       ]
     },
     {
@@ -47,8 +57,10 @@
         "experience:attending|Cardiology|2021-07|current"
       ],
       "evidence": [
-        "Staff Cardiologist",
-        "July 2021 - Present"
+        [
+          "Staff Cardiologist",
+          "July 2021 - Present"
+        ]
       ]
     },
     {
@@ -56,8 +68,10 @@
         "experience:training|Cardiology|2020-07|2021-06"
       ],
       "evidence": [
-        "Advanced Fellowship, Echocardiography",
-        "July 2020 - June 2021"
+        [
+          "Advanced Fellowship, Echocardiography",
+          "July 2020 - June 2021"
+        ]
       ]
     },
     {
@@ -65,8 +79,10 @@
         "experience:training|Cardiology|2017-07|2020-06"
       ],
       "evidence": [
-        "Fellowship, Cardiology",
-        "July 2017 - June 2020"
+        [
+          "Fellowship, Cardiology",
+          "July 2017 - June 2020"
+        ]
       ]
     },
     {
@@ -74,8 +90,10 @@
         "experience:training|Internal Medicine|2014-07|2017-06"
       ],
       "evidence": [
-        "Residency, Internal Medicine",
-        "July 2014 - June 2017"
+        [
+          "Residency, Internal Medicine",
+          "July 2014 - June 2017"
+        ]
       ]
     },
     {
@@ -83,7 +101,9 @@
         "skills:transthoracic echocardiography"
       ],
       "evidence": [
-        "Transthoracic"
+        [
+          "Transthoracic"
+        ]
       ]
     },
     {
@@ -91,7 +111,9 @@
         "skills:transesophageal echocardiography"
       ],
       "evidence": [
-        "Transesophageal"
+        [
+          "Transesophageal"
+        ]
       ]
     },
     {
@@ -99,7 +121,9 @@
         "skills:stress echocardiography"
       ],
       "evidence": [
-        "Stress echocardiography"
+        [
+          "Stress echocardiography"
+        ]
       ]
     },
     {
@@ -107,7 +131,9 @@
         "skills:stress testing"
       ],
       "evidence": [
-        "exercise stress testing"
+        [
+          "exercise stress testing"
+        ]
       ]
     },
     {
@@ -115,7 +141,9 @@
         "skills:cardioversion"
       ],
       "evidence": [
-        "cardioversion"
+        [
+          "cardioversion"
+        ]
       ]
     },
     {
@@ -123,7 +151,9 @@
         "skills:temporary transvenous pacing"
       ],
       "evidence": [
-        "Temporary transvenous pacemaker"
+        [
+          "Temporary transvenous pacemaker"
+        ]
       ]
     },
     {
@@ -131,7 +161,9 @@
         "languages:english"
       ],
       "evidence": [
-        "English"
+        [
+          "English"
+        ]
       ]
     },
     {
@@ -139,15 +171,19 @@
         "languages:french"
       ],
       "evidence": [
-        "French"
+        [
+          "French"
+        ]
       ]
     },
     {
       "match": [
-        "visaNeeds:tn"
+        "visaEligibility:tn"
       ],
       "evidence": [
-        "TN status"
+        [
+          "TN status"
+        ]
       ]
     },
     {
@@ -155,7 +191,9 @@
         "preferredStates:NY"
       ],
       "evidence": [
-        "New York"
+        [
+          "New York"
+        ]
       ]
     },
     {
@@ -163,7 +201,9 @@
         "preferredStates:MA"
       ],
       "evidence": [
-        "Massachusetts"
+        [
+          "Massachusetts"
+        ]
       ]
     },
     {
@@ -171,7 +211,9 @@
         "employmentTypes:full_time"
       ],
       "evidence": [
-        "full-time"
+        [
+          "Seeking a full-time"
+        ]
       ]
     },
     {
@@ -179,7 +221,9 @@
         "employmentTypes:locum_tenens"
       ],
       "evidence": [
-        "locum"
+        [
+          "Seeking a full-time or locum"
+        ]
       ]
     }
   ],
@@ -188,14 +232,11 @@
     "boards:Other\\|(certified|eligible)",
     "skills:(teaching|heart failure|noninvasive cardiology|consults|echocardiography|quality improvement)"
   ],
-  "unknown": [],
-  "onlyIfFlagged": [
-    {
-      "claim": "visaNeeds:tn",
-      "critical": true,
-      "reason": "TN eligibility is stated, but whether employer support is needed is not"
-    }
+  "unknown": [
+    "visaNeeds",
+    "tentativeStates"
   ],
+  "onlyIfFlagged": [],
   "mustFlag": [],
   "attendingRoles": 1,
   "trainingRolesAtLeast": 3,
@@ -204,7 +245,12 @@
     "Ontario as a preferred location",
     "FRCPC Internal Medicine and Cardiology",
     "ASCeXAM as its own credential",
-    "Language proficiency",
-    "TN eligibility as distinct from a TN support need"
+    "Language proficiency"
+  ],
+  "never": [
+    {
+      "claim": "visaNeeds:tn",
+      "reason": "TN eligibility is stated, a need for employer support is not"
+    }
   ]
 }

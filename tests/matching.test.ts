@@ -130,9 +130,51 @@ describe("experience and skills", () => {
 
 it("score always equals its own breakdown", () => {
   for (const r of matchAll(camille(), jobs, on)) {
-    const total = r.criteria.reduce((s, c) => s + c.weight, 0);
-    const earned = r.criteria.reduce((s, c) => s + c.weight * c.earned, 0);
+    const counted = r.criteria.filter((c) => c.counted);
+    const total = counted.reduce((s, c) => s + c.weight, 0);
+    const earned = counted.reduce((s, c) => s + c.weight * c.earned, 0);
     expect(r.score).toBe(Math.round((100 * earned) / total));
     for (const c of r.criteria) expect(c.earned).toBeLessThanOrEqual(c.assessed);
   }
+});
+
+describe("unanswered preferences", () => {
+  // job-004: specialty 35, focus 15, skills 15, location 10, work type 5, Spanish 5. No years required.
+  const base = { specialty: "Internal Medicine", subspecialties: ["Hospital Medicine"], languages: ["Spanish"] } as const;
+  const at = (over: Parameters<typeof makeProfile>[0]) =>
+    get(makeProfile({ specialty: base.specialty, subspecialties: [...base.subspecialties], languages: [...base.languages], ...over }), "job-004");
+
+  it.each([
+    ["both unanswered", {}, 55 / 70, 55 / 85],
+    ["both match", { preferredStates: ["FL"], employmentTypes: ["full_time"] }, 70 / 85, 70 / 85],
+    ["both conflict", { preferredStates: ["NY"], employmentTypes: ["locum_tenens"] }, 55 / 85, 70 / 85],
+    ["location conflicts, work type unanswered", { preferredStates: ["NY"] }, 55 / 80, 65 / 85],
+  ] as [string, Parameters<typeof makeProfile>[0], number, number][])("%s", (_, over, score, coverage) => {
+    const r = at(over);
+    expect(r.score).toBe(Math.round(100 * score));
+    expect(r.coverage).toBe(Math.round(100 * coverage));
+  });
+
+  it("leaves a tentative place out until it is confirmed", () => {
+    const p = makeProfile({ specialty: "Internal Medicine", preferredStates: ["NJ"], tentativeStates: ["FL"] });
+    p.tentativeStates.state = "needs_review";
+    expect(get(p, "job-004").criteria.find((c) => c.key === "state")).toMatchObject({ counted: false, earned: 0, assessed: 0 });
+    expect(get(p, "job-005").criteria.find((c) => c.key === "state")).toMatchObject({ counted: true, earned: 0, assessed: 1 });
+  });
+
+  it("still asks for unknown licences, boards and visas", () => {
+    const r = get(makeProfile({ specialty: "Internal Medicine" }), "job-005");
+    expect(r.status).toBe("needs_confirmation");
+    for (const key of ["board", "licence", "visa", "experience"]) expect(r.requirements.find((q) => q.key === key)?.verdict).toBe("unknown");
+  });
+});
+
+it("asks about TN support when only eligibility is known, and blocks once the need is confirmed", () => {
+  const p = camille();
+  p.visaEligibility = { ...p.visaNeeds, value: ["tn"] };
+  p.visaNeeds = { ...p.visaNeeds, value: null, state: "unknown" };
+  expect(req(p, "job-001", "visa")).toMatchObject({ verdict: "unknown", tag: "TN" });
+  expect(get(p, "job-001").status).toBe("needs_confirmation");
+  p.visaNeeds = { ...p.visaNeeds, value: ["tn"], state: "confirmed" };
+  expect(req(p, "job-001", "visa")).toMatchObject({ verdict: "unmet", tag: "TN" });
 });

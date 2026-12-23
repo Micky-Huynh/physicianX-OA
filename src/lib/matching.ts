@@ -1,7 +1,7 @@
 import { policies, type Job } from "./jobs";
 import { ANY, usable, type Profile, type ProfileKey, type Role } from "./profile";
 
-export const POLICY_VERSION = "1";
+export const POLICY_VERSION = "2";
 
 export type Verdict = "met" | "unmet" | "unknown";
 export type MatchStatus = "listed_requirements_met" | "needs_confirmation" | "gap";
@@ -24,6 +24,8 @@ export interface Criterion {
   earned: number;
   /** Fraction of the weight we could judge either way. */
   assessed: number;
+  /** False while an optional preference is unanswered. It then has no effect on the score, only on coverage. */
+  counted: boolean;
   reason: string;
 }
 
@@ -142,6 +144,7 @@ function listCriterion(
     ...base,
     earned: found.length / wanted.length,
     assessed: held && complete ? 1 : found.length / wanted.length,
+    counted: true,
     reason: parts.join(" "),
   };
 }
@@ -170,6 +173,7 @@ export function matchJob(profile: Profile, job: Job, opts: MatchOptions): MatchR
     weight: 35,
     earned: specialtyVerdict === "met" ? 1 : 0,
     assessed: specialty ? 1 : 0,
+    counted: true,
     reason: specialtyReason,
   });
 
@@ -184,6 +188,7 @@ export function matchJob(profile: Profile, job: Job, opts: MatchOptions): MatchR
       weight: 15,
       earned: hit ? 1 : 0,
       assessed: known ? 1 : 0,
+      counted: true,
       reason: hit
         ? `Your practice focus is ${job.subspecialty}.`
         : known
@@ -221,6 +226,7 @@ export function matchJob(profile: Profile, job: Job, opts: MatchOptions): MatchR
       weight: 5,
       earned: board === "met" ? 1 : 0,
       assessed: board === "unknown" ? 0 : 1,
+      counted: true,
       reason: boardReason,
     });
   } else {
@@ -262,12 +268,17 @@ export function matchJob(profile: Profile, job: Job, opts: MatchOptions): MatchR
   const stated = usable(profile.visaNeeds);
   if (!stated || !stated.length) {
     const offersAll = Object.values(job.visaSponsorship).every(Boolean);
+    const tnOnly = !offersAll && !!usable(profile.visaEligibility)?.includes("tn");
     requirements.push({
       key: "visa",
       field: "visaNeeds",
       verdict: offersAll ? "met" : "unknown",
-      reason: offersAll ? "Offers H-1B, J-1 waiver and TN support." : "Tell us whether you need visa support.",
-      tag: offersAll ? undefined : "Visa",
+      reason: offersAll
+        ? "Offers H-1B, J-1 waiver and TN support."
+        : tnOnly
+          ? `You're eligible for TN status. Confirm if you need an employer to support it; this job ${job.visaSponsorship.tn ? "does" : "doesn't"}.`
+          : "Tell us whether you need visa support.",
+      tag: offersAll ? undefined : tnOnly ? "TN" : "Visa",
     });
   } else {
     const needs = stated.filter((v): v is Visa => v !== "none" && (v !== "tn" || opts.applyTn));
@@ -339,6 +350,7 @@ export function matchJob(profile: Profile, job: Job, opts: MatchOptions): MatchR
       weight: 15,
       earned,
       assessed: verdict === "unknown" ? earned : 1,
+      counted: true,
       reason,
     });
   }
@@ -358,11 +370,12 @@ export function matchJob(profile: Profile, job: Job, opts: MatchOptions): MatchR
     );
   }
 
-  // Preferences: stating any preference is a complete answer.
+  // Preferences: stating any preference is a complete answer. Until then they are left out of the score.
   const states = usable(profile.preferredStates);
   if (!states?.includes(ANY)) {
-    const known = !!states?.length;
     const hit = !!states?.includes(job.location.state);
+    const maybe = !hit && !!profile.tentativeStates.value?.includes(job.location.state);
+    const known = !!states?.length && !maybe;
     criteria.push({
       key: "state",
       field: "preferredStates",
@@ -370,11 +383,14 @@ export function matchJob(profile: Profile, job: Job, opts: MatchOptions): MatchR
       weight: 10,
       earned: hit ? 1 : 0,
       assessed: known ? 1 : 0,
-      reason: !known
-        ? "Add the states you'd consider."
-        : hit
-          ? `${job.location.state} is one of your preferred states.`
-          : `${job.location.state} isn't one of your preferred states.`,
+      counted: known,
+      reason: maybe
+        ? `Your CV mentions ${job.location.state} as a maybe. Confirm if you'd work there.`
+        : !known
+          ? "Add the states you'd consider."
+          : hit
+            ? `${job.location.state} is one of your preferred states.`
+            : `${job.location.state} isn't one of your preferred states.`,
     });
   }
   const types = usable(profile.employmentTypes);
@@ -389,6 +405,7 @@ export function matchJob(profile: Profile, job: Job, opts: MatchOptions): MatchR
       weight: 5,
       earned: hit ? 1 : 0,
       assessed: known ? 1 : 0,
+      counted: known,
       reason: !known
         ? "Add the work types you want."
         : hit
@@ -411,8 +428,8 @@ export function matchJob(profile: Profile, job: Job, opts: MatchOptions): MatchR
     );
   }
 
-  const applicable = criteria.reduce((s, c) => s + c.weight, 0);
-  const sum = (k: "earned" | "assessed") => criteria.reduce((s, c) => s + c.weight * c[k], 0);
+  const total = (of: Criterion[], share: (c: Criterion) => number) => of.reduce((s, c) => s + c.weight * share(c), 0);
+  const counted = criteria.filter((c) => c.counted);
   return {
     jobId: job.id,
     status: requirements.some((r) => r.verdict === "unmet")
@@ -420,8 +437,9 @@ export function matchJob(profile: Profile, job: Job, opts: MatchOptions): MatchR
       : requirements.some((r) => r.verdict === "unknown")
         ? "needs_confirmation"
         : "listed_requirements_met",
-    score: Math.round((100 * sum("earned")) / applicable),
-    coverage: Math.round((100 * sum("assessed")) / applicable),
+    score: Math.round((100 * total(counted, (c) => c.earned)) / total(counted, () => 1)),
+    // Over every criterion, so a score built on few answers still shows as thin.
+    coverage: Math.round((100 * total(criteria, (c) => c.assessed)) / total(criteria, () => 1)),
     requirements,
     criteria,
     note: policy.note,

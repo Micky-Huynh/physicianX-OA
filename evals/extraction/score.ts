@@ -11,14 +11,19 @@ const fieldKey = z.enum(Object.keys(profileSchema.shape) as [ProfileKey, ...Prof
 export const goldSchema = z.object({
   id: z.string(),
   version: z.number(),
-  /** Facts the CV states. `match` lists equally correct forms; `evidence` lists text that supports the fact. */
-  claims: z.array(z.object({ match: z.array(z.string()).min(1), evidence: z.array(z.string()).min(1) })),
+  /**
+   * Facts the CV states. `match` lists equally correct forms. `evidence` lists alternatives; each is a set of
+   * excerpts that must all be cited, so a role needs its title and its dates.
+   */
+  claims: z.array(z.object({ match: z.array(z.string()).min(1), evidence: z.array(z.array(z.string()).min(1)).min(1) })),
   /** Regexes for claims that are supported but not required. They score neither way. */
   optional: z.array(z.string()),
   /** Fields the CV leaves unanswered. The value must stay empty. */
   unknown: z.array(fieldKey),
   /** Claims that may only appear if the field is flagged for review. */
   onlyIfFlagged: z.array(z.object({ claim: z.string(), critical: z.boolean(), reason: z.string() })),
+  /** Claims the CV does not support, flagged or not. Always critical. */
+  never: z.array(z.object({ claim: z.string(), reason: z.string() })),
   /** Fields that must be flagged for review whatever they contain. */
   mustFlag: z.array(z.object({ field: fieldKey, reason: z.string() })),
   attendingRoles: z.number(),
@@ -53,7 +58,7 @@ export function toClaims(profile: Profile, aliases: Aliases): { field: ProfileKe
     add("experience", `${r.kind}|${r.specialty}|${r.start ?? "unknown"}|${r.end ?? "current"}`);
   for (const s of profile.skills.value ?? []) add("skills", canonicalSkill(s, aliases));
   for (const l of profile.languages.value ?? []) add("languages", words(l));
-  for (const key of ["subspecialties", "fellowships", "visaNeeds", "preferredStates", "employmentTypes"] as const)
+  for (const key of ["subspecialties", "fellowships", "visaNeeds", "visaEligibility", "preferredStates", "tentativeStates", "employmentTypes"] as const)
     for (const v of profile[key].value ?? []) add(key, v);
   return out;
 }
@@ -72,11 +77,18 @@ export function checkQuote(quote: string, sourcePages: string[]): QuoteCheck {
 }
 
 /** Fields where any wrong or missing claim is critical, whatever the average says. */
-const CRITICAL: ProfileKey[] = ["specialty", "boards", "licences", "visaNeeds", "employmentTypes"];
+const CRITICAL: ProfileKey[] = ["specialty", "boards", "licences", "visaNeeds", "visaEligibility", "employmentTypes"];
+
+/** Fields the app fills by moving a claim out of a neighbour, so the neighbour's quotes count too. */
+const SHARED_QUOTES: Partial<Record<ProfileKey, ProfileKey[]>> = {
+  visaEligibility: ["visaNeeds"],
+  preferredStates: ["tentativeStates"],
+  tentativeStates: ["preferredStates"],
+};
 
 export interface Issue {
   field: ProfileKey;
-  kind: "missing" | "wrong" | "unknown_filled" | "state";
+  kind: "missing" | "wrong" | "unknown_filled" | "state" | "evidence";
   expected: string;
   observed: string;
   critical: boolean;
@@ -92,10 +104,12 @@ export interface Score {
   unknownTotal: number;
   evidenced: number;
   evidenceTotal: number;
+  /** Correct critical claims whose evidence is missing, partial or about something else. */
+  criticalUncited: number;
   quotes: Record<QuoteCheck, number>;
   issues: Issue[];
   fieldsFlagged: number;
-  /** Critical values and states in a stable order, for comparing repeats. */
+  /** Every value and every review state in a stable order, for comparing repeats. */
   fingerprint: string;
 }
 
@@ -110,7 +124,7 @@ export function score(gold: Gold, aliases: Aliases, sourcePages: string[], run: 
     });
     return {
       valid: false, tp: 0, fp: 0, fn: gold.claims.length, matched: [], unknownKept: 0, unknownTotal: gold.unknown.length,
-      evidenced: 0, evidenceTotal: 0, quotes, issues, fieldsFlagged: 0, fingerprint: "invalid",
+      evidenced: 0, evidenceTotal: 0, criticalUncited: 0, quotes, issues, fieldsFlagged: 0, fingerprint: "invalid",
     };
   }
 
@@ -122,6 +136,7 @@ export function score(gold: Gold, aliases: Aliases, sourcePages: string[], run: 
   let fp = 0;
   let evidenced = 0;
   let evidenceTotal = 0;
+  let criticalUncited = 0;
 
   for (const { field, claim } of predicted) {
     const i = open.findIndex((c) => c.match.includes(claim));
@@ -141,8 +156,16 @@ export function score(gold: Gold, aliases: Aliases, sourcePages: string[], run: 
     const [expected] = open.splice(i, 1);
     matched.push(expected.match[0]);
     evidenceTotal++;
-    const cited = draft[field].quotes.filter((q) => checkQuote(q, sourcePages) === "verbatim").map(squash);
-    if (expected.evidence.some((e) => cited.some((q) => q.includes(squash(e))))) evidenced++;
+    const cited = [field, ...(SHARED_QUOTES[field] ?? [])]
+      .flatMap((f) => draft[f].quotes)
+      .filter((q) => checkQuote(q, sourcePages) === "verbatim")
+      .map(squash);
+    if (expected.evidence.some((all) => all.every((e) => cited.some((q) => q.includes(squash(e)))))) evidenced++;
+    else {
+      if (CRITICAL.includes(field)) criticalUncited++;
+      // Reported here and gated separately, so it is not also counted as a critical value error.
+      issues.push({ field, kind: "evidence", expected: `${expected.match[0]} citing ${expected.evidence.map((a) => a.join(" + ")).join(" or ")}`, observed: "not fully cited", critical: false });
+    }
   }
   for (const c of open) {
     const field = fieldOf(c.match[0]);
@@ -155,6 +178,9 @@ export function score(gold: Gold, aliases: Aliases, sourcePages: string[], run: 
     if (predicted.some((p) => p.claim === r.claim) && !flagged(field))
       issues.push({ field, kind: "state", expected: `flagged: ${r.reason}`, observed: `${r.claim} as ${profile[field].state}`, critical: r.critical });
   }
+  for (const r of gold.never)
+    if (predicted.some((p) => p.claim === r.claim))
+      issues.push({ field: fieldOf(r.claim), kind: "state", expected: `never: ${r.reason}`, observed: r.claim, critical: true });
   for (const r of gold.mustFlag)
     if (!flagged(r.field))
       issues.push({ field: r.field, kind: "state", expected: `flagged: ${r.reason}`, observed: profile[r.field].state, critical: true });
@@ -184,13 +210,13 @@ export function score(gold: Gold, aliases: Aliases, sourcePages: string[], run: 
     unknownTotal: gold.unknown.length,
     evidenced,
     evidenceTotal,
+    criticalUncited,
     quotes,
     issues,
     fieldsFlagged: states.filter(([, f]) => f.state === "needs_review").length,
     fingerprint: [
-      ...predicted.filter((p) => CRITICAL.includes(p.field)).map((p) => p.claim),
-      ...CRITICAL.map((f) => `${f}=${profile[f].state}`),
-      `attending=${attending}`,
+      ...predicted.map((p) => p.claim),
+      ...states.map(([f, v]) => `${f}=${v.state}`),
     ]
       .sort()
       .join(";"),
