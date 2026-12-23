@@ -9,6 +9,9 @@
     "lint": "eslint",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
+    "cf:build": "opennextjs-cloudflare build && node scripts/remove-local-env.mjs",
+    "cf:preview": "npm run cf:build && opennextjs-cloudflare preview",
+    "cf:deploy": "npm run cf:build && opennextjs-cloudflare deploy",
     "eval:extraction": "vitest run evals && node evals/extraction/cli.mjs report",
     "eval:extraction:live": "node evals/extraction/cli.mjs live"
   },
@@ -27,6 +30,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@opennextjs/cloudflare": "^1.21.2",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^24.19.5",
     "@types/react": "^19",
@@ -35,6 +39,7 @@
     "eslint-config-next": "16.5.3",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
   }
 }

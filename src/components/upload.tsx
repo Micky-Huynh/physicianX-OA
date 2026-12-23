@@ -63,7 +63,7 @@ export function Upload({ cvs, busy, onAdd, onRetry, onRead, onOpen, onRemove, on
     <section>
       <div className="glow -mx-4 rounded-b-3xl px-4 pt-12 pb-12 text-center sm:mx-0 sm:pt-20 sm:pb-16">
         <TypedHeadline stopped={busy} />
-        <p className="mx-auto mt-5 max-w-lg text-lg text-balance text-white/85">Add your CV and see which of 12 jobs fit you, and why.</p>
+        <p className="mx-auto mt-5 max-w-lg text-lg text-balance text-white/85">Add your CV and see what fits you, and why.</p>
 
         <div
           onDragOver={(e) => {

@@ -10,7 +10,11 @@ physicianx-site-map
 .env.*
 !.env.example
 
+.dev.vars*
+
 # Build output and dependencies
+.open-next/
+.wrangler/
 node_modules/
 .next/
 coverage/

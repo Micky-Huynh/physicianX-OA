@@ -29,6 +29,27 @@ The match % adds up points for specialty (35), practice focus (15), experience (
 
 Confirming a profile saves all 12 matches to `saved-matches/`, one JSON file per CV: rank, score, status, tags, comments, requirement checks and the points breakdown. Updating the profile or the TN switch replaces that file. **Download JSON** gives you the same data. The folder is gitignored because the reasons and file names can reveal details about a physician.
 
+On Cloudflare the same JSON goes to private KV storage and is deleted after 7 days.
+
+## Deploy to Cloudflare
+
+The app runs on Cloudflare Workers through OpenNext. Use the Workers Paid plan: reading a PDF took 6 to 57 ms of CPU here, and the free plan allows 10 ms per request.
+
+```bash
+npx wrangler login
+npx wrangler secret put GEMINI_API_KEY
+npm run cf:deploy
+```
+
+Anyone with the link can use the site. The first deploy creates the KV storage. `INTERFAZE_API_KEY` is optional and set the same way.
+
+To try it locally first, put `GEMINI_API_KEY` in `.dev.vars`, then run `npm run cf:preview`.
+
+- **Daily limit:** about 200 CV reads across the whole site, to protect the Gemini quota. Change it in `cloudflare/guard.ts`.
+- **Limits per visitor:** 10 CVs and 30 saves a minute, counted separately in each Cloudflare location.
+- **Requests:** posts from other sites and oversized files are refused before the app runs. Security headers are set on every page and API response.
+- **Keys:** always deploy with `npm run cf:deploy`. OpenNext copies `.env.local` into its build, and this command removes it and checks that no local key is left.
+
 ## Code map
 
 | Path | Purpose |
@@ -42,6 +63,7 @@ Confirming a profile saves all 12 matches to `saved-matches/`, one JSON file per
 | `src/lib/analytics.ts` | The three events and their allowed properties |
 | `src/lib/match-export.ts` | Format of the saved JSON |
 | `src/components/` | Upload, review and results screens |
+| `cloudflare/` | Limits, request checks and security headers for the hosted demo |
 | `src/app/globals.css` | Colours, type and shapes matched to physicianx.com |
 
 ## Analytics
@@ -79,8 +101,7 @@ The seven benchmark physicians in `tests/benchmark.test.ts` were known during de
 
 ## Limits
 
-- Not ready for real CVs. That needs sign-in, provider data agreements, retention and deletion rules, and rate limiting.
+- Not ready for real CVs. That needs sign-in, provider data agreements, and retention and deletion rules. The hosted demo is public, with basic rate limits only.
 - Refreshing the page starts over. Match results stay on disk, but the app doesn't load them back in.
-- Saving writes to local disk, so a serverless host would need a database or file storage instead.
 - Quote checks prove that text is in the CV, not that the AI understood it. The review step covers that gap.
 - Credentials are compared with postings, not verified.

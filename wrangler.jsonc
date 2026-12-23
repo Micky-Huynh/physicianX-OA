@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "physicianx-demo",
+  "main": "cloudflare/worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "physicianx-demo" }],
+  "vars": { "MATCH_STORE": "kv" },
+  // No id: the first deploy creates the storage.
+  "kv_namespaces": [{ "binding": "SAVED_MATCHES" }],
+  // Per visitor IP, counted separately in each Cloudflare location.
+  "ratelimits": [
+    { "name": "EXTRACT_LIMITER", "namespace_id": "4101", "simple": { "limit": 10, "period": 60 } },
+    { "name": "SAVE_LIMITER", "namespace_id": "4102", "simple": { "limit": 30, "period": 60 } }
+  ],
+  // Keeps error messages but not request details.
+  "observability": { "enabled": true, "logs": { "invocation_logs": false } },
+  "preview_urls": false
+}

@@ -1,9 +1,9 @@
 import { mkdtemp, readdir, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 import { buildMatchExport, exportFileName, exportInputSchema, type ExportInput } from "@/lib/match-export";
-import { saveMatches } from "@/server/save-matches";
+import { saveToDisk, saveToKv } from "@/server/save-matches";
 import { camille } from "./helpers";
 
 const input = (over: Partial<ExportInput> = {}): ExportInput => ({
@@ -41,11 +41,25 @@ it("builds file names that cannot leave the folder", () => {
 it("replaces the file for the same CV and leaves no temporary files", async () => {
   const root = await mkdtemp(join(tmpdir(), "matches-"));
   try {
-    const first = await saveMatches(input(), root);
-    expect(await saveMatches(input({ revision: 2 }), root)).toBe(first);
+    const first = await saveToDisk(input(), root);
+    expect(await saveToDisk(input({ revision: 2 }), root)).toBe(first);
     expect(await readdir(join(root, "saved-matches"))).toHaveLength(1);
     expect(JSON.parse(await readFile(join(root, first), "utf8"))).toMatchObject({ profileRevision: 2 });
   } finally {
     await rm(root, { recursive: true });
   }
+});
+
+it("keeps online saves for a week, one per CV, and retries once", async () => {
+  const put = vi.fn().mockRejectedValueOnce(new Error("429")).mockResolvedValue(undefined);
+  await saveToKv(input(), { put }, 0);
+  expect(put).toHaveBeenCalledTimes(2);
+  const [key, value, options] = put.mock.calls[1];
+  expect(key).toBe("saved-matches/11111111-1111-4111-8111-111111111111.json");
+  expect(JSON.parse(value).matches).toHaveLength(12);
+  expect(options).toEqual({ expirationTtl: 604_800 });
+});
+
+it("reports a save that keeps failing", async () => {
+  await expect(saveToKv(input(), { put: vi.fn().mockRejectedValue(new Error("down")) }, 0)).rejects.toThrow("down");
 });
