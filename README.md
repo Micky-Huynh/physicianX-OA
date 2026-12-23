@@ -1,0 +1,66 @@
+# CV to job matches
+
+A physician uploads a CV, checks the profile we draft from it, and sees how all 12 sample jobs fit and why.
+
+## Run it
+
+You need Node 22 or newer and a free [Gemini API key](https://aistudio.google.com/apikey).
+
+```bash
+npm install
+cp .env.example .env.local   # then add your GEMINI_API_KEY
+npm run dev
+```
+
+Open http://127.0.0.1:3000 and upload a PDF from `fixtures/cvs/`. Use synthetic CVs only.
+
+`INTERFAZE_API_KEY` is optional. It adds OCR for scanned CVs and a backup reader if Gemini is down.
+
+## How it works
+
+1. **Read.** The server checks the file, then Gemini returns a structured draft. Scans go through Interfaze OCR first.
+2. **Verify.** Code checks that the AI's quotes appear in the PDF. Unsupported, ambiguous or outdated details are flagged for review.
+3. **Review.** The physician fixes or confirms fields. Anything left flagged counts as unknown, never as a yes or no.
+4. **Match.** Plain code scores each job. The AI never sets a score.
+
+The match % adds up points for specialty (35), practice focus (15), experience (15), skills (15), location (10), work type (5) and languages (5), using only what the job asks for. Licences, boards, visas and required experience are checked separately, so a high % can still have a blocker. The weights are a starting judgment, not fitted to hiring data.
+
+## Code map
+
+| Path | Purpose |
+|---|---|
+| `src/server/` | PDF checks, AI providers and fallback |
+| `src/lib/draft.ts` | Prompt, AI output format and evidence checks |
+| `src/lib/profile.ts` | Profile format |
+| `src/lib/jobs.ts` | How each posting is interpreted. `jobs.json` is unchanged |
+| `src/lib/matching.ts` | Scoring and requirement checks |
+| `src/lib/analytics.ts` | The three events and their allowed properties |
+| `src/components/` | Upload, review and results screens |
+
+## Analytics
+
+Events print to the browser console. None can contain CV content.
+
+| Event | Question it answers |
+|---|---|
+| `extraction_finished` | Are CVs being read, and how fast? |
+| `profile_confirmed` | How much did the physician have to fix? |
+| `match_explanation_opened` | Which matches do people want explained? |
+
+## Checks
+
+```bash
+npm test            # offline, with AI calls faked
+npm run typecheck
+npm run lint
+BASE_URL=http://127.0.0.1:3000 node scripts/live-check.mjs   # real AI calls; needs the dev server running
+```
+
+The seven benchmark physicians in `tests/benchmark.test.ts` were known during development. They catch regressions but don't prove ranking quality.
+
+## Limits
+
+- Not ready for real CVs. That needs sign-in, provider data agreements, retention and deletion rules, and rate limiting.
+- Nothing is saved, so refreshing the page starts over.
+- Quote checks prove that text is in the CV, not that the AI understood it. The review step covers that gap.
+- Credentials are compared with postings, not verified.

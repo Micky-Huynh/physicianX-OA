@@ -174,14 +174,22 @@ export function matchJob(profile: Profile, job: Job, opts: MatchOptions): MatchR
   });
 
   if (job.subspecialty) {
-    criteria.push(
-      listCriterion(
-        { key: "subspecialty", field: "subspecialties", label: "Subspecialty", weight: 15 },
-        [job.subspecialty],
-        usable(profile.subspecialties),
-        profile.subspecialties.complete,
-      ),
-    );
+    const focus = usable(profile.subspecialties);
+    const hit = !!focus?.includes(job.subspecialty);
+    const known = hit || (!!focus && profile.subspecialties.complete);
+    criteria.push({
+      key: "subspecialty",
+      field: "subspecialties",
+      label: "Practice focus",
+      weight: 15,
+      earned: hit ? 1 : 0,
+      assessed: known ? 1 : 0,
+      reason: hit
+        ? `Your practice focus is ${job.subspecialty}.`
+        : known
+          ? `This role focuses on ${job.subspecialty}, which isn't in your profile.`
+          : `Couldn't confirm a focus in ${job.subspecialty}.`,
+    });
   }
 
   // Board

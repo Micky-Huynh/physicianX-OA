@@ -150,7 +150,8 @@ export function toProfile(draft: Draft, pages: string[] | null, asOf: string): P
           specialty: r.specialty,
           focus: r.focus,
           start: validDate(r.start),
-          end: r.isCurrent ? null : validDate(r.end),
+          // A stated end date in the past beats the model calling the role current.
+          end: r.isCurrent && !((validDate(r.end) ?? "9999") < asOf) ? null : validDate(r.end),
         })),
       },
       undatedRole && `The dates for "${undatedRole.title}" weren't clear.`,

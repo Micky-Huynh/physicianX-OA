@@ -52,6 +52,20 @@ describe("review states", () => {
     expect(f.complete).toBe(false);
   });
 
+  it("keeps a past end date even if the model calls the role current", () => {
+    const endOf = (end: string) => {
+      const d = emptyDraft();
+      d.experience = {
+        items: [{ title: "Residency", kind: "training", specialty: "Emergency Medicine", focus: null, start: "2023-07", end, isCurrent: true }],
+        quotes: ["Residency"],
+        uncertain: null,
+      };
+      return toProfile(d, ["Residency"], AS_OF).experience.value![0].end;
+    };
+    expect(endOf("2026-06")).toBe("2026-06");
+    expect(endOf("2027-06")).toBeNull();
+  });
+
   it("flags a role with unusable dates", () => {
     const d = emptyDraft();
     d.experience = {
