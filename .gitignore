@@ -17,3 +17,6 @@ coverage/
 next-env.d.ts
 *.tsbuildinfo
 npm-debug.log*
+
+# Saved match results
+/saved-matches/

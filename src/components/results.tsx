@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { jobs } from "@/lib/jobs";
 import { matchAll, type MatchResult, type MatchStatus, type Requirement } from "@/lib/matching";
 import type { Profile, ProfileKey } from "@/lib/profile";
+import type { CvEntry } from "./upload";
 
 const STATUS: Record<MatchStatus, [string, string]> = {
   listed_requirements_met: ["Meets listed requirements", "text-good"],
@@ -25,11 +26,13 @@ interface Props {
   asOf: string;
   applyTn: boolean;
   onApplyTn: (on: boolean) => void;
+  saved: CvEntry["saved"];
+  onDownload: () => void;
   onOpen: (r: MatchResult, rank: number) => void;
   onEdit: (key?: ProfileKey) => void;
 }
 
-export function Results({ profile, asOf, applyTn, onApplyTn, onOpen, onEdit }: Props) {
+export function Results({ profile, asOf, applyTn, onApplyTn, saved, onDownload, onOpen, onEdit }: Props) {
   const results = useMemo(() => matchAll(profile, jobs, { applyTn, asOf }), [profile, applyTn, asOf]);
   const count = (s: MatchStatus) => results.filter((r) => r.status === s).length;
   const meets = count("listed_requirements_met");
@@ -60,6 +63,19 @@ export function Results({ profile, asOf, applyTn, onApplyTn, onOpen, onEdit }: P
         <button type="button" className="btn btn-quiet" onClick={() => onEdit()}>
           Edit profile
         </button>
+      </div>
+
+      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+        <button type="button" className="btn btn-quiet" onClick={onDownload}>
+          Download JSON
+        </button>
+        <p role="status" className={`min-w-0 break-all ${saved === "failed" ? "text-bad" : "text-muted"}`}>
+          {saved === "failed"
+            ? "We couldn't save these matches. Download them to keep a copy."
+            : saved === "saving"
+              ? "Saving"
+              : saved && `Saved to ${saved.file}`}
+        </p>
       </div>
 
       {needsTn && (

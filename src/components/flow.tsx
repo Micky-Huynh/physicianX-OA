@@ -3,10 +3,11 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { createTracker, durationBucket } from "@/lib/analytics";
+import { buildMatchExport, exportFileName, type ExportInput } from "@/lib/match-export";
 import type { Profile, ProfileKey } from "@/lib/profile";
 import { needsAttention, Review } from "./review";
 import { Results } from "./results";
-import { Upload, type CvEntry } from "./upload";
+import { Upload, type Confirmed, type CvEntry } from "./upload";
 
 type Stage = "upload" | "review" | "results";
 const STAGES: [Stage, string][] = [
@@ -29,6 +30,8 @@ export function Flow() {
   const firstRender = useRef(true);
   // Shared by all CVs, so analytics can tell their revisions apart.
   const revisions = useRef(0);
+  // Saves run one after another, so an older result can never overwrite a newer one.
+  const saves = useRef<Promise<void>>(Promise.resolve());
 
   const active = cvs.find((c) => c.id === activeId);
   const patch = (id: string, change: Partial<CvEntry>) =>
@@ -147,6 +150,40 @@ export function Flow() {
     setCvs((all) => all.map((cv) => (cv.status === "queued" || cv.status === "reading" ? { ...cv, status: "ready" } : cv)));
   }
 
+  const exportInput = (cv: CvEntry, confirmed: Confirmed, applyTn: boolean): ExportInput => ({
+    cvId: cv.id,
+    cvName: cv.file.name,
+    applyTn,
+    ...confirmed,
+  });
+
+  function save(cv: CvEntry, confirmed: Confirmed, applyTn: boolean) {
+    patch(cv.id, { saved: "saving" });
+    saves.current = saves.current.then(async () => {
+      try {
+        const res = await fetch("/api/matches", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(exportInput(cv, confirmed, applyTn)),
+        });
+        if (!res.ok) throw new Error();
+        patch(cv.id, { saved: { file: (await res.json()).file } });
+      } catch {
+        patch(cv.id, { saved: "failed" });
+      }
+    });
+  }
+
+  function download(cv: CvEntry, confirmed: Confirmed) {
+    const data = buildMatchExport(exportInput(cv, confirmed, cv.applyTn), new Date().toISOString());
+    const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = exportFileName({ cvId: cv.id, cvName: cv.file.name });
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
   function confirm() {
     if (!active?.draft || !active.baseline) return;
     const { draft, baseline } = active;
@@ -159,11 +196,9 @@ export function Flow() {
       editedCount: keysOf(draft).filter((k) => JSON.stringify(draft[k].value) !== JSON.stringify(baseline[k].value)).length,
       unresolvedCount: keysOf(draft).filter((k) => needsAttention(k, draft[k].state)).length,
     });
-    patch(active.id, {
-      draft: profile,
-      baseline: profile,
-      confirmed: { profile, revision, asOf: new Date().toISOString().slice(0, 7) },
-    });
+    const confirmed = { profile, revision, asOf: new Date().toISOString().slice(0, 7) };
+    patch(active.id, { draft: profile, baseline: profile, confirmed });
+    save(active, confirmed, active.applyTn);
     go("results");
   }
 
@@ -241,7 +276,12 @@ export function Flow() {
             key={active.id}
             {...active.confirmed}
             applyTn={active.applyTn}
-            onApplyTn={(applyTn) => patch(active.id, { applyTn })}
+            onApplyTn={(applyTn) => {
+              patch(active.id, { applyTn });
+              save(active, active.confirmed!, applyTn);
+            }}
+            saved={active.saved}
+            onDownload={() => download(active, active.confirmed!)}
             onOpen={(r, rank) =>
               track("match_explanation_opened", {
                 revision: active.confirmed!.revision,

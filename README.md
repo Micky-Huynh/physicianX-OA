@@ -25,6 +25,10 @@ Open http://127.0.0.1:3000 and add one or more PDFs from `fixtures/cvs/`. Tick t
 
 The match % adds up points for specialty (35), practice focus (15), experience (15), skills (15), location (10), work type (5) and languages (5), using only what the job asks for. Licences, boards, visas and required experience are checked separately, so a high % can still have a blocker. The weights are a starting judgment, not fitted to hiring data.
 
+## Saved matches
+
+Confirming a profile saves all 12 matches to `saved-matches/`, one JSON file per CV: rank, score, status, tags, comments, requirement checks and the points breakdown. Updating the profile or the TN switch replaces that file. **Download JSON** gives you the same data. The folder is gitignored because the reasons and file names can reveal details about a physician.
+
 ## Code map
 
 | Path | Purpose |
@@ -35,6 +39,7 @@ The match % adds up points for specialty (35), practice focus (15), experience (
 | `src/lib/jobs.ts` | How each posting is interpreted. `jobs.json` is unchanged |
 | `src/lib/matching.ts` | Scoring and requirement checks |
 | `src/lib/analytics.ts` | The three events and their allowed properties |
+| `src/lib/match-export.ts` | Format of the saved JSON |
 | `src/components/` | Upload, review and results screens |
 
 ## Analytics
@@ -61,6 +66,7 @@ The seven benchmark physicians in `tests/benchmark.test.ts` were known during de
 ## Limits
 
 - Not ready for real CVs. That needs sign-in, provider data agreements, retention and deletion rules, and rate limiting.
-- Nothing is saved, so refreshing the page starts over.
+- Refreshing the page starts over. Match results stay on disk, but the app doesn't load them back in.
+- Saving writes to local disk, so a serverless host would need a database or file storage instead.
 - Quote checks prove that text is in the CV, not that the AI understood it. The review step covers that gap.
 - Credentials are compared with postings, not verified.

@@ -22,6 +22,8 @@ export interface CvEntry {
   baseline?: Profile;
   confirmed?: Confirmed;
   applyTn: boolean;
+  /** Where the matches were saved, or that saving failed. */
+  saved?: { file: string } | "saving" | "failed";
 }
 
 interface Props {
@@ -147,8 +149,8 @@ export function Upload(props: Props) {
       )}
 
       <p className="mt-8 max-w-xl text-sm text-muted">
-        This is a demo, so use sample CVs rather than real ones. The CVs you send go to an AI service to be read, and this app
-        doesn&apos;t save them.
+        This is a demo, so use sample CVs rather than real ones. The CVs you send go to an AI service to be read. This app
+        doesn&apos;t save the CVs, but it does save your match results as a JSON file.
       </p>
     </section>
   );
