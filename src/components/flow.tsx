@@ -6,7 +6,7 @@ import { createTracker, durationBucket } from "@/lib/analytics";
 import type { Profile, ProfileKey } from "@/lib/profile";
 import { needsAttention, Review } from "./review";
 import { Results } from "./results";
-import { Upload, type UploadError } from "./upload";
+import { Upload, type CvEntry } from "./upload";
 
 type Stage = "upload" | "review" | "results";
 const STAGES: [Stage, string][] = [
@@ -15,28 +15,28 @@ const STAGES: [Stage, string][] = [
   ["results", "Matches"],
 ];
 
-interface Confirmed {
-  profile: Profile;
-  revision: number;
-  asOf: string;
-}
-
 const keysOf = (p: Profile) => Object.keys(p) as ProfileKey[];
 
 export function Flow() {
   const [stage, setStage] = useState<Stage>("upload");
-  const [draft, setDraft] = useState<Profile | null>(null);
-  const [baseline, setBaseline] = useState<Profile | null>(null);
-  const [confirmed, setConfirmed] = useState<Confirmed | null>(null);
-  const [notice, setNotice] = useState<string>();
+  const [cvs, setCvs] = useState<CvEntry[]>([]);
+  const [activeId, setActiveId] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<UploadError | null>(null);
   const [focusField, setFocusField] = useState<ProfileKey | null>(null);
-  const [applyTn, setApplyTn] = useState(true);
   const [track] = useState(() => createTracker());
   const request = useRef<AbortController | null>(null);
   const main = useRef<HTMLElement>(null);
   const firstRender = useRef(true);
+  // Shared by all CVs, so analytics can tell their revisions apart.
+  const revisions = useRef(0);
+
+  const active = cvs.find((c) => c.id === activeId);
+  const patch = (id: string, change: Partial<CvEntry>) =>
+    setCvs((all) => all.map((c) => (c.id === id ? { ...c, ...change } : c)));
+  const go = (next: Stage, field: ProfileKey | null = null) => {
+    setFocusField(field);
+    setStage(next);
+  };
 
   useEffect(() => {
     if (firstRender.current) {
@@ -53,10 +53,18 @@ export function Flow() {
     }
   }, [stage, focusField]);
 
-  async function upload(file: File) {
-    if (busy) return;
-    const controller = new AbortController();
-    request.current = controller;
+  function add(files: File[]) {
+    const same = (a: File, b: File) => a.name === b.name && a.size === b.size && a.lastModified === b.lastModified;
+    setCvs((all) => [
+      ...all,
+      ...files
+        .filter((f) => !all.some((c) => same(c.file, f)))
+        .map((file): CvEntry => ({ id: crypto.randomUUID(), file, status: "ready", selected: true, applyTn: true })),
+    ]);
+  }
+
+  /** Returns true if the CV was read. */
+  async function read(cv: CvEntry, controller: AbortController): Promise<boolean> {
     const attemptId = crypto.randomUUID();
     const start = performance.now();
     const finish = (outcome: "success" | "partial" | "rejected" | "failed", flaggedCount = 0) =>
@@ -66,39 +74,50 @@ export function Flow() {
         durationBucket: durationBucket(performance.now() - start),
         flaggedCount,
       });
-    setBusy(true);
-    setError(null);
+    patch(cv.id, { status: "reading", error: undefined });
     try {
       const form = new FormData();
-      form.set("cv", file);
+      form.set("cv", cv.file);
       const res = await fetch("/api/extract", { method: "POST", body: form, signal: controller.signal });
       const body = await res.json();
-      // A cancelled or superseded read must never replace newer work.
-      if (request.current !== controller) return;
+      // A cancelled read must never replace newer work.
+      if (request.current !== controller) return false;
       if (!res.ok) {
         finish(body.error.retryable ? "failed" : "rejected");
-        setError(body.error);
-        return;
+        // Leave it ticked only if sending the same file again could work.
+        patch(cv.id, { status: "ready", error: body.error.message, selected: body.error.retryable });
+        return false;
       }
       const profile = body.profile as Profile;
       finish(body.notice ? "partial" : "success", keysOf(profile).filter((k) => profile[k].state === "needs_review").length);
-      setDraft(profile);
-      setBaseline(profile);
-      setConfirmed(null);
-      setNotice(body.notice);
-      setApplyTn(true);
-      setFocusField(null);
-      setStage("review");
+      patch(cv.id, { status: "read", draft: profile, baseline: profile, notice: body.notice });
+      return true;
     } catch {
-      if (request.current !== controller) return;
+      if (request.current !== controller) return false;
       finish("failed");
-      setError({ message: "We couldn't reach the server. Check your connection and try again.", retryable: true });
-    } finally {
-      if (request.current === controller) {
-        request.current = null;
-        setBusy(false);
-      }
+      patch(cv.id, { status: "ready", error: "We couldn't reach the server. Check your connection and try again." });
+      return false;
     }
+  }
+
+  async function send() {
+    const batch = cvs.filter((c) => c.status === "ready" && c.selected);
+    if (busy || !batch.length) return;
+    const controller = new AbortController();
+    request.current = controller;
+    setBusy(true);
+    for (const cv of batch) patch(cv.id, { status: "queued", error: undefined });
+    // One at a time, to stay inside free-tier rate limits.
+    const done: string[] = [];
+    for (const cv of batch) {
+      if (await read(cv, controller)) done.push(cv.id);
+      if (request.current !== controller) return;
+    }
+    request.current = null;
+    setBusy(false);
+    if (done.length) setActiveId(done[0]);
+    // With a single CV there is nothing to choose, so go straight to review.
+    if (batch.length === 1 && done.length === 1) go("review");
   }
 
   function cancel() {
@@ -106,31 +125,33 @@ export function Flow() {
     request.current = null;
     c?.abort();
     setBusy(false);
+    setCvs((all) => all.map((cv) => (cv.status === "queued" || cv.status === "reading" ? { ...cv, status: "ready" } : cv)));
   }
 
   function confirm() {
-    if (!draft || !baseline) return;
+    if (!active?.draft || !active.baseline) return;
+    const { draft, baseline } = active;
     // Approving accepts what was read clearly. Flags left open stay unknown to scoring.
     const profile = structuredClone(draft);
     for (const k of keysOf(profile)) if (profile[k].state === "extracted") profile[k].state = "confirmed";
-    const revision = (confirmed?.revision ?? 0) + 1;
+    const revision = ++revisions.current;
     track("profile_confirmed", {
       revision,
       editedCount: keysOf(draft).filter((k) => JSON.stringify(draft[k].value) !== JSON.stringify(baseline[k].value)).length,
       unresolvedCount: keysOf(draft).filter((k) => needsAttention(k, draft[k].state)).length,
     });
-    setDraft(profile);
-    setBaseline(profile);
-    setConfirmed({ profile, revision, asOf: new Date().toISOString().slice(0, 7) });
-    setFocusField(null);
-    setStage("results");
+    patch(active.id, {
+      draft: profile,
+      baseline: profile,
+      confirmed: { profile, revision, asOf: new Date().toISOString().slice(0, 7) },
+    });
+    go("results");
   }
 
   function discard() {
-    if (!confirmed) return;
-    setDraft(confirmed.profile);
-    setFocusField(null);
-    setStage("results");
+    if (!active?.confirmed) return;
+    patch(active.id, { draft: active.confirmed.profile });
+    go("results");
   }
 
   const current = STAGES.findIndex(([s]) => s === stage);
@@ -152,40 +173,61 @@ export function Flow() {
         </ol>
       </header>
       <main ref={main}>
-        {stage === "upload" && <Upload busy={busy} error={error} onFile={upload} onCancel={cancel} />}
-        {stage === "review" && draft && (
-          <Review
-            profile={draft}
-            notice={notice}
-            isUpdate={!!confirmed}
-            hasChanges={!!confirmed && draft !== confirmed.profile}
-            openField={focusField}
-            onChange={(key, f) => setDraft((d) => d && { ...d, [key]: f })}
-            onConfirm={confirm}
-            onDiscard={discard}
-            onStartOver={() => {
-              setFocusField(null);
-              setStage("upload");
+        {stage === "upload" && (
+          <Upload
+            cvs={cvs}
+            activeId={activeId}
+            busy={busy}
+            onAdd={add}
+            onSelect={(id, selected) => patch(id, { selected })}
+            onUse={setActiveId}
+            onRemove={(id) => {
+              setCvs((all) => all.filter((c) => c.id !== id));
+              if (id === activeId) setActiveId(null);
             }}
+            onSend={send}
+            onCancel={cancel}
+            onContinue={() => active && go(active.confirmed && active.draft === active.confirmed.profile ? "results" : "review")}
           />
         )}
-        {stage === "results" && confirmed && (
+        {stage !== "upload" && active && (
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-sm">
+            <p className="min-w-0 break-all text-muted">Using {active.file.name}</p>
+            <button type="button" className="btn btn-quiet" onClick={() => go("upload")}>
+              Change CV
+            </button>
+          </div>
+        )}
+        {stage === "review" && active?.draft && (
+          <Review
+            key={active.id}
+            profile={active.draft}
+            notice={active.notice}
+            isUpdate={!!active.confirmed}
+            hasChanges={!!active.confirmed && active.draft !== active.confirmed.profile}
+            openField={focusField}
+            onChange={(key, f) =>
+              setCvs((all) => all.map((c) => (c.id === active.id && c.draft ? { ...c, draft: { ...c.draft, [key]: f } } : c)))
+            }
+            onConfirm={confirm}
+            onDiscard={discard}
+          />
+        )}
+        {stage === "results" && active?.confirmed && (
           <Results
-            {...confirmed}
-            applyTn={applyTn}
-            onApplyTn={setApplyTn}
+            key={active.id}
+            {...active.confirmed}
+            applyTn={active.applyTn}
+            onApplyTn={(applyTn) => patch(active.id, { applyTn })}
             onOpen={(r, rank) =>
               track("match_explanation_opened", {
-                revision: confirmed.revision,
+                revision: active.confirmed!.revision,
                 syntheticJobId: r.jobId,
                 rank,
                 status: r.status,
               })
             }
-            onEdit={(key) => {
-              setFocusField(key ?? null);
-              setStage("review");
-            }}
+            onEdit={(key) => go("review", key ?? null)}
           />
         )}
       </main>

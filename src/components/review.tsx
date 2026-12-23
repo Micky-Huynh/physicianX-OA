@@ -41,7 +41,6 @@ interface Props {
   onChange: (key: ProfileKey, field: AnyField) => void;
   onConfirm: () => void;
   onDiscard: () => void;
-  onStartOver: () => void;
 }
 
 export function Review(props: Props) {
@@ -93,11 +92,6 @@ export function Review(props: Props) {
         {isUpdate && (
           <button type="button" className="btn btn-quiet" onClick={props.onDiscard}>
             {hasChanges ? "Discard changes" : "Back to matches"}
-          </button>
-        )}
-        {!isUpdate && (
-          <button type="button" className="btn btn-quiet" onClick={props.onStartOver}>
-            Use a different CV
           </button>
         )}
       </div>

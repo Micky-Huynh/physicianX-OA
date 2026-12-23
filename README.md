@@ -12,7 +12,7 @@ cp .env.example .env.local   # then add your GEMINI_API_KEY
 npm run dev
 ```
 
-Open http://127.0.0.1:3000 and upload a PDF from `fixtures/cvs/`. Use synthetic CVs only.
+Open http://127.0.0.1:3000 and add one or more PDFs from `fixtures/cvs/`. Tick the ones to send, then pick which profile to use. Use synthetic CVs only.
 
 `INTERFAZE_API_KEY` is optional. It adds OCR for scanned CVs and a backup reader if Gemini is down.
 
