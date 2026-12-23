@@ -1,6 +1,19 @@
-jobs.json
+/jobs.json
 physicianx-cv-to-profile-starter-pack 2/
 physicianx-cv-to-profile-starter-pack-dev (1).zip
 physicianx-site-map
 
 *.DS_Store
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Build output and dependencies
+node_modules/
+.next/
+coverage/
+next-env.d.ts
+*.tsbuildinfo
+npm-debug.log*
