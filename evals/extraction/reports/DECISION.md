@@ -29,6 +29,15 @@ Both columns use the version 2 scorer.
 - **Repeatability: better in this run,** 5 of 6 groups against 1 of 6. The version 1 drafts showed no such advantage, so treat it as unproven.
 - **Speed: worse,** about 2.6 times slower.
 
+## Version 3 key: role titles and focus
+
+The tables above are version 2 results. Version 3 also checks each role's title and practice focus, on the same 36 recorded runs with no new calls. F1 and critical errors did not change, and the same formats pass.
+
+- **Titles and focuses right:** 108/110 for direct Gemini, 96/96 for Interfaze. One title included the hospital's name, and one fellowship got a focus the CV doesn't give it. Both are training roles, so neither is critical.
+- **Repeatability:** direct Gemini drops from 1 of 6 identical groups to 0 of 6. Interfaze stays at 5 of 6.
+- **Deliberate errors:** 21 of 23 now fail a gate, up from 18. The other two, an unrelated quote for languages and a very short quote for skills, lower the citation count but still pass.
+- **Not caught by any gate:** an invented "Other" board, a removed Northeast warning, a job backdated ten years, an invented language or preferred state, and lost location preferences.
+
 ## Gates
 
 A passes on original PDFs and fails on scans. B passes on scans and fails on originals.

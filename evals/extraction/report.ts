@@ -15,6 +15,8 @@ const F1_TARGET = 0.9;
 const SCAN_GAIN = 0.05;
 /** Added in version 2. Critical claims must all be cited; the rest nearly all. */
 const EVIDENCE_TARGET = 0.95;
+/** Added in version 3. */
+const ROLE_TARGET = 0.95;
 const ARMS: ArmId[] = ["A", "B"];
 const NAME = { A: "A direct", B: "B Interfaze" };
 
@@ -58,6 +60,8 @@ function summarize(rs: Scored[]) {
     evidenced: sum(rs, (r) => r.s.evidenced),
     evidenceTotal: sum(rs, (r) => r.s.evidenceTotal),
     criticalUncited: sum(rs, (r) => r.s.criticalUncited),
+    roleChecksRight: sum(rs, (r) => r.s.roleChecksRight),
+    roleChecksTotal: sum(rs, (r) => r.s.roleChecksTotal),
     quotes: { verbatim: sum(rs, (r) => r.s.quotes.verbatim), stitched: sum(rs, (r) => r.s.quotes.stitched), altered: sum(rs, (r) => r.s.quotes.altered) },
     stableGroups: [...groups.values()].filter((g) => g.length === 3 && g.every((r) => r.s.valid) && new Set(g.map((r) => r.s.fingerprint)).size === 1).length,
     groups: groups.size,
@@ -76,6 +80,7 @@ const gates = (m: Summary, complete: boolean) => ({
   "No altered quotes": m.quotes.altered === 0,
   "Every critical claim cited": m.criticalUncited === 0,
   [`At least ${EVIDENCE_TARGET * 100}% of claims cited`]: (ratio(m.evidenced, m.evidenceTotal) ?? 0) >= EVIDENCE_TARGET,
+  [`At least ${ROLE_TARGET * 100}% of role titles and focuses right`]: (ratio(m.roleChecksRight, m.roleChecksTotal) ?? 0) >= ROLE_TARGET,
   [`Mean physician F1 at least ${F1_TARGET}`]: (m.meanPhysicianF1 ?? 0) >= F1_TARGET,
 });
 const passes = (m: Summary, complete: boolean) => Object.values(gates(m, complete)).every(Boolean);
@@ -117,6 +122,7 @@ async function writeComparison(current: RunSet | null) {
       row("Critical errors (runs affected)", (c) => `${c.all.criticalIssues} (${c.all.runsWithCritical}/${c.all.runs})`),
       row("Unknown fields kept unknown", (c) => `${c.all.unknownKept}/${c.all.unknownTotal}`),
       row("Claims fully cited", (c) => `${c.all.evidenced}/${c.all.evidenceTotal}`),
+      row("Role titles and focuses right", (c) => `${c.all.roleChecksRight}/${c.all.roleChecksTotal}`),
       row("Critical claims not fully cited", (c) => `${c.all.criticalUncited}`),
       row("Groups identical across 3 repeats", (c) => `${c.all.stableGroups}/${c.all.groups}`),
       row("Fields flagged per run, original / scan", (c) => `${num(c.original.fieldsFlaggedPerRun, 1)} / ${num(c.scan.fieldsFlaggedPerRun, 1)}`),
@@ -126,7 +132,7 @@ async function writeComparison(current: RunSet | null) {
   });
   const text = [
     "# Before and after",
-    "All three columns use the version 2 answer key and scorer.",
+    "All three columns use the version 3 answer key and scorer.",
     COMPARISON_ERRATUM,
     "- **Before:** version 1 drafts with the profiles the app built at the time.\n- **Replay:** the same version 1 drafts, rebuilt with the current rules. No new AI calls.\n- **Rerun:** new drafts from the current prompt, with the current rules.",
     ...sections,
@@ -203,6 +209,7 @@ function writeResults({ runs, problems, config: extraction }: RunSet): boolean {
       row("Unknown fields kept unknown", (m) => `${m.unknownKept}/${m.unknownTotal}`),
       row("Unsupported claims", (m) => `${m.unsupported}/${m.predicted}`),
       row("Claims fully cited", (m) => `${m.evidenced}/${m.evidenceTotal}`),
+      row("Role titles and focuses right", (m) => `${m.roleChecksRight}/${m.roleChecksTotal}`),
       row("Quotes verbatim / stitched / altered", (m) => `${m.quotes.verbatim} / ${m.quotes.stitched} / ${m.quotes.altered}`),
       row("Groups identical across 3 repeats", (m) => `${m.stableGroups}/${m.groups}`),
       row("Median seconds", (m) => num(m.medianSeconds, 1)),

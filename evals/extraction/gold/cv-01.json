@@ -1,6 +1,6 @@
 {
   "id": "cv-01",
-  "version": 2,
+  "version": 3,
   "claims": [
     {
       "match": [
@@ -251,6 +251,37 @@
     {
       "claim": "visaNeeds:tn",
       "reason": "TN eligibility is stated, a need for employer support is not"
+    }
+  ],
+  "roles": [
+    {
+      "claim": "attending\\|Cardiology\\|2021.*",
+      "title": "staff (noninvasive )?cardiologist.*",
+      "focus": [
+        "Noninvasive Cardiology"
+      ]
+    },
+    {
+      "claim": "training\\|Cardiology\\|2020.*",
+      "title": "(advanced )?(echocardiography fellow(ship)?|fellow(ship)? (in )?echocardiography)",
+      "focus": [
+        null,
+        "Noninvasive Cardiology"
+      ]
+    },
+    {
+      "claim": "training\\|Cardiology\\|2017.*",
+      "title": "(cardiology fellow(ship)?|fellow(ship)? (in )?cardiology)",
+      "focus": [
+        null
+      ]
+    },
+    {
+      "claim": "training\\|Internal Medicine\\|2014.*",
+      "title": "(internal medicine residen(cy|t)|residen(cy|t) (in )?internal medicine)",
+      "focus": [
+        null
+      ]
     }
   ]
 }

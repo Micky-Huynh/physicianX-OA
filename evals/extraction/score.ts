@@ -1,6 +1,6 @@
 import { z } from "zod";
 import type { Draft } from "@/lib/draft";
-import { profileSchema, type Profile, type ProfileKey } from "@/lib/profile";
+import { profileSchema, type Profile, type ProfileKey, type Role } from "@/lib/profile";
 
 /**
  * Deterministic scoring. A claim is one atomic fact, e.g. "licences:NY|active".
@@ -26,6 +26,8 @@ export const goldSchema = z.object({
   never: z.array(z.object({ claim: z.string(), reason: z.string() })),
   /** Fields that must be flagged for review whatever they contain. */
   mustFlag: z.array(z.object({ field: fieldKey, reason: z.string() })),
+  /** The title and focus each role should have. `claim` and `title` are regexes; `title` is matched without punctuation. */
+  roles: z.array(z.object({ claim: z.string(), title: z.string(), focus: z.array(z.string().nullable()).min(1) })),
   attendingRoles: z.number(),
   trainingRolesAtLeast: z.number(),
   /** Facts in the CV that the profile format cannot hold. Listed, not scored. */
@@ -34,19 +36,17 @@ export const goldSchema = z.object({
 export type Gold = z.infer<typeof goldSchema>;
 export type Aliases = Record<string, string[]>;
 
-const words = (s: string) =>
-  s
-    .toLowerCase()
-    .normalize("NFKD")
-    .replace(/\(.*?\)/g, " ")
-    .replace(/[^\p{L}\p{N}&]+/gu, " ")
-    .trim();
+const plain = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[^\p{L}\p{N}&]+/gu, " ").trim();
+const words = (s: string) => plain(s.replace(/\(.*?\)/g, " "));
+const matches = (pattern: string, s: string) => new RegExp(`^(?:${pattern})$`).test(s);
 
 export function canonicalSkill(raw: string, aliases: Aliases): string {
   const s = words(raw);
   const hit = Object.entries(aliases).find(([, patterns]) => patterns.some((p) => new RegExp(`^(?:${p})$`).test(s)));
   return hit ? hit[0] : `?${s}`;
 }
+
+const roleValue = (r: Role) => `${r.kind}|${r.specialty}|${r.start ?? "unknown"}|${r.end ?? "current"}`;
 
 export function toClaims(profile: Profile, aliases: Aliases): { field: ProfileKey; claim: string }[] {
   const out: { field: ProfileKey; claim: string }[] = [];
@@ -55,7 +55,7 @@ export function toClaims(profile: Profile, aliases: Aliases): { field: ProfileKe
   for (const b of profile.boards.value ?? []) add("boards", `${b.discipline}|${b.status}`);
   for (const l of profile.licences.value ?? []) add("licences", `${l.state}|${l.status}`);
   for (const r of profile.experience.value ?? [])
-    add("experience", `${r.kind}|${r.specialty}|${r.start ?? "unknown"}|${r.end ?? "current"}`);
+    add("experience", roleValue(r));
   for (const s of profile.skills.value ?? []) add("skills", canonicalSkill(s, aliases));
   for (const l of profile.languages.value ?? []) add("languages", words(l));
   for (const key of ["subspecialties", "fellowships", "visaNeeds", "visaEligibility", "preferredStates", "tentativeStates", "employmentTypes"] as const)
@@ -88,7 +88,7 @@ const SHARED_QUOTES: Partial<Record<ProfileKey, ProfileKey[]>> = {
 
 export interface Issue {
   field: ProfileKey;
-  kind: "missing" | "wrong" | "unknown_filled" | "state" | "evidence";
+  kind: "missing" | "wrong" | "unknown_filled" | "state" | "evidence" | "role";
   expected: string;
   observed: string;
   critical: boolean;
@@ -106,11 +106,31 @@ export interface Score {
   evidenceTotal: number;
   /** Correct critical claims whose evidence is missing, partial or about something else. */
   criticalUncited: number;
+  /** One check for the title and one for the focus of each role the answer key describes. */
+  roleChecksRight: number;
+  roleChecksTotal: number;
   quotes: Record<QuoteCheck, number>;
   issues: Issue[];
   fieldsFlagged: number;
   /** Every value and every review state in a stable order, for comparing repeats. */
   fingerprint: string;
+}
+
+function checkRoles(gold: Gold, roles: Role[]): { total: number; issues: Issue[] } {
+  const described = roles.flatMap((role) => {
+    const expected = gold.roles.find((g) => matches(g.claim, roleValue(role)));
+    return expected ? [{ role, expected }] : [];
+  });
+  const issues = described.flatMap(({ role, expected }): Issue[] => {
+    const wrong = (what: string, want: string, got: string | null): Issue => ({
+      field: "experience", kind: "role", expected: `${roleValue(role)} ${what}: ${want}`, observed: got ?? "none", critical: role.kind === "attending",
+    });
+    return [
+      ...(matches(expected.title, plain(role.title)) ? [] : [wrong("title", expected.title, role.title)]),
+      ...(expected.focus.includes(role.focus) ? [] : [wrong("focus", expected.focus.map((f) => f ?? "none").join(" or "), role.focus)]),
+    ];
+  });
+  return { total: described.length * 2, issues };
 }
 
 const fieldOf = (claim: string) => claim.slice(0, claim.indexOf(":")) as ProfileKey;
@@ -124,7 +144,7 @@ export function score(gold: Gold, aliases: Aliases, sourcePages: string[], run: 
     });
     return {
       valid: false, tp: 0, fp: 0, fn: gold.claims.length, matched: [], unknownKept: 0, unknownTotal: gold.unknown.length,
-      evidenced: 0, evidenceTotal: 0, criticalUncited: 0, quotes, issues, fieldsFlagged: 0, fingerprint: "invalid",
+      evidenced: 0, evidenceTotal: 0, criticalUncited: 0, roleChecksRight: 0, roleChecksTotal: 0, quotes, issues, fieldsFlagged: 0, fingerprint: "invalid",
     };
   }
 
@@ -197,6 +217,9 @@ export function score(gold: Gold, aliases: Aliases, sourcePages: string[], run: 
       critical: true,
     });
 
+  const roleChecks = checkRoles(gold, roles);
+  issues.push(...roleChecks.issues);
+
   for (const q of Object.values(draft).flatMap((s) => (typeof s === "object" ? s.quotes : []))) quotes[checkQuote(q, sourcePages)]++;
 
   const states = Object.entries(profile);
@@ -211,11 +234,14 @@ export function score(gold: Gold, aliases: Aliases, sourcePages: string[], run: 
     evidenced,
     evidenceTotal,
     criticalUncited,
+    roleChecksRight: roleChecks.total - roleChecks.issues.length,
+    roleChecksTotal: roleChecks.total,
     quotes,
     issues,
     fieldsFlagged: states.filter(([, f]) => f.state === "needs_review").length,
     fingerprint: [
       ...predicted.map((p) => p.claim),
+      ...roles.map((r) => `role:${roleValue(r)}|${plain(r.title)}|${r.focus ?? "none"}`),
       ...states.map(([f, v]) => `${f}=${v.state}`),
     ]
       .sort()

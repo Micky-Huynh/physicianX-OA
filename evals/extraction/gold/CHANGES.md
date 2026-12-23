@@ -1,5 +1,16 @@
 # Answer key changes
 
+## Version 3
+
+Every version 2 fact is unchanged. Each role now also has an accepted title and practice focus. They were written from the CV text, before the recorded drafts were scored against them.
+
+- **Counted separately from F1,** so F1 still compares with version 2. A role gets one check for its title and one for its focus.
+- **Critical for independent practice.** The matcher counts experience by focus for some jobs. Training roles are not critical.
+- **Gate:** at least 95% of checks right, the same bar as citations.
+- **Accepted either way:** Camille's echocardiography fellowship may have no focus or a noninvasive one. The CV supports both.
+- **Repeatability** now compares titles and focus too, so fewer groups may count as identical.
+- **Runs** must also record the expected provider calls and model names.
+
 ## Version 2
 
 The facts are the same as version 1. What changed is how strictly they are checked and where they are stored.

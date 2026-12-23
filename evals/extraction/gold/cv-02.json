@@ -1,6 +1,6 @@
 {
   "id": "cv-02",
-  "version": 2,
+  "version": 3,
   "claims": [
     {
       "match": [
@@ -274,6 +274,36 @@
     {
       "claim": "preferredStates:FL",
       "reason": "Florida is tentative"
+    }
+  ],
+  "roles": [
+    {
+      "claim": "attending\\|Internal Medicine\\|2023.*",
+      "title": "(locums? )?hospitalist( locums?)?",
+      "focus": [
+        "Hospital Medicine"
+      ]
+    },
+    {
+      "claim": "training\\|Internal Medicine\\|2020.*",
+      "title": "(im|internal medicine) residen(cy|t)",
+      "focus": [
+        null
+      ]
+    },
+    {
+      "claim": "training\\|.*\\|2016.*",
+      "title": "intern(ship)?( (yr|year))?( colombia)?",
+      "focus": [
+        null
+      ]
+    },
+    {
+      "claim": "other\\|.*\\|2021.*",
+      "title": "research (asst|assistant)( part time)?( us)?",
+      "focus": [
+        null
+      ]
     }
   ]
 }

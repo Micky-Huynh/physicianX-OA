@@ -1,6 +1,6 @@
 # Before and after
 
-All three columns use the version 2 answer key and scorer.
+All three columns use the version 3 answer key and scorer.
 
 > **Erratum (2026-12-23).** The "Before" column's critical error count (12/18 in both arms) is inflated by a format change: the v2 scorer requires `visaEligibility` and `tentativeStates`, which the v1 format could not represent, guaranteeing failures for Camille and Rafael. Under the v1 scorer the counts were 4/18 (direct) and 7/18 (Interfaze). See [DECISION.md](DECISION.md) for the corrected comparison.
 
@@ -18,8 +18,9 @@ All three columns use the version 2 answer key and scorer.
 | Critical errors (runs affected) | 30 (12/18) | 0 (0/18) | 0 (0/18) |
 | Unknown fields kept unknown | 78/84 | 84/84 | 84/84 |
 | Claims fully cited | 281/307 | 293/307 | 305/308 |
+| Role titles and focuses right | 106/106 | 106/106 | 108/110 |
 | Critical claims not fully cited | 0 | 0 | 0 |
-| Groups identical across 3 repeats | 1/6 | 1/6 | 1/6 |
+| Groups identical across 3 repeats | 1/6 | 1/6 | 0/6 |
 | Fields flagged per run, original / scan | 1.1 / 8.0 | 1.2 / 8.3 | 1.1 / 8.1 |
 | Median seconds | 2.7 | 2.7 | 2.9 |
 | Formats passing every gate | none | scan-200 | original |
@@ -34,6 +35,7 @@ All three columns use the version 2 answer key and scorer.
 | Critical errors (runs affected) | 30 (12/18) | 0 (0/18) | 0 (0/18) |
 | Unknown fields kept unknown | 78/84 | 84/84 | 84/84 |
 | Claims fully cited | 282/307 | 294/307 | 305/306 |
+| Role titles and focuses right | 95/96 | 95/96 | 96/96 |
 | Critical claims not fully cited | 2 | 2 | 1 |
 | Groups identical across 3 repeats | 0/6 | 0/6 | 5/6 |
 | Fields flagged per run, original / scan | 1.0 / 0.9 | 1.0 / 1.0 | 1.0 / 1.0 |

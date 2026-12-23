@@ -122,6 +122,16 @@ describe("scoring", () => {
     expect(score(rafael, aliases, PAGE, bad).issues).toContainEqual(expect.objectContaining({ field: "fellowships", critical: true }));
   });
 
+  it("checks each role's title and focus, critically for independent practice", () => {
+    expect(scored()).toMatchObject({ roleChecksRight: 4, roleChecksTotal: 4 });
+    const focus = scored((d) => (d.experience.items[0].focus = "Interventional Cardiology"));
+    expect(focus).toMatchObject({ roleChecksRight: 3, fp: 0, fn: 0 });
+    expect(focus.issues).toEqual([expect.objectContaining({ kind: "role", observed: "Interventional Cardiology", critical: true })]);
+    const title = scored((d) => (d.experience.items[1].title = "Chief of Surgery"));
+    expect(title.issues).toEqual([expect.objectContaining({ kind: "role", observed: "Chief of Surgery", critical: false })]);
+    expect(title.fingerprint).not.toBe(scored().fingerprint);
+  });
+
   it("scores an invalid draft as missing everything", () => {
     const s = score(jordan, aliases, PAGE, null);
     expect(s).toMatchObject({ valid: false, tp: 0, fn: jordan.claims.length, unknownKept: 0 });
@@ -178,32 +188,41 @@ describe("downstream matching", () => {
 
 describe("run sets", () => {
   const fixtures = loadFixtures();
+  const MODELS = { gemini: "g", interfaze: "i" };
+  const calls = { A: ["gemini"], B: ["interfaze", "gemini"] } as const;
   const full = () =>
     golds.flatMap((g) =>
       TIERS.core.variants.flatMap((variant) =>
         [1, 2, 3].flatMap((repeat) =>
           (["A", "B"] as const).map((arm) => ({
-            arm, source: g.id, variant, repeat, config: "x", fixture: fixtures.find((f) => f.source === g.id && f.variant === variant)!.sha256, attempts: [{ ok: true, ms: [g.id, variant, repeat, arm].join().split("").reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 1e9, 0), calls: [{ provider: "gemini" as const, status: 200, ms: 100, model: "test" }] }],
+            arm, source: g.id, variant, repeat, config: "x", fixture: fixtures.find((f) => f.source === g.id && f.variant === variant)!.sha256, attempts: [{ ok: true, ms: [g.id, variant, repeat, arm].join().split("").reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 1e9, 0), calls: calls[arm].map((provider) => ({ provider, status: 200, ms: 100, model: MODELS[provider] })) }],
           })),
         ),
       ),
     );
 
   it("accepts a complete set and names whatever is missing, repeated or stale", () => {
-    expect(coverageProblems(full(), fixtures, "x")).toEqual([]);
-    expect(coverageProblems(full().slice(1), fixtures, "x")).toEqual(["cv-01/original/r1/A is missing"]);
-    expect(coverageProblems([...full(), full()[0]], fixtures, "x")).toEqual(["cv-01/original/r1/A appears 2 times"]);
-    expect(coverageProblems(full().map((r, i) => (i ? r : { ...r, fixture: "old" })), fixtures, "x")).toHaveLength(1);
-    expect(coverageProblems(full().map((r, i) => (i ? r : { ...r, config: "y" })), fixtures, "x")).toHaveLength(1);
+    expect(coverageProblems(full(), fixtures, "x", MODELS)).toEqual([]);
+    expect(coverageProblems(full().slice(1), fixtures, "x", MODELS)).toEqual(["cv-01/original/r1/A is missing"]);
+    expect(coverageProblems([...full(), full()[0]], fixtures, "x", MODELS)).toEqual(["cv-01/original/r1/A appears 2 times"]);
+    expect(coverageProblems(full().map((r, i) => (i ? r : { ...r, fixture: "old" })), fixtures, "x", MODELS)).toHaveLength(1);
+    expect(coverageProblems(full().map((r, i) => (i ? r : { ...r, config: "y" })), fixtures, "x", MODELS)).toHaveLength(1);
   });
 
   it("catches a copied run and a failed call, but allows repeats that agree", () => {
     const copied = full().map((r, i, all) => (i === 2 ? { ...r, attempts: all[0].attempts } : r));
-    expect(coverageProblems(copied, fixtures, "x")).toEqual(["cv-01/original/r2/A is a copy of cv-01/original/r1/A"]);
+    expect(coverageProblems(copied, fixtures, "x", MODELS)).toEqual(["cv-01/original/r2/A is a copy of cv-01/original/r1/A"]);
     const failed = full().map((r, i) => (i ? r : { ...r, attempts: r.attempts.map((a) => ({ ...a, calls: a.calls.map((c) => ({ ...c, status: 503 })) })) }));
-    expect(coverageProblems(failed, fixtures, "x")).toEqual(["cv-01/original/r1/A has a non-success HTTP status: 503"]);
+    expect(coverageProblems(failed, fixtures, "x", MODELS)).toEqual(["cv-01/original/r1/A has a non-success HTTP status: 503"]);
     const agreeing = full().map((r) => ({ ...r, attempts: r.attempts.map((a) => ({ ...a, draft: perfect() })) }));
-    expect(coverageProblems(agreeing, fixtures, "x")).toEqual([]);
+    expect(coverageProblems(agreeing, fixtures, "x", MODELS)).toEqual([]);
+  });
+
+  it("catches a different model and a missing provider call", () => {
+    const first = (change: (c: { provider: "gemini" | "interfaze"; status: number; ms: number; model: string }[]) => typeof c, arm: number) =>
+      full().map((r, i) => (i === arm ? { ...r, attempts: r.attempts.map((a) => ({ ...a, calls: change(a.calls) })) } : r));
+    expect(coverageProblems(first((c) => c.map((x) => ({ ...x, model: "other" })), 0), fixtures, "x", MODELS)).toEqual(["cv-01/original/r1/A used other instead of g"]);
+    expect(coverageProblems(first((c) => c.filter((x) => x.provider !== "interfaze"), 1), fixtures, "x", MODELS)).toEqual(["cv-01/original/r1/B has no recorded interfaze call"]);
   });
 
   it("replays a draft recorded before the newer sections existed", () => {

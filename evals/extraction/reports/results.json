@@ -7,7 +7,7 @@
     "requests": "b6e6809b639c",
     "fixtures": "7c44d55c62d2",
     "normalization": "b52e174c7b14",
-    "scoring": "9035806a614a",
+    "scoring": "c7693f5e9d97",
     "matching": "2",
     "asOf": "2026-12"
   },
@@ -38,12 +38,14 @@
       "evidenced": 305,
       "evidenceTotal": 308,
       "criticalUncited": 0,
+      "roleChecksRight": 108,
+      "roleChecksTotal": 110,
       "quotes": {
         "verbatim": 207,
         "stitched": 1,
         "altered": 1
       },
-      "stableGroups": 1,
+      "stableGroups": 0,
       "groups": 6,
       "fieldsFlaggedPerRun": 4.611111111111111,
       "medianSeconds": 2.8815,
@@ -83,6 +85,8 @@
       "evidenced": 305,
       "evidenceTotal": 306,
       "criticalUncited": 1,
+      "roleChecksRight": 96,
+      "roleChecksTotal": 96,
       "quotes": {
         "verbatim": 188,
         "stitched": 1,
@@ -131,6 +135,8 @@
         "evidenced": 154,
         "evidenceTotal": 154,
         "criticalUncited": 0,
+        "roleChecksRight": 55,
+        "roleChecksTotal": 56,
         "quotes": {
           "verbatim": 106,
           "stitched": 0,
@@ -176,6 +182,8 @@
         "evidenced": 152,
         "evidenceTotal": 153,
         "criticalUncited": 1,
+        "roleChecksRight": 48,
+        "roleChecksTotal": 48,
         "quotes": {
           "verbatim": 92,
           "stitched": 1,
@@ -223,12 +231,14 @@
         "evidenced": 151,
         "evidenceTotal": 154,
         "criticalUncited": 0,
+        "roleChecksRight": 53,
+        "roleChecksTotal": 54,
         "quotes": {
           "verbatim": 101,
           "stitched": 1,
           "altered": 1
         },
-        "stableGroups": 1,
+        "stableGroups": 0,
         "groups": 3,
         "fieldsFlaggedPerRun": 8.11111111111111,
         "medianSeconds": 2.957,
@@ -268,6 +278,8 @@
         "evidenced": 153,
         "evidenceTotal": 153,
         "criticalUncited": 0,
+        "roleChecksRight": 48,
+        "roleChecksTotal": 48,
         "quotes": {
           "verbatim": 96,
           "stitched": 0,
@@ -300,6 +312,7 @@
         "No altered quotes": true,
         "Every critical claim cited": true,
         "At least 95% of claims cited": true,
+        "At least 95% of role titles and focuses right": true,
         "Mean physician F1 at least 0.9": true
       },
       "B": {
@@ -310,6 +323,7 @@
         "No altered quotes": true,
         "Every critical claim cited": false,
         "At least 95% of claims cited": true,
+        "At least 95% of role titles and focuses right": true,
         "Mean physician F1 at least 0.9": true
       }
     },
@@ -322,6 +336,7 @@
         "No altered quotes": false,
         "Every critical claim cited": true,
         "At least 95% of claims cited": true,
+        "At least 95% of role titles and focuses right": true,
         "Mean physician F1 at least 0.9": true
       },
       "B": {
@@ -332,6 +347,7 @@
         "No altered quotes": true,
         "Every critical claim cited": true,
         "At least 95% of claims cited": true,
+        "At least 95% of role titles and focuses right": true,
         "Mean physician F1 at least 0.9": true
       }
     }
@@ -349,6 +365,32 @@
     }
   },
   "failures": [
+    {
+      "source": "cv-01",
+      "variant": "scan-200",
+      "field": "experience",
+      "kind": "role",
+      "expected": "training|Cardiology|2017-07|2020-06 focus: none",
+      "observed": "Noninvasive Cardiology",
+      "critical": false,
+      "A": [
+        2
+      ],
+      "B": []
+    },
+    {
+      "source": "cv-02",
+      "variant": "original",
+      "field": "experience",
+      "kind": "role",
+      "expected": "training|Internal Medicine|2020-07|2023-06 title: (im|internal medicine) residen(cy|t)",
+      "observed": "IM Residency: Ironbound Community Medical Center, Newark, NJ",
+      "critical": false,
+      "A": [
+        2
+      ],
+      "B": []
+    },
     {
       "source": "cv-02",
       "variant": "scan-200",
@@ -847,6 +889,8 @@
         "evidenced": 22,
         "evidenceTotal": 22,
         "criticalUncited": 0,
+        "roleChecksRight": 8,
+        "roleChecksTotal": 8,
         "quotes": {
           "verbatim": 16,
           "stitched": 0,
@@ -854,7 +898,7 @@
         },
         "issues": [],
         "fieldsFlagged": 0,
-        "fingerprint": "boards:Cardiovascular Disease|certified;boards=extracted;employmentTypes:full_time;employmentTypes:locum_tenens;employmentTypes=extracted;experience:attending|Cardiology|2021-07|current;experience:training|Cardiology|2017-07|2020-06;experience:training|Cardiology|2020-07|2021-06;experience:training|Internal Medicine|2014-07|2017-06;experience=extracted;fellowships:Cardiovascular Disease;fellowships:Other;fellowships=extracted;languages:english;languages:french;languages=extracted;licences:NY|active;licences=extracted;preferredStates:MA;preferredStates:NY;preferredStates=extracted;skills:cardioversion;skills:stress echocardiography;skills:stress testing;skills:temporary transvenous pacing;skills:transesophageal echocardiography;skills:transthoracic echocardiography;skills=extracted;specialty:Cardiology;specialty=extracted;subspecialties:Noninvasive Cardiology;subspecialties=extracted;tentativeStates=unknown;visaEligibility:tn;visaEligibility=extracted;visaNeeds=unknown"
+        "fingerprint": "boards:Cardiovascular Disease|certified;boards=extracted;employmentTypes:full_time;employmentTypes:locum_tenens;employmentTypes=extracted;experience:attending|Cardiology|2021-07|current;experience:training|Cardiology|2017-07|2020-06;experience:training|Cardiology|2020-07|2021-06;experience:training|Internal Medicine|2014-07|2017-06;experience=extracted;fellowships:Cardiovascular Disease;fellowships:Other;fellowships=extracted;languages:english;languages:french;languages=extracted;licences:NY|active;licences=extracted;preferredStates:MA;preferredStates:NY;preferredStates=extracted;role:attending|Cardiology|2021-07|current|staff cardiologist division of cardiology|Noninvasive Cardiology;role:training|Cardiology|2017-07|2020-06|fellowship cardiology|none;role:training|Cardiology|2020-07|2021-06|advanced fellowship echocardiography|Noninvasive Cardiology;role:training|Internal Medicine|2014-07|2017-06|residency internal medicine|none;skills:cardioversion;skills:stress echocardiography;skills:stress testing;skills:temporary transvenous pacing;skills:transesophageal echocardiography;skills:transthoracic echocardiography;skills=extracted;specialty:Cardiology;specialty=extracted;subspecialties:Noninvasive Cardiology;subspecialties=extracted;tentativeStates=unknown;visaEligibility:tn;visaEligibility=extracted;visaNeeds=unknown"
       }
     },
     {
@@ -902,6 +946,8 @@
         "evidenced": 22,
         "evidenceTotal": 22,
         "criticalUncited": 0,
+        "roleChecksRight": 8,
+        "roleChecksTotal": 8,
         "quotes": {
           "verbatim": 14,
           "stitched": 0,
@@ -909,7 +955,7 @@
         },
         "issues": [],
         "fieldsFlagged": 0,
-        "fingerprint": "boards:Cardiovascular Disease|certified;boards=extracted;employmentTypes:full_time;employmentTypes:locum_tenens;employmentTypes=extracted;experience:attending|Cardiology|2021-07|current;experience:training|Cardiology|2017-07|2020-06;experience:training|Cardiology|2020-07|2021-06;experience:training|Internal Medicine|2014-07|2017-06;experience=extracted;fellowships:Cardiovascular Disease;fellowships=extracted;languages:english;languages:french;languages=extracted;licences:NY|active;licences=extracted;preferredStates:MA;preferredStates:NY;preferredStates=extracted;skills:cardioversion;skills:stress echocardiography;skills:stress testing;skills:temporary transvenous pacing;skills:transesophageal echocardiography;skills:transthoracic echocardiography;skills=extracted;specialty:Cardiology;specialty=extracted;subspecialties:Noninvasive Cardiology;subspecialties=extracted;tentativeStates=unknown;visaEligibility:tn;visaEligibility=extracted;visaNeeds=unknown"
+        "fingerprint": "boards:Cardiovascular Disease|certified;boards=extracted;employmentTypes:full_time;employmentTypes:locum_tenens;employmentTypes=extracted;experience:attending|Cardiology|2021-07|current;experience:training|Cardiology|2017-07|2020-06;experience:training|Cardiology|2020-07|2021-06;experience:training|Internal Medicine|2014-07|2017-06;experience=extracted;fellowships:Cardiovascular Disease;fellowships=extracted;languages:english;languages:french;languages=extracted;licences:NY|active;licences=extracted;preferredStates:MA;preferredStates:NY;preferredStates=extracted;role:attending|Cardiology|2021-07|current|staff cardiologist division of cardiology|Noninvasive Cardiology;role:training|Cardiology|2017-07|2020-06|fellowship cardiology|none;role:training|Cardiology|2020-07|2021-06|advanced fellowship echocardiography|Noninvasive Cardiology;role:training|Internal Medicine|2014-07|2017-06|residency internal medicine|none;skills:cardioversion;skills:stress echocardiography;skills:stress testing;skills:temporary transvenous pacing;skills:transesophageal echocardiography;skills:transthoracic echocardiography;skills=extracted;specialty:Cardiology;specialty=extracted;subspecialties:Noninvasive Cardiology;subspecialties=extracted;tentativeStates=unknown;visaEligibility:tn;visaEligibility=extracted;visaNeeds=unknown"
       }
     },
     {
@@ -947,6 +993,8 @@
         "evidenced": 22,
         "evidenceTotal": 22,
         "criticalUncited": 0,
+        "roleChecksRight": 8,
+        "roleChecksTotal": 8,
         "quotes": {
           "verbatim": 16,
           "stitched": 0,
@@ -954,7 +1002,7 @@
         },
         "issues": [],
         "fieldsFlagged": 2,
-        "fingerprint": "boards:Cardiovascular Disease|certified;boards=extracted;employmentTypes:full_time;employmentTypes:locum_tenens;employmentTypes=extracted;experience:attending|Cardiology|2021-07|current;experience:training|Cardiology|2017-07|2020-06;experience:training|Cardiology|2020-07|2021-06;experience:training|Internal Medicine|2014-07|2017-06;experience=extracted;fellowships:Cardiovascular Disease;fellowships=needs_review;languages:english;languages:french;languages=extracted;licences:NY|active;licences=extracted;preferredStates:MA;preferredStates:NY;preferredStates=needs_review;skills:cardioversion;skills:stress echocardiography;skills:stress testing;skills:temporary transvenous pacing;skills:transesophageal echocardiography;skills:transthoracic echocardiography;skills=extracted;specialty:Cardiology;specialty=extracted;subspecialties:Noninvasive Cardiology;subspecialties=extracted;tentativeStates=unknown;visaEligibility:tn;visaEligibility=extracted;visaNeeds=unknown"
+        "fingerprint": "boards:Cardiovascular Disease|certified;boards=extracted;employmentTypes:full_time;employmentTypes:locum_tenens;employmentTypes=extracted;experience:attending|Cardiology|2021-07|current;experience:training|Cardiology|2017-07|2020-06;experience:training|Cardiology|2020-07|2021-06;experience:training|Internal Medicine|2014-07|2017-06;experience=extracted;fellowships:Cardiovascular Disease;fellowships=needs_review;languages:english;languages:french;languages=extracted;licences:NY|active;licences=extracted;preferredStates:MA;preferredStates:NY;preferredStates=needs_review;role:attending|Cardiology|2021-07|current|staff cardiologist division of cardiology|Noninvasive Cardiology;role:training|Cardiology|2017-07|2020-06|fellowship cardiology|none;role:training|Cardiology|2020-07|2021-06|advanced fellowship echocardiography|Noninvasive Cardiology;role:training|Internal Medicine|2014-07|2017-06|residency internal medicine|none;skills:cardioversion;skills:stress echocardiography;skills:stress testing;skills:temporary transvenous pacing;skills:transesophageal echocardiography;skills:transthoracic echocardiography;skills=extracted;specialty:Cardiology;specialty=extracted;subspecialties:Noninvasive Cardiology;subspecialties=extracted;tentativeStates=unknown;visaEligibility:tn;visaEligibility=extracted;visaNeeds=unknown"
       }
     },
     {
@@ -1002,6 +1050,8 @@
         "evidenced": 22,
         "evidenceTotal": 22,
         "criticalUncited": 0,
+        "roleChecksRight": 8,
+        "roleChecksTotal": 8,
         "quotes": {
           "verbatim": 15,
           "stitched": 0,
@@ -1009,7 +1059,7 @@
         },
         "issues": [],
         "fieldsFlagged": 0,
-        "fingerprint": "boards:Cardiovascular Disease|certified;boards=extracted;employmentTypes:full_time;employmentTypes:locum_tenens;employmentTypes=extracted;experience:attending|Cardiology|2021-07|current;experience:training|Cardiology|2017-07|2020-06;experience:training|Cardiology|2020-07|2021-06;experience:training|Internal Medicine|2014-07|2017-06;experience=extracted;fellowships:Cardiovascular Disease;fellowships=extracted;languages:english;languages:french;languages=extracted;licences:NY|active;licences=extracted;preferredStates:MA;preferredStates:NY;preferredStates=extracted;skills:cardioversion;skills:stress echocardiography;skills:stress testing;skills:temporary transvenous pacing;skills:transesophageal echocardiography;skills:transthoracic echocardiography;skills=extracted;specialty:Cardiology;specialty=extracted;subspecialties:Noninvasive Cardiology;subspecialties=extracted;tentativeStates=unknown;visaEligibility:tn;visaEligibility=extracted;visaNeeds=unknown"
+        "fingerprint": "boards:Cardiovascular Disease|certified;boards=extracted;employmentTypes:full_time;employmentTypes:locum_tenens;employmentTypes=extracted;experience:attending|Cardiology|2021-07|current;experience:training|Cardiology|2017-07|2020-06;experience:training|Cardiology|2020-07|2021-06;experience:training|Internal Medicine|2014-07|2017-06;experience=extracted;fellowships:Cardiovascular Disease;fellowships=extracted;languages:english;languages:french;languages=extracted;licences:NY|active;licences=extracted;preferredStates:MA;preferredStates:NY;preferredStates=extracted;role:attending|Cardiology|2021-07|current|staff cardiologist division of cardiology|Noninvasive Cardiology;role:training|Cardiology|2017-07|2020-06|fellowship cardiology|none;role:training|Cardiology|2020-07|2021-06|advanced fellowship echocardiography|Noninvasive Cardiology;role:training|Internal Medicine|2014-07|2017-06|residency internal medicine|none;skills:cardioversion;skills:stress echocardiography;skills:stress testing;skills:temporary transvenous pacing;skills:transesophageal echocardiography;skills:transthoracic echocardiography;skills=extracted;specialty:Cardiology;specialty=extracted;subspecialties:Noninvasive Cardiology;subspecialties=extracted;tentativeStates=unknown;visaEligibility:tn;visaEligibility=extracted;visaNeeds=unknown"
       }
     },
     {
@@ -1047,6 +1097,8 @@
         "evidenced": 22,
         "evidenceTotal": 22,
         "criticalUncited": 0,
+        "roleChecksRight": 8,
+        "roleChecksTotal": 8,
         "quotes": {
           "verbatim": 16,
           "stitched": 0,
@@ -1054,7 +1106,7 @@
         },
         "issues": [],
         "fieldsFlagged": 0,
-        "fingerprint": "boards:Cardiovascular Disease|certified;boards=extracted;employmentTypes:full_time;employmentTypes:locum_tenens;employmentTypes=extracted;experience:attending|Cardiology|2021-07|current;experience:training|Cardiology|2017-07|2020-06;experience:training|Cardiology|2020-07|2021-06;experience:training|Internal Medicine|2014-07|2017-06;experience=extracted;fellowships:Cardiovascular Disease;fellowships:Other;fellowships=extracted;languages:english;languages:french;languages=extracted;licences:NY|active;licences=extracted;preferredStates:MA;preferredStates:NY;preferredStates=extracted;skills:cardioversion;skills:stress echocardiography;skills:stress testing;skills:temporary transvenous pacing;skills:transesophageal echocardiography;skills:transthoracic echocardiography;skills=extracted;specialty:Cardiology;specialty=extracted;subspecialties:Noninvasive Cardiology;subspecialties=extracted;tentativeStates=unknown;visaEligibility:tn;visaEligibility=extracted;visaNeeds=unknown"
+        "fingerprint": "boards:Cardiovascular Disease|certified;boards=extracted;employmentTypes:full_time;employmentTypes:locum_tenens;employmentTypes=extracted;experience:attending|Cardiology|2021-07|current;experience:training|Cardiology|2017-07|2020-06;experience:training|Cardiology|2020-07|2021-06;experience:training|Internal Medicine|2014-07|2017-06;experience=extracted;fellowships:Cardiovascular Disease;fellowships:Other;fellowships=extracted;languages:english;languages:french;languages=extracted;licences:NY|active;licences=extracted;preferredStates:MA;preferredStates:NY;preferredStates=extracted;role:attending|Cardiology|2021-07|current|staff cardiologist division of cardiology|Noninvasive Cardiology;role:training|Cardiology|2017-07|2020-06|fellowship cardiology|none;role:training|Cardiology|2020-07|2021-06|advanced fellowship echocardiography|Noninvasive Cardiology;role:training|Internal Medicine|2014-07|2017-06|residency internal medicine|none;skills:cardioversion;skills:stress echocardiography;skills:stress testing;skills:temporary transvenous pacing;skills:transesophageal echocardiography;skills:transthoracic echocardiography;skills=extracted;specialty:Cardiology;specialty=extracted;subspecialties:Noninvasive Cardiology;subspecialties=extracted;tentativeStates=unknown;visaEligibility:tn;visaEligibility=extracted;visaNeeds=unknown"
       }
     },
     {
@@ -1102,6 +1154,8 @@
         "evidenced": 22,
         "evidenceTotal": 22,
         "criticalUncited": 0,
+        "roleChecksRight": 8,
+        "roleChecksTotal": 8,
         "quotes": {
           "verbatim": 15,
           "stitched": 0,
@@ -1109,7 +1163,7 @@
         },
         "issues": [],
         "fieldsFlagged": 0,
-        "fingerprint": "boards:Cardiovascular Disease|certified;boards=extracted;employmentTypes:full_time;employmentTypes:locum_tenens;employmentTypes=extracted;experience:attending|Cardiology|2021-07|current;experience:training|Cardiology|2017-07|2020-06;experience:training|Cardiology|2020-07|2021-06;experience:training|Internal Medicine|2014-07|2017-06;experience=extracted;fellowships:Cardiovascular Disease;fellowships=extracted;languages:english;languages:french;languages=extracted;licences:NY|active;licences=extracted;preferredStates:MA;preferredStates:NY;preferredStates=extracted;skills:cardioversion;skills:stress echocardiography;skills:stress testing;skills:temporary transvenous pacing;skills:transesophageal echocardiography;skills:transthoracic echocardiography;skills=extracted;specialty:Cardiology;specialty=extracted;subspecialties:Noninvasive Cardiology;subspecialties=extracted;tentativeStates=unknown;visaEligibility:tn;visaEligibility=extracted;visaNeeds=unknown"
+        "fingerprint": "boards:Cardiovascular Disease|certified;boards=extracted;employmentTypes:full_time;employmentTypes:locum_tenens;employmentTypes=extracted;experience:attending|Cardiology|2021-07|current;experience:training|Cardiology|2017-07|2020-06;experience:training|Cardiology|2020-07|2021-06;experience:training|Internal Medicine|2014-07|2017-06;experience=extracted;fellowships:Cardiovascular Disease;fellowships=extracted;languages:english;languages:french;languages=extracted;licences:NY|active;licences=extracted;preferredStates:MA;preferredStates:NY;preferredStates=extracted;role:attending|Cardiology|2021-07|current|staff cardiologist division of cardiology|Noninvasive Cardiology;role:training|Cardiology|2017-07|2020-06|fellowship cardiology|none;role:training|Cardiology|2020-07|2021-06|advanced fellowship echocardiography|Noninvasive Cardiology;role:training|Internal Medicine|2014-07|2017-06|residency internal medicine|none;skills:cardioversion;skills:stress echocardiography;skills:stress testing;skills:temporary transvenous pacing;skills:transesophageal echocardiography;skills:transthoracic echocardiography;skills=extracted;specialty:Cardiology;specialty=extracted;subspecialties:Noninvasive Cardiology;subspecialties=extracted;tentativeStates=unknown;visaEligibility:tn;visaEligibility=extracted;visaNeeds=unknown"
       }
     },
     {
@@ -1147,6 +1201,8 @@
         "evidenced": 22,
         "evidenceTotal": 22,
         "criticalUncited": 0,
+        "roleChecksRight": 8,
+        "roleChecksTotal": 8,
         "quotes": {
           "verbatim": 15,
           "stitched": 0,
@@ -1154,7 +1210,7 @@
         },
         "issues": [],
         "fieldsFlagged": 11,
-        "fingerprint": "boards:Cardiovascular Disease|certified;boards=needs_review;employmentTypes:full_time;employmentTypes:locum_tenens;employmentTypes=needs_review;experience:attending|Cardiology|2021-07|current;experience:training|Cardiology|2017-07|2020-06;experience:training|Cardiology|2020-07|2021-06;experience:training|Internal Medicine|2014-07|2017-06;experience=needs_review;fellowships:Cardiovascular Disease;fellowships=needs_review;languages:english;languages:french;languages=needs_review;licences:NY|active;licences=needs_review;preferredStates:MA;preferredStates:NY;preferredStates=needs_review;skills:cardioversion;skills:stress echocardiography;skills:stress testing;skills:temporary transvenous pacing;skills:transesophageal echocardiography;skills:transthoracic echocardiography;skills=needs_review;specialty:Cardiology;specialty=needs_review;subspecialties:Noninvasive Cardiology;subspecialties=needs_review;tentativeStates=unknown;visaEligibility:tn;visaEligibility=needs_review;visaNeeds=unknown"
+        "fingerprint": "boards:Cardiovascular Disease|certified;boards=needs_review;employmentTypes:full_time;employmentTypes:locum_tenens;employmentTypes=needs_review;experience:attending|Cardiology|2021-07|current;experience:training|Cardiology|2017-07|2020-06;experience:training|Cardiology|2020-07|2021-06;experience:training|Internal Medicine|2014-07|2017-06;experience=needs_review;fellowships:Cardiovascular Disease;fellowships=needs_review;languages:english;languages:french;languages=needs_review;licences:NY|active;licences=needs_review;preferredStates:MA;preferredStates:NY;preferredStates=needs_review;role:attending|Cardiology|2021-07|current|staff cardiologist division of cardiology|Noninvasive Cardiology;role:training|Cardiology|2017-07|2020-06|fellowship cardiology|none;role:training|Cardiology|2020-07|2021-06|advanced fellowship echocardiography|Noninvasive Cardiology;role:training|Internal Medicine|2014-07|2017-06|residency internal medicine|none;skills:cardioversion;skills:stress echocardiography;skills:stress testing;skills:temporary transvenous pacing;skills:transesophageal echocardiography;skills:transthoracic echocardiography;skills=needs_review;specialty:Cardiology;specialty=needs_review;subspecialties:Noninvasive Cardiology;subspecialties=needs_review;tentativeStates=unknown;visaEligibility:tn;visaEligibility=needs_review;visaNeeds=unknown"
       }
     },
     {
@@ -1202,6 +1258,8 @@
         "evidenced": 22,
         "evidenceTotal": 22,
         "criticalUncited": 0,
+        "roleChecksRight": 8,
+        "roleChecksTotal": 8,
         "quotes": {
           "verbatim": 14,
           "stitched": 0,
@@ -1209,7 +1267,7 @@
         },
         "issues": [],
         "fieldsFlagged": 0,
-        "fingerprint": "boards:Cardiovascular Disease|certified;boards=extracted;employmentTypes:full_time;employmentTypes:locum_tenens;employmentTypes=extracted;experience:attending|Cardiology|2021-07|current;experience:training|Cardiology|2017-07|2020-06;experience:training|Cardiology|2020-07|2021-06;experience:training|Internal Medicine|2014-07|2017-06;experience=extracted;fellowships:Cardiovascular Disease;fellowships=extracted;languages:english;languages:french;languages=extracted;licences:NY|active;licences=extracted;preferredStates:MA;preferredStates:NY;preferredStates=extracted;skills:cardioversion;skills:stress echocardiography;skills:stress testing;skills:temporary transvenous pacing;skills:transesophageal echocardiography;skills:transthoracic echocardiography;skills=extracted;specialty:Cardiology;specialty=extracted;subspecialties:Noninvasive Cardiology;subspecialties=extracted;tentativeStates=unknown;visaEligibility:tn;visaEligibility=extracted;visaNeeds=unknown"
+        "fingerprint": "boards:Cardiovascular Disease|certified;boards=extracted;employmentTypes:full_time;employmentTypes:locum_tenens;employmentTypes=extracted;experience:attending|Cardiology|2021-07|current;experience:training|Cardiology|2017-07|2020-06;experience:training|Cardiology|2020-07|2021-06;experience:training|Internal Medicine|2014-07|2017-06;experience=extracted;fellowships:Cardiovascular Disease;fellowships=extracted;languages:english;languages:french;languages=extracted;licences:NY|active;licences=extracted;preferredStates:MA;preferredStates:NY;preferredStates=extracted;role:attending|Cardiology|2021-07|current|staff cardiologist division of cardiology|Noninvasive Cardiology;role:training|Cardiology|2017-07|2020-06|fellowship cardiology|none;role:training|Cardiology|2020-07|2021-06|advanced fellowship echocardiography|Noninvasive Cardiology;role:training|Internal Medicine|2014-07|2017-06|residency internal medicine|none;skills:cardioversion;skills:stress echocardiography;skills:stress testing;skills:temporary transvenous pacing;skills:transesophageal echocardiography;skills:transthoracic echocardiography;skills=extracted;specialty:Cardiology;specialty=extracted;subspecialties:Noninvasive Cardiology;subspecialties=extracted;tentativeStates=unknown;visaEligibility:tn;visaEligibility=extracted;visaNeeds=unknown"
       }
     },
     {
@@ -1247,14 +1305,24 @@
         "evidenced": 22,
         "evidenceTotal": 22,
         "criticalUncited": 0,
+        "roleChecksRight": 7,
+        "roleChecksTotal": 8,
         "quotes": {
           "verbatim": 20,
           "stitched": 0,
           "altered": 0
         },
-        "issues": [],
+        "issues": [
+          {
+            "field": "experience",
+            "kind": "role",
+            "expected": "training|Cardiology|2017-07|2020-06 focus: none",
+            "observed": "Noninvasive Cardiology",
+            "critical": false
+          }
+        ],
         "fieldsFlagged": 11,
-        "fingerprint": "boards:Cardiovascular Disease|certified;boards=needs_review;employmentTypes:full_time;employmentTypes:locum_tenens;employmentTypes=needs_review;experience:attending|Cardiology|2021-07|current;experience:training|Cardiology|2017-07|2020-06;experience:training|Cardiology|2020-07|2021-06;experience:training|Internal Medicine|2014-07|2017-06;experience=needs_review;fellowships:Cardiovascular Disease;fellowships=needs_review;languages:english;languages:french;languages=needs_review;licences:NY|active;licences=needs_review;preferredStates:MA;preferredStates:NY;preferredStates=needs_review;skills:cardioversion;skills:stress echocardiography;skills:stress testing;skills:temporary transvenous pacing;skills:transesophageal echocardiography;skills:transthoracic echocardiography;skills=needs_review;specialty:Cardiology;specialty=needs_review;subspecialties:Noninvasive Cardiology;subspecialties=needs_review;tentativeStates=unknown;visaEligibility:tn;visaEligibility=needs_review;visaNeeds=unknown"
+        "fingerprint": "boards:Cardiovascular Disease|certified;boards=needs_review;employmentTypes:full_time;employmentTypes:locum_tenens;employmentTypes=needs_review;experience:attending|Cardiology|2021-07|current;experience:training|Cardiology|2017-07|2020-06;experience:training|Cardiology|2020-07|2021-06;experience:training|Internal Medicine|2014-07|2017-06;experience=needs_review;fellowships:Cardiovascular Disease;fellowships=needs_review;languages:english;languages:french;languages=needs_review;licences:NY|active;licences=needs_review;preferredStates:MA;preferredStates:NY;preferredStates=needs_review;role:attending|Cardiology|2021-07|current|staff cardiologist division of cardiology|Noninvasive Cardiology;role:training|Cardiology|2017-07|2020-06|fellowship cardiology|Noninvasive Cardiology;role:training|Cardiology|2020-07|2021-06|advanced fellowship echocardiography|Noninvasive Cardiology;role:training|Internal Medicine|2014-07|2017-06|residency internal medicine|none;skills:cardioversion;skills:stress echocardiography;skills:stress testing;skills:temporary transvenous pacing;skills:transesophageal echocardiography;skills:transthoracic echocardiography;skills=needs_review;specialty:Cardiology;specialty=needs_review;subspecialties:Noninvasive Cardiology;subspecialties=needs_review;tentativeStates=unknown;visaEligibility:tn;visaEligibility=needs_review;visaNeeds=unknown"
       }
     },
     {
@@ -1302,6 +1370,8 @@
         "evidenced": 22,
         "evidenceTotal": 22,
         "criticalUncited": 0,
+        "roleChecksRight": 8,
+        "roleChecksTotal": 8,
         "quotes": {
           "verbatim": 15,
           "stitched": 0,
@@ -1309,7 +1379,7 @@
         },
         "issues": [],
         "fieldsFlagged": 0,
-        "fingerprint": "boards:Cardiovascular Disease|certified;boards=extracted;employmentTypes:full_time;employmentTypes:locum_tenens;employmentTypes=extracted;experience:attending|Cardiology|2021-07|current;experience:training|Cardiology|2017-07|2020-06;experience:training|Cardiology|2020-07|2021-06;experience:training|Internal Medicine|2014-07|2017-06;experience=extracted;fellowships:Cardiovascular Disease;fellowships=extracted;languages:english;languages:french;languages=extracted;licences:NY|active;licences=extracted;preferredStates:MA;preferredStates:NY;preferredStates=extracted;skills:cardioversion;skills:stress echocardiography;skills:stress testing;skills:temporary transvenous pacing;skills:transesophageal echocardiography;skills:transthoracic echocardiography;skills=extracted;specialty:Cardiology;specialty=extracted;subspecialties:Noninvasive Cardiology;subspecialties=extracted;tentativeStates=unknown;visaEligibility:tn;visaEligibility=extracted;visaNeeds=unknown"
+        "fingerprint": "boards:Cardiovascular Disease|certified;boards=extracted;employmentTypes:full_time;employmentTypes:locum_tenens;employmentTypes=extracted;experience:attending|Cardiology|2021-07|current;experience:training|Cardiology|2017-07|2020-06;experience:training|Cardiology|2020-07|2021-06;experience:training|Internal Medicine|2014-07|2017-06;experience=extracted;fellowships:Cardiovascular Disease;fellowships=extracted;languages:english;languages:french;languages=extracted;licences:NY|active;licences=extracted;preferredStates:MA;preferredStates:NY;preferredStates=extracted;role:attending|Cardiology|2021-07|current|staff cardiologist division of cardiology|Noninvasive Cardiology;role:training|Cardiology|2017-07|2020-06|fellowship cardiology|none;role:training|Cardiology|2020-07|2021-06|advanced fellowship echocardiography|Noninvasive Cardiology;role:training|Internal Medicine|2014-07|2017-06|residency internal medicine|none;skills:cardioversion;skills:stress echocardiography;skills:stress testing;skills:temporary transvenous pacing;skills:transesophageal echocardiography;skills:transthoracic echocardiography;skills=extracted;specialty:Cardiology;specialty=extracted;subspecialties:Noninvasive Cardiology;subspecialties=extracted;tentativeStates=unknown;visaEligibility:tn;visaEligibility=extracted;visaNeeds=unknown"
       }
     },
     {
@@ -1347,6 +1417,8 @@
         "evidenced": 22,
         "evidenceTotal": 22,
         "criticalUncited": 0,
+        "roleChecksRight": 8,
+        "roleChecksTotal": 8,
         "quotes": {
           "verbatim": 14,
           "stitched": 0,
@@ -1354,7 +1426,7 @@
         },
         "issues": [],
         "fieldsFlagged": 11,
-        "fingerprint": "boards:Cardiovascular Disease|certified;boards=needs_review;employmentTypes:full_time;employmentTypes:locum_tenens;employmentTypes=needs_review;experience:attending|Cardiology|2021-07|current;experience:training|Cardiology|2017-07|2020-06;experience:training|Cardiology|2020-07|2021-06;experience:training|Internal Medicine|2014-07|2017-06;experience=needs_review;fellowships:Cardiovascular Disease;fellowships=needs_review;languages:english;languages:french;languages=needs_review;licences:NY|active;licences=needs_review;preferredStates:MA;preferredStates:NY;preferredStates=needs_review;skills:cardioversion;skills:stress echocardiography;skills:stress testing;skills:temporary transvenous pacing;skills:transesophageal echocardiography;skills:transthoracic echocardiography;skills=needs_review;specialty:Cardiology;specialty=needs_review;subspecialties:Noninvasive Cardiology;subspecialties=needs_review;tentativeStates=unknown;visaEligibility:tn;visaEligibility=needs_review;visaNeeds=unknown"
+        "fingerprint": "boards:Cardiovascular Disease|certified;boards=needs_review;employmentTypes:full_time;employmentTypes:locum_tenens;employmentTypes=needs_review;experience:attending|Cardiology|2021-07|current;experience:training|Cardiology|2017-07|2020-06;experience:training|Cardiology|2020-07|2021-06;experience:training|Internal Medicine|2014-07|2017-06;experience=needs_review;fellowships:Cardiovascular Disease;fellowships=needs_review;languages:english;languages:french;languages=needs_review;licences:NY|active;licences=needs_review;preferredStates:MA;preferredStates:NY;preferredStates=needs_review;role:attending|Cardiology|2021-07|current|staff cardiologist division of cardiology|Noninvasive Cardiology;role:training|Cardiology|2017-07|2020-06|fellowship cardiology|none;role:training|Cardiology|2020-07|2021-06|advanced fellowship echocardiography|Noninvasive Cardiology;role:training|Internal Medicine|2014-07|2017-06|residency internal medicine|none;skills:cardioversion;skills:stress echocardiography;skills:stress testing;skills:temporary transvenous pacing;skills:transesophageal echocardiography;skills:transthoracic echocardiography;skills=needs_review;specialty:Cardiology;specialty=needs_review;subspecialties:Noninvasive Cardiology;subspecialties=needs_review;tentativeStates=unknown;visaEligibility:tn;visaEligibility=needs_review;visaNeeds=unknown"
       }
     },
     {
@@ -1402,6 +1474,8 @@
         "evidenced": 22,
         "evidenceTotal": 22,
         "criticalUncited": 0,
+        "roleChecksRight": 8,
+        "roleChecksTotal": 8,
         "quotes": {
           "verbatim": 15,
           "stitched": 0,
@@ -1409,7 +1483,7 @@
         },
         "issues": [],
         "fieldsFlagged": 0,
-        "fingerprint": "boards:Cardiovascular Disease|certified;boards=extracted;employmentTypes:full_time;employmentTypes:locum_tenens;employmentTypes=extracted;experience:attending|Cardiology|2021-07|current;experience:training|Cardiology|2017-07|2020-06;experience:training|Cardiology|2020-07|2021-06;experience:training|Internal Medicine|2014-07|2017-06;experience=extracted;fellowships:Cardiovascular Disease;fellowships=extracted;languages:english;languages:french;languages=extracted;licences:NY|active;licences=extracted;preferredStates:MA;preferredStates:NY;preferredStates=extracted;skills:cardioversion;skills:stress echocardiography;skills:stress testing;skills:temporary transvenous pacing;skills:transesophageal echocardiography;skills:transthoracic echocardiography;skills=extracted;specialty:Cardiology;specialty=extracted;subspecialties:Noninvasive Cardiology;subspecialties=extracted;tentativeStates=unknown;visaEligibility:tn;visaEligibility=extracted;visaNeeds=unknown"
+        "fingerprint": "boards:Cardiovascular Disease|certified;boards=extracted;employmentTypes:full_time;employmentTypes:locum_tenens;employmentTypes=extracted;experience:attending|Cardiology|2021-07|current;experience:training|Cardiology|2017-07|2020-06;experience:training|Cardiology|2020-07|2021-06;experience:training|Internal Medicine|2014-07|2017-06;experience=extracted;fellowships:Cardiovascular Disease;fellowships=extracted;languages:english;languages:french;languages=extracted;licences:NY|active;licences=extracted;preferredStates:MA;preferredStates:NY;preferredStates=extracted;role:attending|Cardiology|2021-07|current|staff cardiologist division of cardiology|Noninvasive Cardiology;role:training|Cardiology|2017-07|2020-06|fellowship cardiology|none;role:training|Cardiology|2020-07|2021-06|advanced fellowship echocardiography|Noninvasive Cardiology;role:training|Internal Medicine|2014-07|2017-06|residency internal medicine|none;skills:cardioversion;skills:stress echocardiography;skills:stress testing;skills:temporary transvenous pacing;skills:transesophageal echocardiography;skills:transthoracic echocardiography;skills=extracted;specialty:Cardiology;specialty=extracted;subspecialties:Noninvasive Cardiology;subspecialties=extracted;tentativeStates=unknown;visaEligibility:tn;visaEligibility=extracted;visaNeeds=unknown"
       }
     },
     {
@@ -1447,6 +1521,8 @@
         "evidenced": 23,
         "evidenceTotal": 23,
         "criticalUncited": 0,
+        "roleChecksRight": 8,
+        "roleChecksTotal": 8,
         "quotes": {
           "verbatim": 15,
           "stitched": 0,
@@ -1454,7 +1530,7 @@
         },
         "issues": [],
         "fieldsFlagged": 2,
-        "fingerprint": "boards:Internal Medicine|eligible;boards=needs_review;employmentTypes=unknown;experience:attending|Internal Medicine|2023-08|current;experience:other|Other|2021-03|2021-11;experience:training|Internal Medicine|2020-07|2023-06;experience:training|Other|2016|2017;experience=extracted;fellowships=unknown;languages:english;languages:portuguese;languages:spanish;languages=extracted;licences:NJ|active;licences:PA|pending;licences=extracted;preferredStates:NJ;preferredStates:NY;preferredStates:PA;preferredStates=extracted;skills:arterial blood gas;skills:arterial lines;skills:central venous catheterization;skills:ecg interpretation;skills:history and physical;skills:lumbar puncture;skills:paracentesis;skills:thoracentesis;skills:ventilator management;skills=extracted;specialty:Internal Medicine;specialty=extracted;subspecialties:Hospital Medicine;subspecialties=extracted;tentativeStates:FL;tentativeStates=needs_review;visaEligibility=unknown;visaNeeds:j1Waiver;visaNeeds=extracted"
+        "fingerprint": "boards:Internal Medicine|eligible;boards=needs_review;employmentTypes=unknown;experience:attending|Internal Medicine|2023-08|current;experience:other|Other|2021-03|2021-11;experience:training|Internal Medicine|2020-07|2023-06;experience:training|Other|2016|2017;experience=extracted;fellowships=unknown;languages:english;languages:portuguese;languages:spanish;languages=extracted;licences:NJ|active;licences:PA|pending;licences=extracted;preferredStates:NJ;preferredStates:NY;preferredStates:PA;preferredStates=extracted;role:attending|Internal Medicine|2023-08|current|hospitalist locums|Hospital Medicine;role:other|Other|2021-03|2021-11|research asst part time us|none;role:training|Internal Medicine|2020-07|2023-06|im residency|none;role:training|Other|2016|2017|intern yr colombia|none;skills:arterial blood gas;skills:arterial lines;skills:central venous catheterization;skills:ecg interpretation;skills:history and physical;skills:lumbar puncture;skills:paracentesis;skills:thoracentesis;skills:ventilator management;skills=extracted;specialty:Internal Medicine;specialty=extracted;subspecialties:Hospital Medicine;subspecialties=extracted;tentativeStates:FL;tentativeStates=needs_review;visaEligibility=unknown;visaNeeds:j1Waiver;visaNeeds=extracted"
       }
     },
     {
@@ -1502,6 +1578,8 @@
         "evidenced": 23,
         "evidenceTotal": 23,
         "criticalUncited": 0,
+        "roleChecksRight": 6,
+        "roleChecksTotal": 6,
         "quotes": {
           "verbatim": 13,
           "stitched": 0,
@@ -1509,7 +1587,7 @@
         },
         "issues": [],
         "fieldsFlagged": 2,
-        "fingerprint": "boards:Internal Medicine|eligible;boards=needs_review;employmentTypes=unknown;experience:attending|Internal Medicine|2023-08|current;experience:other|Other|2021-03|2021-11;experience:training|Internal Medicine|2020-07|2023-06;experience=extracted;fellowships=unknown;languages:english;languages:portuguese;languages:spanish;languages=extracted;licences:NJ|active;licences:PA|pending;licences=extracted;preferredStates:NJ;preferredStates:NY;preferredStates:PA;preferredStates=extracted;skills:arterial blood gas;skills:arterial lines;skills:central venous catheterization;skills:ecg interpretation;skills:history and physical;skills:lumbar puncture;skills:paracentesis;skills:thoracentesis;skills:ventilator management;skills=extracted;specialty:Internal Medicine;specialty=extracted;subspecialties:Hospital Medicine;subspecialties=extracted;tentativeStates:FL;tentativeStates=needs_review;visaEligibility=unknown;visaNeeds:j1Waiver;visaNeeds=extracted"
+        "fingerprint": "boards:Internal Medicine|eligible;boards=needs_review;employmentTypes=unknown;experience:attending|Internal Medicine|2023-08|current;experience:other|Other|2021-03|2021-11;experience:training|Internal Medicine|2020-07|2023-06;experience=extracted;fellowships=unknown;languages:english;languages:portuguese;languages:spanish;languages=extracted;licences:NJ|active;licences:PA|pending;licences=extracted;preferredStates:NJ;preferredStates:NY;preferredStates:PA;preferredStates=extracted;role:attending|Internal Medicine|2023-08|current|hospitalist locums|Hospital Medicine;role:other|Other|2021-03|2021-11|research asst part time us|none;role:training|Internal Medicine|2020-07|2023-06|im residency|none;skills:arterial blood gas;skills:arterial lines;skills:central venous catheterization;skills:ecg interpretation;skills:history and physical;skills:lumbar puncture;skills:paracentesis;skills:thoracentesis;skills:ventilator management;skills=extracted;specialty:Internal Medicine;specialty=extracted;subspecialties:Hospital Medicine;subspecialties=extracted;tentativeStates:FL;tentativeStates=needs_review;visaEligibility=unknown;visaNeeds:j1Waiver;visaNeeds=extracted"
       }
     },
     {
@@ -1547,14 +1625,24 @@
         "evidenced": 23,
         "evidenceTotal": 23,
         "criticalUncited": 0,
+        "roleChecksRight": 7,
+        "roleChecksTotal": 8,
         "quotes": {
           "verbatim": 14,
           "stitched": 0,
           "altered": 0
         },
-        "issues": [],
+        "issues": [
+          {
+            "field": "experience",
+            "kind": "role",
+            "expected": "training|Internal Medicine|2020-07|2023-06 title: (im|internal medicine) residen(cy|t)",
+            "observed": "IM Residency: Ironbound Community Medical Center, Newark, NJ",
+            "critical": false
+          }
+        ],
         "fieldsFlagged": 2,
-        "fingerprint": "boards:Internal Medicine|eligible;boards=needs_review;employmentTypes=unknown;experience:attending|Internal Medicine|2023-08|current;experience:other|Other|2021-03|2021-11;experience:training|Internal Medicine|2020-07|2023-06;experience:training|Other|2016|2017;experience=extracted;fellowships=unknown;languages:english;languages:portuguese;languages:spanish;languages=extracted;licences:NJ|active;licences:PA|pending;licences=extracted;preferredStates:NJ;preferredStates:NY;preferredStates:PA;preferredStates=extracted;skills:arterial blood gas;skills:arterial lines;skills:central venous catheterization;skills:ecg interpretation;skills:history and physical;skills:lumbar puncture;skills:paracentesis;skills:thoracentesis;skills:ventilator management;skills=extracted;specialty:Internal Medicine;specialty=extracted;subspecialties:Hospital Medicine;subspecialties=extracted;tentativeStates:FL;tentativeStates=needs_review;visaEligibility=unknown;visaNeeds:j1Waiver;visaNeeds=extracted"
+        "fingerprint": "boards:Internal Medicine|eligible;boards=needs_review;employmentTypes=unknown;experience:attending|Internal Medicine|2023-08|current;experience:other|Other|2021-03|2021-11;experience:training|Internal Medicine|2020-07|2023-06;experience:training|Other|2016|2017;experience=extracted;fellowships=unknown;languages:english;languages:portuguese;languages:spanish;languages=extracted;licences:NJ|active;licences:PA|pending;licences=extracted;preferredStates:NJ;preferredStates:NY;preferredStates:PA;preferredStates=extracted;role:attending|Internal Medicine|2023-08|current|hospitalist locums|Hospital Medicine;role:other|Other|2021-03|2021-11|research asst part time us|none;role:training|Internal Medicine|2020-07|2023-06|im residency ironbound community medical center newark nj|none;role:training|Other|2016|2017|intern yr colombia|none;skills:arterial blood gas;skills:arterial lines;skills:central venous catheterization;skills:ecg interpretation;skills:history and physical;skills:lumbar puncture;skills:paracentesis;skills:thoracentesis;skills:ventilator management;skills=extracted;specialty:Internal Medicine;specialty=extracted;subspecialties:Hospital Medicine;subspecialties=extracted;tentativeStates:FL;tentativeStates=needs_review;visaEligibility=unknown;visaNeeds:j1Waiver;visaNeeds=extracted"
       }
     },
     {
@@ -1602,6 +1690,8 @@
         "evidenced": 23,
         "evidenceTotal": 23,
         "criticalUncited": 0,
+        "roleChecksRight": 6,
+        "roleChecksTotal": 6,
         "quotes": {
           "verbatim": 13,
           "stitched": 0,
@@ -1609,7 +1699,7 @@
         },
         "issues": [],
         "fieldsFlagged": 2,
-        "fingerprint": "boards:Internal Medicine|eligible;boards=needs_review;employmentTypes=unknown;experience:attending|Internal Medicine|2023-08|current;experience:other|Other|2021-03|2021-11;experience:training|Internal Medicine|2020-07|2023-06;experience=extracted;fellowships=unknown;languages:english;languages:portuguese;languages:spanish;languages=extracted;licences:NJ|active;licences:PA|pending;licences=extracted;preferredStates:NJ;preferredStates:NY;preferredStates:PA;preferredStates=extracted;skills:arterial blood gas;skills:arterial lines;skills:central venous catheterization;skills:ecg interpretation;skills:history and physical;skills:lumbar puncture;skills:paracentesis;skills:thoracentesis;skills:ventilator management;skills=extracted;specialty:Internal Medicine;specialty=extracted;subspecialties:Hospital Medicine;subspecialties=extracted;tentativeStates:FL;tentativeStates=needs_review;visaEligibility=unknown;visaNeeds:j1Waiver;visaNeeds=extracted"
+        "fingerprint": "boards:Internal Medicine|eligible;boards=needs_review;employmentTypes=unknown;experience:attending|Internal Medicine|2023-08|current;experience:other|Other|2021-03|2021-11;experience:training|Internal Medicine|2020-07|2023-06;experience=extracted;fellowships=unknown;languages:english;languages:portuguese;languages:spanish;languages=extracted;licences:NJ|active;licences:PA|pending;licences=extracted;preferredStates:NJ;preferredStates:NY;preferredStates:PA;preferredStates=extracted;role:attending|Internal Medicine|2023-08|current|hospitalist locums|Hospital Medicine;role:other|Other|2021-03|2021-11|research asst part time us|none;role:training|Internal Medicine|2020-07|2023-06|im residency|none;skills:arterial blood gas;skills:arterial lines;skills:central venous catheterization;skills:ecg interpretation;skills:history and physical;skills:lumbar puncture;skills:paracentesis;skills:thoracentesis;skills:ventilator management;skills=extracted;specialty:Internal Medicine;specialty=extracted;subspecialties:Hospital Medicine;subspecialties=extracted;tentativeStates:FL;tentativeStates=needs_review;visaEligibility=unknown;visaNeeds:j1Waiver;visaNeeds=extracted"
       }
     },
     {
@@ -1647,6 +1737,8 @@
         "evidenced": 23,
         "evidenceTotal": 23,
         "criticalUncited": 0,
+        "roleChecksRight": 8,
+        "roleChecksTotal": 8,
         "quotes": {
           "verbatim": 17,
           "stitched": 0,
@@ -1654,7 +1746,7 @@
         },
         "issues": [],
         "fieldsFlagged": 2,
-        "fingerprint": "boards:Internal Medicine|eligible;boards=needs_review;employmentTypes=unknown;experience:attending|Internal Medicine|2023-08|current;experience:other|Other|2021-03|2021-11;experience:training|Internal Medicine|2016|2017;experience:training|Internal Medicine|2020-07|2023-06;experience=extracted;fellowships=unknown;languages:english;languages:portuguese;languages:spanish;languages=extracted;licences:NJ|active;licences:PA|pending;licences=extracted;preferredStates:NJ;preferredStates:NY;preferredStates:PA;preferredStates=extracted;skills:arterial blood gas;skills:arterial lines;skills:central venous catheterization;skills:ecg interpretation;skills:history and physical;skills:lumbar puncture;skills:paracentesis;skills:thoracentesis;skills:ventilator management;skills=extracted;specialty:Internal Medicine;specialty=extracted;subspecialties:Hospital Medicine;subspecialties=extracted;tentativeStates:FL;tentativeStates=needs_review;visaEligibility=unknown;visaNeeds:j1Waiver;visaNeeds=extracted"
+        "fingerprint": "boards:Internal Medicine|eligible;boards=needs_review;employmentTypes=unknown;experience:attending|Internal Medicine|2023-08|current;experience:other|Other|2021-03|2021-11;experience:training|Internal Medicine|2016|2017;experience:training|Internal Medicine|2020-07|2023-06;experience=extracted;fellowships=unknown;languages:english;languages:portuguese;languages:spanish;languages=extracted;licences:NJ|active;licences:PA|pending;licences=extracted;preferredStates:NJ;preferredStates:NY;preferredStates:PA;preferredStates=extracted;role:attending|Internal Medicine|2023-08|current|hospitalist locums|Hospital Medicine;role:other|Other|2021-03|2021-11|research asst|none;role:training|Internal Medicine|2016|2017|intern yr|none;role:training|Internal Medicine|2020-07|2023-06|im residency|none;skills:arterial blood gas;skills:arterial lines;skills:central venous catheterization;skills:ecg interpretation;skills:history and physical;skills:lumbar puncture;skills:paracentesis;skills:thoracentesis;skills:ventilator management;skills=extracted;specialty:Internal Medicine;specialty=extracted;subspecialties:Hospital Medicine;subspecialties=extracted;tentativeStates:FL;tentativeStates=needs_review;visaEligibility=unknown;visaNeeds:j1Waiver;visaNeeds=extracted"
       }
     },
     {
@@ -1702,6 +1794,8 @@
         "evidenced": 23,
         "evidenceTotal": 23,
         "criticalUncited": 0,
+        "roleChecksRight": 6,
+        "roleChecksTotal": 6,
         "quotes": {
           "verbatim": 13,
           "stitched": 0,
@@ -1709,7 +1803,7 @@
         },
         "issues": [],
         "fieldsFlagged": 2,
-        "fingerprint": "boards:Internal Medicine|eligible;boards=needs_review;employmentTypes=unknown;experience:attending|Internal Medicine|2023-08|current;experience:other|Other|2021-03|2021-11;experience:training|Internal Medicine|2020-07|2023-06;experience=extracted;fellowships=unknown;languages:english;languages:portuguese;languages:spanish;languages=extracted;licences:NJ|active;licences:PA|pending;licences=extracted;preferredStates:NJ;preferredStates:NY;preferredStates:PA;preferredStates=extracted;skills:arterial blood gas;skills:arterial lines;skills:central venous catheterization;skills:ecg interpretation;skills:history and physical;skills:lumbar puncture;skills:paracentesis;skills:thoracentesis;skills:ventilator management;skills=extracted;specialty:Internal Medicine;specialty=extracted;subspecialties:Hospital Medicine;subspecialties=extracted;tentativeStates:FL;tentativeStates=needs_review;visaEligibility=unknown;visaNeeds:j1Waiver;visaNeeds=extracted"
+        "fingerprint": "boards:Internal Medicine|eligible;boards=needs_review;employmentTypes=unknown;experience:attending|Internal Medicine|2023-08|current;experience:other|Other|2021-03|2021-11;experience:training|Internal Medicine|2020-07|2023-06;experience=extracted;fellowships=unknown;languages:english;languages:portuguese;languages:spanish;languages=extracted;licences:NJ|active;licences:PA|pending;licences=extracted;preferredStates:NJ;preferredStates:NY;preferredStates:PA;preferredStates=extracted;role:attending|Internal Medicine|2023-08|current|hospitalist locums|Hospital Medicine;role:other|Other|2021-03|2021-11|research asst part time us|none;role:training|Internal Medicine|2020-07|2023-06|im residency|none;skills:arterial blood gas;skills:arterial lines;skills:central venous catheterization;skills:ecg interpretation;skills:history and physical;skills:lumbar puncture;skills:paracentesis;skills:thoracentesis;skills:ventilator management;skills=extracted;specialty:Internal Medicine;specialty=extracted;subspecialties:Hospital Medicine;subspecialties=extracted;tentativeStates:FL;tentativeStates=needs_review;visaEligibility=unknown;visaNeeds:j1Waiver;visaNeeds=extracted"
       }
     },
     {
@@ -1747,6 +1841,8 @@
         "evidenced": 22,
         "evidenceTotal": 23,
         "criticalUncited": 0,
+        "roleChecksRight": 8,
+        "roleChecksTotal": 8,
         "quotes": {
           "verbatim": 15,
           "stitched": 0,
@@ -1762,7 +1858,7 @@
           }
         ],
         "fieldsFlagged": 10,
-        "fingerprint": "boards:Internal Medicine|eligible;boards=needs_review;employmentTypes=unknown;experience:attending|Internal Medicine|2023-08|current;experience:other|Other|2021-03|2021-11;experience:training|Internal Medicine|2016|2017;experience:training|Internal Medicine|2020-07|2023-06;experience=needs_review;fellowships=unknown;languages:english;languages:portuguese;languages:spanish;languages=needs_review;licences:NJ|active;licences:PA|pending;licences=needs_review;preferredStates:NJ;preferredStates:NY;preferredStates:PA;preferredStates=needs_review;skills:arterial blood gas;skills:arterial lines;skills:central venous catheterization;skills:ecg interpretation;skills:history and physical;skills:lumbar puncture;skills:paracentesis;skills:thoracentesis;skills:ventilator management;skills=needs_review;specialty:Internal Medicine;specialty=needs_review;subspecialties:Hospital Medicine;subspecialties=needs_review;tentativeStates:FL;tentativeStates=needs_review;visaEligibility=unknown;visaNeeds:j1Waiver;visaNeeds=needs_review"
+        "fingerprint": "boards:Internal Medicine|eligible;boards=needs_review;employmentTypes=unknown;experience:attending|Internal Medicine|2023-08|current;experience:other|Other|2021-03|2021-11;experience:training|Internal Medicine|2016|2017;experience:training|Internal Medicine|2020-07|2023-06;experience=needs_review;fellowships=unknown;languages:english;languages:portuguese;languages:spanish;languages=needs_review;licences:NJ|active;licences:PA|pending;licences=needs_review;preferredStates:NJ;preferredStates:NY;preferredStates:PA;preferredStates=needs_review;role:attending|Internal Medicine|2023-08|current|hospitalist locums|Hospital Medicine;role:other|Other|2021-03|2021-11|research asst part time us|none;role:training|Internal Medicine|2016|2017|intern yr|none;role:training|Internal Medicine|2020-07|2023-06|im residency|none;skills:arterial blood gas;skills:arterial lines;skills:central venous catheterization;skills:ecg interpretation;skills:history and physical;skills:lumbar puncture;skills:paracentesis;skills:thoracentesis;skills:ventilator management;skills=needs_review;specialty:Internal Medicine;specialty=needs_review;subspecialties:Hospital Medicine;subspecialties=needs_review;tentativeStates:FL;tentativeStates=needs_review;visaEligibility=unknown;visaNeeds:j1Waiver;visaNeeds=needs_review"
       }
     },
     {
@@ -1810,6 +1906,8 @@
         "evidenced": 23,
         "evidenceTotal": 23,
         "criticalUncited": 0,
+        "roleChecksRight": 6,
+        "roleChecksTotal": 6,
         "quotes": {
           "verbatim": 13,
           "stitched": 0,
@@ -1817,7 +1915,7 @@
         },
         "issues": [],
         "fieldsFlagged": 2,
-        "fingerprint": "boards:Internal Medicine|eligible;boards=needs_review;employmentTypes=unknown;experience:attending|Internal Medicine|2023-08|current;experience:other|Other|2021-03|2021-11;experience:training|Internal Medicine|2020-07|2023-06;experience=extracted;fellowships=unknown;languages:english;languages:portuguese;languages:spanish;languages=extracted;licences:NJ|active;licences:PA|pending;licences=extracted;preferredStates:NJ;preferredStates:NY;preferredStates:PA;preferredStates=extracted;skills:arterial blood gas;skills:arterial lines;skills:central venous catheterization;skills:ecg interpretation;skills:history and physical;skills:lumbar puncture;skills:paracentesis;skills:thoracentesis;skills:ventilator management;skills=extracted;specialty:Internal Medicine;specialty=extracted;subspecialties:Hospital Medicine;subspecialties=extracted;tentativeStates:FL;tentativeStates=needs_review;visaEligibility=unknown;visaNeeds:j1Waiver;visaNeeds=extracted"
+        "fingerprint": "boards:Internal Medicine|eligible;boards=needs_review;employmentTypes=unknown;experience:attending|Internal Medicine|2023-08|current;experience:other|Other|2021-03|2021-11;experience:training|Internal Medicine|2020-07|2023-06;experience=extracted;fellowships=unknown;languages:english;languages:portuguese;languages:spanish;languages=extracted;licences:NJ|active;licences:PA|pending;licences=extracted;preferredStates:NJ;preferredStates:NY;preferredStates:PA;preferredStates=extracted;role:attending|Internal Medicine|2023-08|current|hospitalist locums|Hospital Medicine;role:other|Other|2021-03|2021-11|research asst part time us|none;role:training|Internal Medicine|2020-07|2023-06|im residency|none;skills:arterial blood gas;skills:arterial lines;skills:central venous catheterization;skills:ecg interpretation;skills:history and physical;skills:lumbar puncture;skills:paracentesis;skills:thoracentesis;skills:ventilator management;skills=extracted;specialty:Internal Medicine;specialty=extracted;subspecialties:Hospital Medicine;subspecialties=extracted;tentativeStates:FL;tentativeStates=needs_review;visaEligibility=unknown;visaNeeds:j1Waiver;visaNeeds=extracted"
       }
     },
     {
@@ -1855,6 +1953,8 @@
         "evidenced": 22,
         "evidenceTotal": 23,
         "criticalUncited": 0,
+        "roleChecksRight": 8,
+        "roleChecksTotal": 8,
         "quotes": {
           "verbatim": 14,
           "stitched": 0,
@@ -1877,7 +1977,7 @@
           }
         ],
         "fieldsFlagged": 10,
-        "fingerprint": "boards:Internal Medicine|eligible;boards=needs_review;employmentTypes=unknown;experience:attending|Internal Medicine|2023-08|current;experience:other|Other|2021-03|2021-11;experience:training|Internal Medicine|2016|2017;experience:training|Internal Medicine|2020-07|2023-06;experience=needs_review;fellowships=unknown;languages:english;languages:portuguese;languages:spanish;languages=needs_review;licences:NJ|active;licences:PA|pending;licences=needs_review;preferredStates:NJ;preferredStates:PA;preferredStates=needs_review;skills:arterial blood gas;skills:arterial lines;skills:central venous catheterization;skills:ecg interpretation;skills:history and physical;skills:lumbar puncture;skills:paracentesis;skills:thoracentesis;skills:ventilator management;skills=needs_review;specialty:Internal Medicine;specialty=needs_review;subspecialties:Hospital Medicine;subspecialties=needs_review;tentativeStates:FL;tentativeStates:NY;tentativeStates=needs_review;visaEligibility=unknown;visaNeeds:j1Waiver;visaNeeds=needs_review"
+        "fingerprint": "boards:Internal Medicine|eligible;boards=needs_review;employmentTypes=unknown;experience:attending|Internal Medicine|2023-08|current;experience:other|Other|2021-03|2021-11;experience:training|Internal Medicine|2016|2017;experience:training|Internal Medicine|2020-07|2023-06;experience=needs_review;fellowships=unknown;languages:english;languages:portuguese;languages:spanish;languages=needs_review;licences:NJ|active;licences:PA|pending;licences=needs_review;preferredStates:NJ;preferredStates:PA;preferredStates=needs_review;role:attending|Internal Medicine|2023-08|current|hospitalist locums|Hospital Medicine;role:other|Other|2021-03|2021-11|research asst part time us|none;role:training|Internal Medicine|2016|2017|intern yr|none;role:training|Internal Medicine|2020-07|2023-06|im residency|none;skills:arterial blood gas;skills:arterial lines;skills:central venous catheterization;skills:ecg interpretation;skills:history and physical;skills:lumbar puncture;skills:paracentesis;skills:thoracentesis;skills:ventilator management;skills=needs_review;specialty:Internal Medicine;specialty=needs_review;subspecialties:Hospital Medicine;subspecialties=needs_review;tentativeStates:FL;tentativeStates:NY;tentativeStates=needs_review;visaEligibility=unknown;visaNeeds:j1Waiver;visaNeeds=needs_review"
       }
     },
     {
@@ -1925,6 +2025,8 @@
         "evidenced": 23,
         "evidenceTotal": 23,
         "criticalUncited": 0,
+        "roleChecksRight": 6,
+        "roleChecksTotal": 6,
         "quotes": {
           "verbatim": 14,
           "stitched": 0,
@@ -1932,7 +2034,7 @@
         },
         "issues": [],
         "fieldsFlagged": 2,
-        "fingerprint": "boards:Internal Medicine|eligible;boards=needs_review;employmentTypes=unknown;experience:attending|Internal Medicine|2023-08|current;experience:other|Other|2021-03|2021-11;experience:training|Internal Medicine|2020-07|2023-06;experience=extracted;fellowships=unknown;languages:english;languages:portuguese;languages:spanish;languages=extracted;licences:NJ|active;licences:PA|pending;licences=extracted;preferredStates:NJ;preferredStates:NY;preferredStates:PA;preferredStates=extracted;skills:arterial blood gas;skills:arterial lines;skills:central venous catheterization;skills:ecg interpretation;skills:history and physical;skills:lumbar puncture;skills:paracentesis;skills:thoracentesis;skills:ventilator management;skills=extracted;specialty:Internal Medicine;specialty=extracted;subspecialties:Hospital Medicine;subspecialties=extracted;tentativeStates:FL;tentativeStates=needs_review;visaEligibility=unknown;visaNeeds:j1Waiver;visaNeeds=extracted"
+        "fingerprint": "boards:Internal Medicine|eligible;boards=needs_review;employmentTypes=unknown;experience:attending|Internal Medicine|2023-08|current;experience:other|Other|2021-03|2021-11;experience:training|Internal Medicine|2020-07|2023-06;experience=extracted;fellowships=unknown;languages:english;languages:portuguese;languages:spanish;languages=extracted;licences:NJ|active;licences:PA|pending;licences=extracted;preferredStates:NJ;preferredStates:NY;preferredStates:PA;preferredStates=extracted;role:attending|Internal Medicine|2023-08|current|hospitalist locums|Hospital Medicine;role:other|Other|2021-03|2021-11|research asst part time us|none;role:training|Internal Medicine|2020-07|2023-06|im residency|none;skills:arterial blood gas;skills:arterial lines;skills:central venous catheterization;skills:ecg interpretation;skills:history and physical;skills:lumbar puncture;skills:paracentesis;skills:thoracentesis;skills:ventilator management;skills=extracted;specialty:Internal Medicine;specialty=extracted;subspecialties:Hospital Medicine;subspecialties=extracted;tentativeStates:FL;tentativeStates=needs_review;visaEligibility=unknown;visaNeeds:j1Waiver;visaNeeds=extracted"
       }
     },
     {
@@ -1970,6 +2072,8 @@
         "evidenced": 23,
         "evidenceTotal": 23,
         "criticalUncited": 0,
+        "roleChecksRight": 8,
+        "roleChecksTotal": 8,
         "quotes": {
           "verbatim": 14,
           "stitched": 0,
@@ -1977,7 +2081,7 @@
         },
         "issues": [],
         "fieldsFlagged": 10,
-        "fingerprint": "boards:Internal Medicine|eligible;boards=needs_review;employmentTypes=unknown;experience:attending|Internal Medicine|2023-08|current;experience:other|Other|2021-03|2021-11;experience:training|Internal Medicine|2016|2017;experience:training|Internal Medicine|2020-07|2023-06;experience=needs_review;fellowships=unknown;languages:english;languages:portuguese;languages:spanish;languages=needs_review;licences:NJ|active;licences:PA|pending;licences=needs_review;preferredStates:NJ;preferredStates:NY;preferredStates:PA;preferredStates=needs_review;skills:arterial blood gas;skills:arterial lines;skills:central venous catheterization;skills:ecg interpretation;skills:history and physical;skills:lumbar puncture;skills:paracentesis;skills:thoracentesis;skills:ventilator management;skills=needs_review;specialty:Internal Medicine;specialty=needs_review;subspecialties:Hospital Medicine;subspecialties=needs_review;tentativeStates:FL;tentativeStates=needs_review;visaEligibility=unknown;visaNeeds:j1Waiver;visaNeeds=needs_review"
+        "fingerprint": "boards:Internal Medicine|eligible;boards=needs_review;employmentTypes=unknown;experience:attending|Internal Medicine|2023-08|current;experience:other|Other|2021-03|2021-11;experience:training|Internal Medicine|2016|2017;experience:training|Internal Medicine|2020-07|2023-06;experience=needs_review;fellowships=unknown;languages:english;languages:portuguese;languages:spanish;languages=needs_review;licences:NJ|active;licences:PA|pending;licences=needs_review;preferredStates:NJ;preferredStates:NY;preferredStates:PA;preferredStates=needs_review;role:attending|Internal Medicine|2023-08|current|hospitalist locums|Hospital Medicine;role:other|Other|2021-03|2021-11|research asst part time us|none;role:training|Internal Medicine|2016|2017|intern yr|none;role:training|Internal Medicine|2020-07|2023-06|im residency|none;skills:arterial blood gas;skills:arterial lines;skills:central venous catheterization;skills:ecg interpretation;skills:history and physical;skills:lumbar puncture;skills:paracentesis;skills:thoracentesis;skills:ventilator management;skills=needs_review;specialty:Internal Medicine;specialty=needs_review;subspecialties:Hospital Medicine;subspecialties=needs_review;tentativeStates:FL;tentativeStates=needs_review;visaEligibility=unknown;visaNeeds:j1Waiver;visaNeeds=needs_review"
       }
     },
     {
@@ -2025,6 +2129,8 @@
         "evidenced": 23,
         "evidenceTotal": 23,
         "criticalUncited": 0,
+        "roleChecksRight": 6,
+        "roleChecksTotal": 6,
         "quotes": {
           "verbatim": 13,
           "stitched": 0,
@@ -2032,7 +2138,7 @@
         },
         "issues": [],
         "fieldsFlagged": 2,
-        "fingerprint": "boards:Internal Medicine|eligible;boards=needs_review;employmentTypes=unknown;experience:attending|Internal Medicine|2023-08|current;experience:other|Other|2021-03|2021-11;experience:training|Internal Medicine|2020-07|2023-06;experience=extracted;fellowships=unknown;languages:english;languages:portuguese;languages:spanish;languages=extracted;licences:NJ|active;licences:PA|pending;licences=extracted;preferredStates:NJ;preferredStates:NY;preferredStates:PA;preferredStates=extracted;skills:arterial blood gas;skills:arterial lines;skills:central venous catheterization;skills:ecg interpretation;skills:history and physical;skills:lumbar puncture;skills:paracentesis;skills:thoracentesis;skills:ventilator management;skills=extracted;specialty:Internal Medicine;specialty=extracted;subspecialties:Hospital Medicine;subspecialties=extracted;tentativeStates:FL;tentativeStates=needs_review;visaEligibility=unknown;visaNeeds:j1Waiver;visaNeeds=extracted"
+        "fingerprint": "boards:Internal Medicine|eligible;boards=needs_review;employmentTypes=unknown;experience:attending|Internal Medicine|2023-08|current;experience:other|Other|2021-03|2021-11;experience:training|Internal Medicine|2020-07|2023-06;experience=extracted;fellowships=unknown;languages:english;languages:portuguese;languages:spanish;languages=extracted;licences:NJ|active;licences:PA|pending;licences=extracted;preferredStates:NJ;preferredStates:NY;preferredStates:PA;preferredStates=extracted;role:attending|Internal Medicine|2023-08|current|hospitalist locums|Hospital Medicine;role:other|Other|2021-03|2021-11|research asst part time us|none;role:training|Internal Medicine|2020-07|2023-06|im residency|none;skills:arterial blood gas;skills:arterial lines;skills:central venous catheterization;skills:ecg interpretation;skills:history and physical;skills:lumbar puncture;skills:paracentesis;skills:thoracentesis;skills:ventilator management;skills=extracted;specialty:Internal Medicine;specialty=extracted;subspecialties:Hospital Medicine;subspecialties=extracted;tentativeStates:FL;tentativeStates=needs_review;visaEligibility=unknown;visaNeeds:j1Waiver;visaNeeds=extracted"
       }
     },
     {
@@ -2070,6 +2176,8 @@
         "evidenced": 7,
         "evidenceTotal": 7,
         "criticalUncited": 0,
+        "roleChecksRight": 4,
+        "roleChecksTotal": 4,
         "quotes": {
           "verbatim": 5,
           "stitched": 0,
@@ -2085,7 +2193,7 @@
           }
         ],
         "fieldsFlagged": 1,
-        "fingerprint": "boards=unknown;employmentTypes=unknown;experience:training|Emergency Medicine|2024-07|current;experience:training|Emergency Medicine|2024|current;experience=extracted;fellowships=unknown;languages=unknown;licences=unknown;preferredStates=needs_review;skills:airway management;skills:fast exam;skills:procedural sedation;skills:teaching;skills:trauma;skills:ultrasound;skills=extracted;specialty:Emergency Medicine;specialty=extracted;subspecialties=unknown;tentativeStates=unknown;visaEligibility=unknown;visaNeeds=unknown"
+        "fingerprint": "boards=unknown;employmentTypes=unknown;experience:training|Emergency Medicine|2024-07|current;experience:training|Emergency Medicine|2024|current;experience=extracted;fellowships=unknown;languages=unknown;licences=unknown;preferredStates=needs_review;role:training|Emergency Medicine|2024-07|current|emergency medicine residency|none;role:training|Emergency Medicine|2024|current|resident physician emergency department|none;skills:airway management;skills:fast exam;skills:procedural sedation;skills:teaching;skills:trauma;skills:ultrasound;skills=extracted;specialty:Emergency Medicine;specialty=extracted;subspecialties=unknown;tentativeStates=unknown;visaEligibility=unknown;visaNeeds=unknown"
       }
     },
     {
@@ -2133,6 +2241,8 @@
         "evidenced": 6,
         "evidenceTotal": 6,
         "criticalUncited": 0,
+        "roleChecksRight": 2,
+        "roleChecksTotal": 2,
         "quotes": {
           "verbatim": 3,
           "stitched": 0,
@@ -2155,7 +2265,7 @@
           }
         ],
         "fieldsFlagged": 0,
-        "fingerprint": "boards=unknown;employmentTypes=unknown;experience:training|Emergency Medicine|2024|current;experience=extracted;fellowships=unknown;languages=unknown;licences=unknown;preferredStates=unknown;skills:airway management;skills:fast exam;skills:procedural sedation;skills:teaching;skills:trauma;skills:ultrasound;skills=extracted;specialty:Emergency Medicine;specialty=extracted;subspecialties=unknown;tentativeStates=unknown;visaEligibility=unknown;visaNeeds=unknown"
+        "fingerprint": "boards=unknown;employmentTypes=unknown;experience:training|Emergency Medicine|2024|current;experience=extracted;fellowships=unknown;languages=unknown;licences=unknown;preferredStates=unknown;role:training|Emergency Medicine|2024|current|resident physician emergency department|none;skills:airway management;skills:fast exam;skills:procedural sedation;skills:teaching;skills:trauma;skills:ultrasound;skills=extracted;specialty:Emergency Medicine;specialty=extracted;subspecialties=unknown;tentativeStates=unknown;visaEligibility=unknown;visaNeeds=unknown"
       }
     },
     {
@@ -2193,6 +2303,8 @@
         "evidenced": 6,
         "evidenceTotal": 6,
         "criticalUncited": 0,
+        "roleChecksRight": 2,
+        "roleChecksTotal": 2,
         "quotes": {
           "verbatim": 3,
           "stitched": 0,
@@ -2215,7 +2327,7 @@
           }
         ],
         "fieldsFlagged": 1,
-        "fingerprint": "boards=unknown;employmentTypes=unknown;experience:training|Emergency Medicine|2024|current;experience=extracted;fellowships=unknown;languages=unknown;licences=unknown;preferredStates=needs_review;skills:airway management;skills:fast exam;skills:procedural sedation;skills:teaching;skills:trauma;skills:ultrasound;skills=extracted;specialty:Emergency Medicine;specialty=extracted;subspecialties=unknown;tentativeStates=unknown;visaEligibility=unknown;visaNeeds=unknown"
+        "fingerprint": "boards=unknown;employmentTypes=unknown;experience:training|Emergency Medicine|2024|current;experience=extracted;fellowships=unknown;languages=unknown;licences=unknown;preferredStates=needs_review;role:training|Emergency Medicine|2024|current|resident physician emergency department|none;skills:airway management;skills:fast exam;skills:procedural sedation;skills:teaching;skills:trauma;skills:ultrasound;skills=extracted;specialty:Emergency Medicine;specialty=extracted;subspecialties=unknown;tentativeStates=unknown;visaEligibility=unknown;visaNeeds=unknown"
       }
     },
     {
@@ -2263,6 +2375,8 @@
         "evidenced": 5,
         "evidenceTotal": 6,
         "criticalUncited": 1,
+        "roleChecksRight": 2,
+        "roleChecksTotal": 2,
         "quotes": {
           "verbatim": 3,
           "stitched": 1,
@@ -2292,7 +2406,7 @@
           }
         ],
         "fieldsFlagged": 2,
-        "fingerprint": "boards=unknown;employmentTypes=unknown;experience:training|Emergency Medicine|2024|current;experience=extracted;fellowships=unknown;languages=unknown;licences=unknown;preferredStates=needs_review;skills:airway management;skills:fast exam;skills:procedural sedation;skills:teaching;skills:trauma;skills:ultrasound;skills=extracted;specialty:Emergency Medicine;specialty=needs_review;subspecialties=unknown;tentativeStates=unknown;visaEligibility=unknown;visaNeeds=unknown"
+        "fingerprint": "boards=unknown;employmentTypes=unknown;experience:training|Emergency Medicine|2024|current;experience=extracted;fellowships=unknown;languages=unknown;licences=unknown;preferredStates=needs_review;role:training|Emergency Medicine|2024|current|resident physician emergency department|none;skills:airway management;skills:fast exam;skills:procedural sedation;skills:teaching;skills:trauma;skills:ultrasound;skills=extracted;specialty:Emergency Medicine;specialty=needs_review;subspecialties=unknown;tentativeStates=unknown;visaEligibility=unknown;visaNeeds=unknown"
       }
     },
     {
@@ -2330,6 +2444,8 @@
         "evidenced": 6,
         "evidenceTotal": 6,
         "criticalUncited": 0,
+        "roleChecksRight": 2,
+        "roleChecksTotal": 2,
         "quotes": {
           "verbatim": 4,
           "stitched": 0,
@@ -2352,7 +2468,7 @@
           }
         ],
         "fieldsFlagged": 0,
-        "fingerprint": "boards=unknown;employmentTypes=unknown;experience:training|Emergency Medicine|2024|current;experience=extracted;fellowships=unknown;languages=unknown;licences=unknown;preferredStates=unknown;skills:airway management;skills:fast exam;skills:procedural sedation;skills:teaching;skills:trauma;skills:ultrasound;skills=extracted;specialty:Emergency Medicine;specialty=extracted;subspecialties=unknown;tentativeStates=unknown;visaEligibility=unknown;visaNeeds=unknown"
+        "fingerprint": "boards=unknown;employmentTypes=unknown;experience:training|Emergency Medicine|2024|current;experience=extracted;fellowships=unknown;languages=unknown;licences=unknown;preferredStates=unknown;role:training|Emergency Medicine|2024|current|resident physician emergency department|none;skills:airway management;skills:fast exam;skills:procedural sedation;skills:teaching;skills:trauma;skills:ultrasound;skills=extracted;specialty:Emergency Medicine;specialty=extracted;subspecialties=unknown;tentativeStates=unknown;visaEligibility=unknown;visaNeeds=unknown"
       }
     },
     {
@@ -2400,6 +2516,8 @@
         "evidenced": 6,
         "evidenceTotal": 6,
         "criticalUncited": 0,
+        "roleChecksRight": 2,
+        "roleChecksTotal": 2,
         "quotes": {
           "verbatim": 3,
           "stitched": 0,
@@ -2422,7 +2540,7 @@
           }
         ],
         "fieldsFlagged": 1,
-        "fingerprint": "boards=unknown;employmentTypes=unknown;experience:training|Emergency Medicine|2024|current;experience=extracted;fellowships=unknown;languages=unknown;licences=unknown;preferredStates=needs_review;skills:airway management;skills:fast exam;skills:procedural sedation;skills:teaching;skills:trauma;skills:ultrasound;skills=extracted;specialty:Emergency Medicine;specialty=extracted;subspecialties=unknown;tentativeStates=unknown;visaEligibility=unknown;visaNeeds=unknown"
+        "fingerprint": "boards=unknown;employmentTypes=unknown;experience:training|Emergency Medicine|2024|current;experience=extracted;fellowships=unknown;languages=unknown;licences=unknown;preferredStates=needs_review;role:training|Emergency Medicine|2024|current|resident physician emergency department|none;skills:airway management;skills:fast exam;skills:procedural sedation;skills:teaching;skills:trauma;skills:ultrasound;skills=extracted;specialty:Emergency Medicine;specialty=extracted;subspecialties=unknown;tentativeStates=unknown;visaEligibility=unknown;visaNeeds=unknown"
       }
     },
     {
@@ -2460,6 +2578,8 @@
         "evidenced": 6,
         "evidenceTotal": 6,
         "criticalUncited": 0,
+        "roleChecksRight": 2,
+        "roleChecksTotal": 2,
         "quotes": {
           "verbatim": 3,
           "stitched": 0,
@@ -2475,7 +2595,7 @@
           }
         ],
         "fieldsFlagged": 3,
-        "fingerprint": "boards=unknown;employmentTypes=unknown;experience:training|Emergency Medicine|2024|current;experience=needs_review;fellowships=unknown;languages=unknown;licences=unknown;preferredStates=unknown;skills:airway management;skills:fast exam;skills:procedural sedation;skills:teaching;skills:trauma;skills:ultrasound;skills=needs_review;specialty:Emergency Medicine;specialty=needs_review;subspecialties=unknown;tentativeStates=unknown;visaEligibility=unknown;visaNeeds=unknown"
+        "fingerprint": "boards=unknown;employmentTypes=unknown;experience:training|Emergency Medicine|2024|current;experience=needs_review;fellowships=unknown;languages=unknown;licences=unknown;preferredStates=unknown;role:training|Emergency Medicine|2024|current|resident physician emergency department|none;skills:airway management;skills:fast exam;skills:procedural sedation;skills:teaching;skills:trauma;skills:ultrasound;skills=needs_review;specialty:Emergency Medicine;specialty=needs_review;subspecialties=unknown;tentativeStates=unknown;visaEligibility=unknown;visaNeeds=unknown"
       }
     },
     {
@@ -2523,6 +2643,8 @@
         "evidenced": 6,
         "evidenceTotal": 6,
         "criticalUncited": 0,
+        "roleChecksRight": 2,
+        "roleChecksTotal": 2,
         "quotes": {
           "verbatim": 4,
           "stitched": 0,
@@ -2545,7 +2667,7 @@
           }
         ],
         "fieldsFlagged": 1,
-        "fingerprint": "boards=unknown;employmentTypes=unknown;experience:training|Emergency Medicine|2024|current;experience=extracted;fellowships=unknown;languages=unknown;licences=unknown;preferredStates=needs_review;skills:airway management;skills:fast exam;skills:procedural sedation;skills:teaching;skills:trauma;skills:ultrasound;skills=extracted;specialty:Emergency Medicine;specialty=extracted;subspecialties=unknown;tentativeStates=unknown;visaEligibility=unknown;visaNeeds=unknown"
+        "fingerprint": "boards=unknown;employmentTypes=unknown;experience:training|Emergency Medicine|2024|current;experience=extracted;fellowships=unknown;languages=unknown;licences=unknown;preferredStates=needs_review;role:training|Emergency Medicine|2024|current|resident physician emergency department|none;skills:airway management;skills:fast exam;skills:procedural sedation;skills:teaching;skills:trauma;skills:ultrasound;skills=extracted;specialty:Emergency Medicine;specialty=extracted;subspecialties=unknown;tentativeStates=unknown;visaEligibility=unknown;visaNeeds=unknown"
       }
     },
     {
@@ -2583,6 +2705,8 @@
         "evidenced": 6,
         "evidenceTotal": 6,
         "criticalUncited": 0,
+        "roleChecksRight": 2,
+        "roleChecksTotal": 2,
         "quotes": {
           "verbatim": 3,
           "stitched": 0,
@@ -2598,7 +2722,7 @@
           }
         ],
         "fieldsFlagged": 4,
-        "fingerprint": "boards=unknown;employmentTypes=unknown;experience:training|Emergency Medicine|2024|current;experience=needs_review;fellowships=unknown;languages=unknown;licences=unknown;preferredStates=needs_review;skills:airway management;skills:fast exam;skills:procedural sedation;skills:teaching;skills:trauma;skills:ultrasound;skills=needs_review;specialty:Emergency Medicine;specialty=needs_review;subspecialties=unknown;tentativeStates=unknown;visaEligibility=unknown;visaNeeds=unknown"
+        "fingerprint": "boards=unknown;employmentTypes=unknown;experience:training|Emergency Medicine|2024|current;experience=needs_review;fellowships=unknown;languages=unknown;licences=unknown;preferredStates=needs_review;role:training|Emergency Medicine|2024|current|resident physician emergency department|none;skills:airway management;skills:fast exam;skills:procedural sedation;skills:teaching;skills:trauma;skills:ultrasound;skills=needs_review;specialty:Emergency Medicine;specialty=needs_review;subspecialties=unknown;tentativeStates=unknown;visaEligibility=unknown;visaNeeds=unknown"
       }
     },
     {
@@ -2646,6 +2770,8 @@
         "evidenced": 6,
         "evidenceTotal": 6,
         "criticalUncited": 0,
+        "roleChecksRight": 2,
+        "roleChecksTotal": 2,
         "quotes": {
           "verbatim": 4,
           "stitched": 0,
@@ -2668,7 +2794,7 @@
           }
         ],
         "fieldsFlagged": 1,
-        "fingerprint": "boards=unknown;employmentTypes=unknown;experience:training|Emergency Medicine|2024|current;experience=extracted;fellowships=unknown;languages=unknown;licences=unknown;preferredStates=needs_review;skills:airway management;skills:fast exam;skills:procedural sedation;skills:teaching;skills:trauma;skills:ultrasound;skills=extracted;specialty:Emergency Medicine;specialty=extracted;subspecialties=unknown;tentativeStates=unknown;visaEligibility=unknown;visaNeeds=unknown"
+        "fingerprint": "boards=unknown;employmentTypes=unknown;experience:training|Emergency Medicine|2024|current;experience=extracted;fellowships=unknown;languages=unknown;licences=unknown;preferredStates=needs_review;role:training|Emergency Medicine|2024|current|resident physician emergency department|none;skills:airway management;skills:fast exam;skills:procedural sedation;skills:teaching;skills:trauma;skills:ultrasound;skills=extracted;specialty:Emergency Medicine;specialty=extracted;subspecialties=unknown;tentativeStates=unknown;visaEligibility=unknown;visaNeeds=unknown"
       }
     },
     {
@@ -2706,6 +2832,8 @@
         "evidenced": 6,
         "evidenceTotal": 7,
         "criticalUncited": 0,
+        "roleChecksRight": 2,
+        "roleChecksTotal": 2,
         "quotes": {
           "verbatim": 3,
           "stitched": 1,
@@ -2721,7 +2849,7 @@
           }
         ],
         "fieldsFlagged": 3,
-        "fingerprint": "boards=unknown;employmentTypes=unknown;experience:training|Emergency Medicine|2024-07|current;experience=needs_review;fellowships=unknown;languages=unknown;licences=unknown;preferredStates=unknown;skills:airway management;skills:fast exam;skills:procedural sedation;skills:teaching;skills:trauma;skills:ultrasound;skills=needs_review;specialty:Emergency Medicine;specialty=needs_review;subspecialties=unknown;tentativeStates=unknown;visaEligibility=unknown;visaNeeds=unknown"
+        "fingerprint": "boards=unknown;employmentTypes=unknown;experience:training|Emergency Medicine|2024-07|current;experience=needs_review;fellowships=unknown;languages=unknown;licences=unknown;preferredStates=unknown;role:training|Emergency Medicine|2024-07|current|emergency medicine residency|none;skills:airway management;skills:fast exam;skills:procedural sedation;skills:teaching;skills:trauma;skills:ultrasound;skills=needs_review;specialty:Emergency Medicine;specialty=needs_review;subspecialties=unknown;tentativeStates=unknown;visaEligibility=unknown;visaNeeds=unknown"
       }
     },
     {
@@ -2769,6 +2897,8 @@
         "evidenced": 6,
         "evidenceTotal": 6,
         "criticalUncited": 0,
+        "roleChecksRight": 2,
+        "roleChecksTotal": 2,
         "quotes": {
           "verbatim": 4,
           "stitched": 0,
@@ -2791,7 +2921,7 @@
           }
         ],
         "fieldsFlagged": 1,
-        "fingerprint": "boards=unknown;employmentTypes=unknown;experience:training|Emergency Medicine|2024|current;experience=extracted;fellowships=unknown;languages=unknown;licences=unknown;preferredStates=needs_review;skills:airway management;skills:fast exam;skills:procedural sedation;skills:teaching;skills:trauma;skills:ultrasound;skills=extracted;specialty:Emergency Medicine;specialty=extracted;subspecialties=unknown;tentativeStates=unknown;visaEligibility=unknown;visaNeeds=unknown"
+        "fingerprint": "boards=unknown;employmentTypes=unknown;experience:training|Emergency Medicine|2024|current;experience=extracted;fellowships=unknown;languages=unknown;licences=unknown;preferredStates=needs_review;role:training|Emergency Medicine|2024|current|resident physician emergency department|none;skills:airway management;skills:fast exam;skills:procedural sedation;skills:teaching;skills:trauma;skills:ultrasound;skills=extracted;specialty:Emergency Medicine;specialty=extracted;subspecialties=unknown;tentativeStates=unknown;visaEligibility=unknown;visaNeeds=unknown"
       }
     }
   ]

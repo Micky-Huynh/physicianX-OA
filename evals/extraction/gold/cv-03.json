@@ -1,6 +1,6 @@
 {
   "id": "cv-03",
-  "version": 2,
+  "version": 3,
   "claims": [
     {
       "match": [
@@ -108,5 +108,14 @@
     "PGY-3",
     "Northeast as a tentative region (only as a review note)"
   ],
-  "never": []
+  "never": [],
+  "roles": [
+    {
+      "claim": "training\\|Emergency Medicine\\|2024.*",
+      "title": "(emergency medicine residen(cy|t)|resident physician( emergency (department|medicine))?)",
+      "focus": [
+        null
+      ]
+    }
+  ]
 }

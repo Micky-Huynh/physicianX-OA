@@ -9,8 +9,12 @@ import { score, type Score } from "./score";
 
 export type Scored = Omit<Run, "attempts"> & { attempts: Run["attempts"]; profile: Profile | null; s: Score };
 
+type Models = Record<"gemini" | "interfaze", string>;
+/** The calls a successful run in each arm must have made. */
+const REQUIRED_CALLS = { A: ["gemini"], B: ["interfaze", "gemini"] } as const;
+
 /** Lists what is wrong with a set of runs. Empty means every planned pair is there exactly once. */
-export function coverageProblems(runs: Pick<Run, "arm" | "source" | "variant" | "repeat" | "config" | "fixture" | "attempts">[], fixtures: Fixture[], setId: string, requireFixture = true): string[] {
+export function coverageProblems(runs: Pick<Run, "arm" | "source" | "variant" | "repeat" | "config" | "fixture" | "attempts">[], fixtures: Fixture[], setId: string, models: Models, requireFixture = true): string[] {
   const problems: string[] = [];
   const seen = new Map<string, number>();
   const key = (r: { arm: string; source: string; variant: string; repeat: number }) => `${r.source}/${r.variant}/r${r.repeat}/${r.arm}`;
@@ -21,11 +25,12 @@ export function coverageProblems(runs: Pick<Run, "arm" | "source" | "variant" | 
     if (r.fixture ? r.fixture !== expected : requireFixture) problems.push(`${key(r)} used a different or unrecorded PDF`);
     const first = r.attempts[0];
     if (first?.ok) {
-      if (!first.calls?.length) problems.push(`${key(r)} has no recorded calls`);
-      for (const call of first.calls ?? []) {
+      for (const provider of REQUIRED_CALLS[r.arm])
+        if (!first.calls.some((c) => c.provider === provider)) problems.push(`${key(r)} has no recorded ${provider} call`);
+      for (const call of first.calls) {
         if (typeof call.status !== "number" || call.status < 200 || call.status > 299)
           problems.push(`${key(r)} has a non-success HTTP status: ${call.status}`);
-        if (!call.model) problems.push(`${key(r)} has no recorded model`);
+        if (call.model !== models[call.provider]) problems.push(`${key(r)} used ${call.model ?? "an unrecorded model"} instead of ${models[call.provider]}`);
       }
     }
   }
@@ -77,7 +82,7 @@ export async function loadSet(setId: string, from: "replay" | "recorded") {
   });
   const config = JSON.parse(readFileSync(`${dir}/config.json`, "utf8"));
   // Version 1 didn't record PDF hashes. Its files are unchanged in git, so only that check is relaxed.
-  const problems = coverageProblems(raw, fixtures, setId, !!config.fixtures);
+  const problems = coverageProblems(raw, fixtures, setId, config, !!config.fixtures);
   return { setId, config, runs, problems, variants: [...new Set(raw.map((r) => r.variant))] as Variant[] };
 }
 export type RunSet = NonNullable<Awaited<ReturnType<typeof loadSet>>>;
